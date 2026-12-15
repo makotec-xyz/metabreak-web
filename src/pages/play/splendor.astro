@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import splendor from '../../data/manifests/splendor-claim-manifest.json';
+
+const off = splendor.official_space_cowboys_337_76;
+---
+
+<BaseLayout title="Splendor Interactive Replay (G10+PUCT vs MCTS-1024) | Metabreak" currentPath="/play/splendor">
+  <section class="band" style="padding:32px 0 48px;">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:18px;">
+        <div>
+          <div class="sec-kicker">INTERACTIVE REPLAY SCRUBBER · 2P BASE-GAME RULES (UNAFFILIATED)</div>
+          <h2>G10+PUCT(128) vs MctsBot(1024) — Deal #1,000,000</h2>
+        </div>
+        <a class="btn" href="/demos/splendor-replay.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+      </div>
+
+      <div class="demo-frame-grid">
+        <iframe
+          class="demo-iframe"
+          src="/demos/splendor-replay.html"
+          title="Splendor Interactive Replay Scrubber"
+        ></iframe>
+
+        <aside class="demo-sidebar">
+          <div class="sec-kicker" style="margin-bottom:0;">VERIFIED MANIFEST TELEMETRY</div>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">vs MCTS-512 (64d)</span>
+              <span class="ok">90.6%</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">vs MCTS-1024 (64d)</span>
+              <span class="ok">88.7%</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">G10 Turn-Cap Rate</span>
+              <span class="ok">0.00% (3,584g)</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">C99 Throughput</span>
+              <span>4.82M steps/s</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">PUCT Positions</span>
+              <span>{off.exit_flywheel_summary.total_positions.toLocaleString()}</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">Compute</span>
+              <span>100% CPU (8t)</span>
+            </div>
+          </div>
+
+          <div class="telemetry-note">
+            <strong>Rules disclosure:</strong> {off.rules_label}. Unaffiliated research implementation; Splendor is a trademark of Space Cowboys.
+          </div>
+
+          <a class="btn btn-primary" href="/studios" style="width:100%;">Assess my game's testability →</a>
+          <a class="btn" href="/manifests/splendor-claim-manifest.json" style="width:100%;font-size:11.5px;">Read splendor-claim-manifest.json</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

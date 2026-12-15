@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import archia from '../data/manifests/archia-claim-manifest.json';
+import splendor from '../data/manifests/splendor-claim-manifest.json';
+---
+
+<BaseLayout title="/agents — Machine-Readable Specs & Claim Manifests | Metabreak" currentPath="/agents">
+  <section class="band" style="padding:44px 0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MACHINE-READABLE SURFACE · /agents</div>
+          <h1>Specs, Adapter Contract &amp; Frozen Claim Manifests</h1>
+        </div>
+        <a class="btn" href="/llms.txt">GET /llms.txt</a>
+      </div>
+
+      <div class="split-2" style="margin-bottom:28px;">
+        <div class="panel">
+          <div class="panel-head">
+            <span>MANIFEST 01 · ARCHIA</span>
+            <span>v{archia.manifest_version}</span>
+          </div>
+          <div class="panel-body">
+            <div class="kv-list" style="margin-bottom:14px;">
+              <div class="kv-row"><span>Git Commit</span><span class="mono">{archia.git_commit.slice(0, 12)}</span></div>
+              <div class="kv-row"><span>Export SHA-256</span><span class="mono">{archia.js_web_export.sha256.slice(0, 16)}…</span></div>
+              <div class="kv-row"><span>Regimes</span><span>2000g_3seed_league, 1000g_4x_mirror, 500g_short_run</span></div>
+            </div>
+            <a class="btn btn-primary" href="/manifests/archia-claim-manifest.json" style="width:100%;">Download archia-claim-manifest.json</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>MANIFEST 02 · SPLENDOR</span>
+            <span>v{splendor.manifest_version}</span>
+          </div>
+          <div class="panel-body">
+            <div class="kv-list" style="margin-bottom:14px;">
+              <div class="kv-row"><span>Git Commit</span><span class="mono">{splendor.git_commit.slice(0, 12)}</span></div>
+              <div class="kv-row"><span>Total PUCT Positions</span><span class="mono">{splendor.official_space_cowboys_337_76.exit_flywheel_summary.total_positions.toLocaleString()}</span></div>
+              <div class="kv-row"><span>Variants</span><span>Lite (320/67) &amp; Base-Game (337/76), strictly partitioned</span></div>
+            </div>
+            <a class="btn btn-primary" href="/manifests/splendor-claim-manifest.json" style="width:100%;">Download splendor-claim-manifest.json</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:28px;">
+        <div class="panel-head">
+          <span>METABREAK CLI · 6-METHOD ADAPTER CONTRACT (1..N SEQUENTIAL, TS/NODE)</span>
+          <span>REPLAY = seed + number[]</span>
+        </div>
+        <div class="panel-body">
+          <pre class="code-block">{`export interface GameAdapter<S = unknown, A = unknown> {
+  name: string;
+  players: number; // 1..N sequential (1 = solo roguelike/deckbuilder)
+  reset(seed: number): S;
+  actor(state: S): number | null; // 0..players-1, or null when terminal
+  legal(state: S): readonly A[];
+  step(state: S, action: A): S | void; // supports both mutable and functional state
+  outcome(state: S): { scores: number[]; winners?: number[] } | null;
+  fingerprint(state: S): string; // deterministic state hash for replay & cycle detection
+}
+
+// CLI Commands:
+// $ npx metabreak init
+// $ npx metabreak check ./game.ts --games 2000 --max-steps 200
+// $ npx metabreak hunt  ./game.ts --seconds 20
+// $ npx metabreak replay ./game.ts traces/cycle-418.json
+// $ npx metabreak diff   before.json after.json`}</pre>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>STUDIO INTAKE ENDPOINT</span>
+          <span>CLOUDFLARE PAGES FUNCTION</span>
+        </div>
+        <div class="panel-body">
+          <pre class="code-block">{`POST https://metabreak.gg/api/assess
+Content-Type: application/json
+
+{
+  "kind": "feasibility" | "bot_waitlist",
+  "email": "design@studio.com",
+  "gameUrl": "https://store.steampowered.com/app/...",
+  "genre": "deckbuilder | wargame | autobattler | tabletop | tcg",
+  "players": "1p | 2p | 3-4p | 5p+",
+  "wantOfflineBot": true
+}`}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

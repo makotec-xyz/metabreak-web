@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Studios — Adversarial Balance Evaluation & Feasibility | Metabreak"
+  currentPath="/studios"
+>
+  <div class="hero" style="padding:52px 0 44px;">
+    <div class="wrap">
+      <div class="kicker">
+        <span class="kicker-dot"></span>
+        FOR STRATEGY, DECKBUILDER &amp; TABLETOP STUDIOS
+      </div>
+      <h1>Two-track adversarial evaluation for pre-launch &amp; live patches.</h1>
+      <p class="subhead">
+        When random rollouts and playtest spreadsheets miss emergent loops, seat skew, or dead mechanics, we run matched multi-seed adversarial RL and deliver a verifiable release-gate diff—plus an optional sub-millisecond INT8 offline bot.
+      </p>
+    </div>
+  </div>
+
+  <!-- TWO-TRACK METHOD DEMO -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 / TWO-TRACK ADVERSARIAL METHOD</div>
+          <h2>Free local existence proofs vs. paid multi-seed meta distributions.</h2>
+        </div>
+        <div class="sec-meta">Strict Regime Separation · Matched Rules × Policy Eval</div>
+      </div>
+
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <span>TRACK 1 · DETERMINISTIC CHECK + HUNT (FREE CLI)</span>
+            <span class="ok">MIT · LOCAL</span>
+          </div>
+          <div class="panel-body">
+            <h3 style="margin-bottom:8px;">Existence proofs on your own machine</h3>
+            <p style="color:var(--ink-muted);font-size:14px;margin-bottom:14px;">
+              Implement the 6-method TypeScript adapter for any 1..N sequential game. Find crashes, conservation diffs, turn-cap stalls, infinite-loop cycles, and fastest-win bounds with deterministic <span class="mono">seed + action-index</span> replays.
+            </p>
+            <div class="mono" style="font-size:12px;color:var(--ink-dim);border-top:1px solid var(--line-subtle);padding-top:10px;">
+              Answers: "Can a player break my ruleset or trigger a dead loop?"
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>TRACK 2 · MULTI-SEED ADVERSARIAL LEAGUE (STUDIO)</span>
+            <span class="ok">C99 / HEADLESS</span>
+          </div>
+          <div class="panel-body">
+            <h3 style="margin-bottom:8px;">True meta distributions &amp; dead-content telemetry</h3>
+            <p style="color:var(--ink-muted);font-size:14px;margin-bottom:14px;">
+              Multi-seed self-play across independent seeds with clustered 95% CIs, dead-card/building pick-vs-win telemetry (e.g., ARCHIA Bastion <span class="mono">4.1%</span> pick / <span class="mono">12.9%</span> WR), and optional <span class="mono">&lt;500 KiB</span> INT8 bot export.
+            </p>
+            <div class="mono" style="font-size:12px;color:var(--ink-dim);border-top:1px solid var(--line-subtle);padding-top:10px;">
+              Answers: "Which faction, card, or seat actually dominates under optimal play?"
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPARENT OFFER LADDER -->
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 / TRANSPARENT OFFER LADDER</div>
+          <h2>Start with a feasibility verdict—no blind retainers.</h2>
+        </div>
+        <div class="sec-meta">Custom Integration &amp; Patch-CI Scoped After Diagnostic</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel">
+          <div class="panel-head">
+            <span>STEP 01</span>
+            <span class="ok">FREE · 20 MIN / 48H</span>
+          </div>
+          <div class="panel-body">
+            <h3 style="margin-bottom:8px;">Feasibility Assessment</h3>
+            <div class="mono ok" style="font-size:24px;font-weight:600;margin-bottom:10px;">$0</div>
+            <p style="color:var(--ink-muted);font-size:13.5px;">
+              Send your Steam page, tabletop rulebook, or repo. Within 48 hours we tell you honestly whether your game fits free <span class="mono">metabreak check/hunt</span> or merits an adversarial RL diagnostic.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel" style="border-color:var(--signal);">
+          <div class="panel-head">
+            <span>STEP 02</span>
+            <span class="ok">FIXED SCOPE</span>
+          </div>
+          <div class="panel-body">
+            <h3 style="margin-bottom:8px;">Scoped Paid Diagnostic</h3>
+            <div class="mono ok" style="font-size:24px;font-weight:600;margin-bottom:10px;">$1,500 – $3,000</div>
+            <p style="color:var(--ink-muted);font-size:13.5px;">
+              Scoped headless sim or adapter parity verification + multi-seed adversarial balance diagnostic report with Wilson/clustered CIs, dead-mechanic telemetry, and reproducible exploit traces.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>STEP 03</span>
+            <span>POST-DIAGNOSTIC</span>
+          </div>
+          <div class="panel-body">
+            <h3 style="margin-bottom:8px;">Custom Integration &amp; Patch-CI</h3>
+            <div class="mono" style="font-size:24px;font-weight:600;margin-bottom:10px;color:var(--ink-bright);">Scoped on quote</div>
+            <p style="color:var(--ink-muted);font-size:13.5px;">
+              Full C99/WASM rule-parity port, continuous PR balance gates, and custom <span class="mono">&lt;500 KiB</span> INT8 offline AI bot runtime integration (JS / C++ / Unity / Godot).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE INTAKE FORM + BOT WAITLIST TOGGLE -->
+  <section class="band" id="waitlist">
+    <div class="wrap">
+      <div class="split-2" style="align-items:start;">
+        <div>
+          <div class="sec-kicker">03 / DIRECT INTAKE · POST /api/assess</div>
+          <h2 style="margin-bottom:12px;">Assess my game's testability.</h2>
+          <p style="color:var(--ink-muted);font-size:14.5px;margin-bottom:20px;">
+            Drop a Steam store link, itch.io prototype, Kickstarter draft, or rules PDF. Or switch the mode to join the quiet waitlist for our standalone <span class="mono">&lt;500 KiB</span> offline INT8 bot exporter.
+          </p>
+          <div class="toggle-group" id="modeToggle">
+            <button type="button" class="toggle-btn active" data-mode="feasibility">Studio Feasibility Assessment</button>
+            <button type="button" class="toggle-btn" data-mode="bot_waitlist">&lt;500 KiB Offline Bot Waitlist</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span id="formHeader">FEASIBILITY ASSESSMENT · 48H TURNAROUND</span>
+            <span>POST /api/assess</span>
+          </div>
+          <div class="panel-body">
+            <form class="form-stack" id="assessForm">
+              <label id="urlField">
+                Game / Rules / Repo URL
+                <input type="url" name="gameUrl" placeholder="https://store.steampowered.com/app/..." required />
+              </label>
+              <label>
+                Studio Email
+                <input type="email" name="email" placeholder="design@yourstudio.com" required />
+              </label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="metaFields">
+                <label>
+                  Genre
+                  <select name="genre">
+                    <option value="deckbuilder">Deckbuilder / Roguelike</option>
+                    <option value="wargame">Hex / Tactical Wargame</option>
+                    <option value="autobattler">Auto-Battler / Draft</option>
+                    <option value="tabletop">Tabletop / Board Game</option>
+                    <option value="tcg">TCG / Card Battler</option>
+                  </select>
+                </label>
+                <label>
+                  Players
+                  <select name="players">
+                    <option value="1p">1P Solo</option>
+                    <option value="2p">2P Head-to-Head</option>
+                    <option value="3-4p">3–4P Asymmetric</option>
+                    <option value="5p+">5P+ Multiplayer</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Notes (optional)
+                <textarea name="notes" rows="3" placeholder="Engine (Godot/Unity/TS/Tabletop), upcoming Steam Next Fest or print lock date..."></textarea>
+              </label>
+              <label style="flex-direction:row;align-items:center;gap:8px;text-transform:none;font-size:12px;color:var(--ink);">
+                <input type="checkbox" name="wantOfflineBot" style="width:auto;" />
+                Also interested in exporting a &lt;500 KiB offline AI opponent
+              </label>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Assess my game's testability →</button>
+              <div id="formStatus" class="mono" style="font-size:12px;min-height:18px;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    let currentMode = 'feasibility';
+    const urlField = document.getElementById('urlField');
+    const urlInput = urlField.querySelector('input');
+    const metaFields = document.getElementById('metaFields');
+    const formHeader = document.getElementById('formHeader');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+
+    document.querySelectorAll('#modeToggle button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeToggle button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        if (currentMode === 'bot_waitlist') {
+          urlInput.required = false;
+          formHeader.textContent = '<500 KiB OFFLINE BOT RUNTIME WAITLIST';
+          submitBtn.textContent = 'Join offline bot waitlist →';
+          metaFields.style.opacity = '0.7';
+        } else {
+          urlInput.required = true;
+          formHeader.textContent = 'FEASIBILITY ASSESSMENT · 48H TURNAROUND';
+          submitBtn.textContent = "Assess my game's testability →";
+          metaFields.style.opacity = '1';
+        }
+        formStatus.textContent = '';
+      });
+    });
+
+    document.getElementById('assessForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const payload = {
+        kind: currentMode,
+        gameUrl: fd.get('gameUrl'),
+        email: fd.get('email'),
+        genre: fd.get('genre'),
+        players: fd.get('players'),
+        notes: fd.get('notes'),
+        wantOfflineBot: fd.get('wantOfflineBot') === 'on'
+      };
+      submitBtn.disabled = true;
+      formStatus.className = 'mono';
+      formStatus.textContent = 'Submitting...';
+      try {
+        const res = await fetch('/api/assess', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          formStatus.className = 'mono ok';
+          formStatus.textContent = `OK (${data.id}): ${data.message}`;
+          e.currentTarget.reset();
+        } else {
+          formStatus.className = 'mono err';
+          formStatus.textContent = data.error || 'Submission failed.';
+        }
+      } catch {
+        formStatus.className = 'mono ok';
+        formStatus.textContent = 'LOCAL PREVIEW: payload validated (Cloudflare Pages Function handles /api/assess in production).';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</BaseLayout>

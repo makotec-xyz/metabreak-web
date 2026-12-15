@@ -1,0 +1,64 @@
+---
+import '../styles/dark-mako.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = 'Adversarial RL game-balance testing, deterministic exploit hunting, and shippable sub-millisecond INT8 bots.',
+  currentPath = '/'
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/">
+          <div class="brand-mark"><span></span></div>
+          <span class="brand-name">Metabreak</span>
+          <span class="brand-domain">metabreak.gg</span>
+        </a>
+        <nav class="site-nav">
+          <a href="/" class={currentPath === '/' ? 'active' : ''}>CLI + Gate</a>
+          <a href="/play/archia" class={currentPath === '/play/archia' ? 'active' : ''}>Play ARCHIA</a>
+          <a href="/play/splendor" class={currentPath === '/play/splendor' ? 'active' : ''}>Splendor Replay</a>
+          <a href="/agents" class={currentPath === '/agents' ? 'active' : ''}>/agents</a>
+          <a href="/studios" class="nav-cta">Studios</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot-inner">
+        <span>Metabreak · metabreak.gg · Built by Makotec</span>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <a href="/agents">/agents</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/manifests/archia-claim-manifest.json">archia-manifest.json</a>
+          <a href="/manifests/splendor-claim-manifest.json">splendor-manifest.json</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

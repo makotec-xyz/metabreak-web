@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import archia from '../../data/manifests/archia-claim-manifest.json';
+
+const league = archia.eval_regimes['2000g_3seed_league'];
+const exp = archia.js_web_export;
+---
+
+<BaseLayout title="Play ARCHIA (268 KiB INT8 Browser AI) | Metabreak" currentPath="/play/archia">
+  <section class="band" style="padding:32px 0 48px;">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:18px;">
+        <div>
+          <div class="sec-kicker">LIVE ZERO-BACKEND BROWSER ARENA · ARCHIA</div>
+          <h2>Play against the {Math.round(exp.kib)} KiB INT8 exported bot.</h2>
+        </div>
+        <a class="btn" href="/demos/archia.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+      </div>
+
+      <div class="demo-frame-grid">
+        <iframe
+          class="demo-iframe"
+          src="/demos/archia.html"
+          title="ARCHIA Live Playable 268 KiB INT8 RL Bot"
+        ></iframe>
+
+        <aside class="demo-sidebar">
+          <div class="sec-kicker" style="margin-bottom:0;">VERIFIED MANIFEST TELEMETRY</div>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">Weights Export</span>
+              <span class="ok">{exp.kib} KiB INT8</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">Single-File HTML</span>
+              <span>{Math.round(exp.single_file_html_bundle.kib)} KiB</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">Forward Pass (Node)</span>
+              <span class="ok">{exp.timing_ms_per_move.node_ms} ms</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">Top-1 Parity (64 st)</span>
+              <span class="ok">{exp.parity_smoke_test.top1_agreement_vs_pytorch_pct}%</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">vs 3× Heuristic</span>
+              <span>{league.head_to_head_matchups_seed401_champion.vs_3x_heuristic.winrate_pct}% (400g)</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">Seat Spread (v3→v4)</span>
+              <span class="ok">{league.seat_order_fairness.pass_v3_0d08ae4.spread_pp} → {league.seat_order_fairness.pass_v4.spread_pp} pp</span>
+            </div>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">Faction Spread</span>
+              <span class="err">{league.faction_balance_7_factions.pass_v3_spread_pp} → {league.faction_balance_7_factions.pass_v4_spread_pp} pp</span>
+            </div>
+          </div>
+
+          <div class="telemetry-note">
+            <strong>Scope caveat:</strong> Timing ({exp.timing_ms_per_move.node_ms} ms) is forward-pass-only in Node; playable single-file HTML bundle is {Math.round(exp.single_file_html_bundle.kib)} KiB including sprites, UI, and inlined weights.
+          </div>
+
+          <a class="btn btn-primary" href="/studios" style="width:100%;">Want this for your game? →</a>
+          <a class="btn" href="/manifests/archia-claim-manifest.json" style="width:100%;font-size:11.5px;">Read archia-claim-manifest.json</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
