@@ -1,8 +1,29 @@
+type AllowedGenre =
+  | 'deckbuilder'
+  | 'wargame'
+  | 'autobattler'
+  | 'tactical-rts'
+  | 'tower-defense'
+  | 'action-roguelike'
+  | 'tabletop'
+  | 'tcg';
+
+const ALLOWED_GENRES = new Set<string>([
+  'deckbuilder',
+  'wargame',
+  'autobattler',
+  'tactical-rts',
+  'tower-defense',
+  'action-roguelike',
+  'tabletop',
+  'tcg'
+]);
+
 interface AssessPayload {
   kind?: 'feasibility' | 'bot_waitlist';
   gameUrl?: string;
   email?: string;
-  genre?: string;
+  genre?: AllowedGenre | string;
   players?: string;
   notes?: string;
   wantOfflineBot?: boolean;
@@ -23,6 +44,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const email = (body.email ?? '').trim();
     const gameUrl = (body.gameUrl ?? '').trim();
     const kind = body.kind === 'bot_waitlist' ? 'bot_waitlist' : 'feasibility';
+    const rawGenre = (body.genre ?? '').trim();
+    const genre = rawGenre && ALLOWED_GENRES.has(rawGenre) ? rawGenre : rawGenre || null;
 
     if (!email || !email.includes('@')) {
       return new Response(
@@ -44,7 +67,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       kind,
       email,
       gameUrl: gameUrl || null,
-      genre: (body.genre ?? '').trim() || null,
+      genre,
       players: (body.players ?? '').trim() || null,
       notes: (body.notes ?? '').trim().slice(0, 1000) || null,
       wantOfflineBot: Boolean(body.wantOfflineBot)
@@ -66,7 +89,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         message:
           kind === 'bot_waitlist'
             ? 'Added to the <500 KiB offline bot runtime waitlist.'
-            : 'Feasibility request logged. Expect a concrete testability verdict within 48 hours.'
+            : 'Feasibility request logged. Expect a concrete 20-minute testability verdict.'
       }),
       { status: 200, headers: JSON_HEADERS }
     );

@@ -6,25 +6,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Studios — Adversarial Balance Evaluation & Feasibility | Metabreak"
   currentPath="/studios"
 >
-  <div class="hero" style="padding:52px 0 46px;">
+  <section class="band" style="padding:56px 0 44px;">
     <div class="wrap">
-      <div class="eyebrow">FOR STRATEGY, DECKBUILDER &amp; TABLETOP STUDIOS</div>
-      <h1 style="max-width:860px;">Two-track adversarial evaluation for pre-launch &amp; live patches.</h1>
-      <p class="subhead" style="max-width:720px;margin-bottom:0;">
-        When random rollouts and playtest spreadsheets miss emergent loops, seat skew, or dead mechanics, we run matched multi-seed adversarial RL and deliver a verifiable release-gate diff—plus an optional sub-millisecond INT8 offline bot.
+      <div class="kicker">FOR SYSTEMS-HEAVY GAME STUDIOS</div>
+      <h1>Two-track adversarial evaluation for pre-launch &amp; live patches.</h1>
+      <p class="subhead">
+        When random rollouts and playtest spreadsheets miss emergent loops, seat skew, or dead mechanics, we run multi-seed PufferLib RL leagues and deliver a verifiable release-gate diff—plus an optional sub-millisecond INT8 offline bot.
       </p>
     </div>
-  </div>
+  </section>
 
-  <!-- TWO-TRACK METHOD DEMO -->
-  <section class="band">
+  <!-- TWO-TRACK METHOD -->
+  <section class="band alt">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <div class="sec-kicker">01 / TWO-TRACK ADVERSARIAL METHOD</div>
-          <h2>Free local existence proofs vs. paid multi-seed meta distributions.</h2>
-        </div>
-        <div class="sec-meta">Strict Regime Separation · Matched Rules × Policy Eval</div>
+        <div class="kicker">01 / TWO-TRACK METHOD</div>
+        <h2>Free local existence proofs vs. paid multi-seed meta distributions.</h2>
       </div>
 
       <div class="split-2">
@@ -34,11 +31,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="ok">MIT · LOCAL</span>
           </div>
           <div class="panel-body">
-            <h3 style="margin-bottom:8px;">Existence proofs on your own machine</h3>
-            <p style="color:var(--ink-muted);font-size:14px;margin-bottom:14px;">
-              Implement the 6-method TypeScript adapter for any 1..N sequential game. Find crashes, conservation diffs, turn-cap stalls, infinite-loop cycles, and fastest-win bounds with deterministic <span class="mono">seed + action-index</span> replays.
+            <h3>Existence proofs on your own machine</h3>
+            <p class="muted" style="font-size:14px;margin-bottom:16px;">
+              Implement the 6-method adapter in TS/JS, Python, or C# .NET for any 1..N sequential turn-based game. Find crashes, conservation diffs, turn-cap stalls, infinite-loop cycles, and fastest-win bounds with deterministic <span class="mono">seed + action-index</span> replays.
             </p>
-            <div class="mono" style="font-size:12px;color:var(--ink-dim);border-top:1px solid var(--border-subtle);padding-top:10px;">
+            <div class="mono dim" style="font-size:12px;border-top:1px solid var(--border-subtle);padding-top:12px;">
               Answers: "Can a player break my ruleset or trigger a dead loop?"
             </div>
           </div>
@@ -47,31 +44,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="panel">
           <div class="panel-head">
             <span>TRACK 2 · MULTI-SEED ADVERSARIAL LEAGUE (STUDIO)</span>
-            <span class="ok">C99 / HEADLESS</span>
+            <span class="ok">PUFFERLIB · HEADLESS</span>
           </div>
           <div class="panel-body">
-            <h3 style="margin-bottom:8px;">True meta distributions &amp; dead-content telemetry</h3>
-            <p style="color:var(--ink-muted);font-size:14px;margin-bottom:14px;">
+            <h3>Measured meta distributions &amp; dead-content telemetry</h3>
+            <p class="muted" style="font-size:14px;margin-bottom:16px;">
               Multi-seed self-play across independent seeds with clustered 95% CIs, dead-card/building pick-vs-win telemetry (e.g., ARCHIA Bastion <span class="mono">4.1%</span> pick / <span class="mono">12.9%</span> WR), and optional <span class="mono">&lt;500 KiB</span> INT8 bot export.
             </p>
-            <div class="mono" style="font-size:12px;color:var(--ink-dim);border-top:1px solid var(--border-subtle);padding-top:10px;">
-              Answers: "Which faction, card, or seat actually dominates under optimal play?"
+            <div class="mono dim" style="font-size:12px;border-top:1px solid var(--border-subtle);padding-top:12px;">
+              Answers: "Which faction, card, or seat dominates under strong adversarial play?"
             </div>
           </div>
         </div>
       </div>
+
+      <div class="disclosure-box" style="margin-top:24px;">
+        <strong style="color:var(--ink);">Genre &amp; engine fit honesty:</strong>
+        Published cases so far: a 4-player hex wargame (<a class="link-action" style="font-size:12px;" href="/cases/archia">ARCHIA</a>) and a 2-player engine-builder (<a class="link-action" style="font-size:12px;" href="/cases/splendor">Splendor</a>). Fixed-tick and real-time titles (auto-battlers, tactical/RTS micro, action roguelikes, tower defense) are scoped per game in the free feasibility check.
+      </div>
     </div>
   </section>
 
-  <!-- TRANSPARENT OFFER LADDER -->
-  <section class="band alt">
+  <!-- OFFER LADDER -->
+  <section class="band">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <div class="sec-kicker">02 / TRANSPARENT OFFER LADDER</div>
-          <h2>Start with a feasibility verdict—no blind retainers.</h2>
-        </div>
-        <div class="sec-meta">Custom Integration &amp; Patch-CI Scoped After Diagnostic</div>
+        <div class="kicker">02 / TRANSPARENT OFFER LADDER</div>
+        <h2>Start with a feasibility verdict—no blind retainers.</h2>
       </div>
 
       <div class="grid-3">
@@ -81,23 +80,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="ok">FREE · 20 MIN</span>
           </div>
           <div class="panel-body">
-            <h3 style="margin-bottom:8px;">Free 20-min Feasibility Assessment</h3>
+            <h3>Free feasibility check</h3>
             <div class="mono ok" style="font-size:24px;font-weight:600;margin-bottom:10px;">$0</div>
-            <p style="color:var(--ink-muted);font-size:13.5px;">
-              Send your Steam page, tabletop rulebook, or repo. In a 20-minute assessment we tell you honestly whether your game fits free <span class="mono">metabreak check/hunt</span> or merits an adversarial RL diagnostic.
+            <p class="muted" style="font-size:14px;">
+              Send your Steam page, tabletop rulebook, or repo. In 20 minutes we tell you honestly whether your game fits free <span class="mono">metabreak check/hunt</span> or merits an adversarial RL diagnostic.
             </p>
           </div>
         </div>
 
-        <div class="panel" style="border-color:rgba(240, 180, 76, 0.55);">
+        <div class="panel" style="border-color:rgba(240, 180, 76, 0.5);">
           <div class="panel-head">
             <span>STEP 02</span>
-            <span class="warn-text">FIXED SCOPE</span>
+            <span>FIXED SCOPE</span>
           </div>
           <div class="panel-body">
-            <h3 style="margin-bottom:8px;">Scoped Paid Diagnostic</h3>
-            <div class="mono warn-text" style="font-size:24px;font-weight:600;margin-bottom:10px;">$1,500 – $3,000</div>
-            <p style="color:var(--ink-muted);font-size:13.5px;">
+            <h3>Scoped Paid Diagnostic</h3>
+            <div class="mono" style="font-size:24px;font-weight:600;margin-bottom:10px;color:var(--ink-bright);">$1,500 – $3,000</div>
+            <p class="muted" style="font-size:14px;">
               Scoped headless sim or adapter parity verification + multi-seed adversarial balance diagnostic report with Wilson/clustered CIs, dead-mechanic telemetry, and reproducible exploit traces.
             </p>
           </div>
@@ -109,9 +108,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span>POST-DIAGNOSTIC</span>
           </div>
           <div class="panel-body">
-            <h3 style="margin-bottom:8px;">Custom Integration &amp; Patch-CI</h3>
+            <h3>Custom Integration &amp; Patch-CI</h3>
             <div class="mono" style="font-size:24px;font-weight:600;margin-bottom:10px;color:var(--ink-bright);">Scoped on quote</div>
-            <p style="color:var(--ink-muted);font-size:13.5px;">
+            <p class="muted" style="font-size:14px;">
               Full C99/WASM rule-parity port, continuous PR balance gates, and custom <span class="mono">&lt;500 KiB</span> INT8 offline AI bot runtime integration (JS / C++ / Unity / Godot).
             </p>
           </div>
@@ -121,24 +120,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <!-- LIVE INTAKE FORM + BOT WAITLIST TOGGLE -->
-  <section class="band" id="waitlist">
+  <section class="band alt" id="waitlist">
     <div class="wrap">
       <div class="split-2" style="align-items:start;">
         <div>
-          <div class="sec-kicker">03 / DIRECT INTAKE · POST /api/assess</div>
-          <h2 style="margin-bottom:12px;">Assess my game's testability.</h2>
-          <p style="color:var(--ink-muted);font-size:14.5px;margin-bottom:20px;">
-            Drop a Steam store link, itch.io prototype, Kickstarter draft, or rules PDF for a free 20-minute feasibility assessment—or switch the mode to join the quiet waitlist for our standalone <span class="mono">&lt;500 KiB</span> offline INT8 bot exporter.
+          <div class="kicker">03 / DIRECT INTAKE · POST /api/assess</div>
+          <h2 style="margin-bottom:14px;">Free feasibility check.</h2>
+          <p class="muted" style="margin-bottom:24px;">
+            Drop a Steam store link, itch.io prototype, Kickstarter draft, or rules PDF—or switch the mode below to join the quiet waitlist for our standalone <span class="mono">&lt;500 KiB</span> offline INT8 bot exporter.
           </p>
           <div class="toggle-group" id="modeToggle">
-            <button type="button" class="toggle-btn active" data-mode="feasibility">Free 20-min Feasibility Assessment</button>
+            <button type="button" class="toggle-btn active" data-mode="feasibility">Free feasibility check</button>
             <button type="button" class="toggle-btn" data-mode="bot_waitlist">&lt;500 KiB Offline Bot Waitlist</button>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <span id="formHeader">FREE 20-MIN FEASIBILITY ASSESSMENT</span>
+            <span id="formHeader">FREE FEASIBILITY CHECK · 20-MIN VERDICT</span>
             <span>POST /api/assess</span>
           </div>
           <div class="panel-body">
@@ -151,13 +150,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 Studio Email
                 <input type="email" name="email" placeholder="design@yourstudio.com" required />
               </label>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="metaFields">
+              <div class="form-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;" id="metaFields">
                 <label>
                   Genre
                   <select name="genre">
                     <option value="deckbuilder">Deckbuilder / Roguelike</option>
                     <option value="wargame">Hex / Tactical Wargame</option>
                     <option value="autobattler">Auto-Battler / Draft</option>
+                    <option value="tactical-rts">Tactical / RTS Micro (Fixed-Tick)</option>
+                    <option value="tower-defense">Tower Defense</option>
+                    <option value="action-roguelike">Action Roguelike (Fixed-Tick)</option>
                     <option value="tabletop">Tabletop / Board Game</option>
                     <option value="tcg">TCG / Card Battler</option>
                   </select>
@@ -174,13 +176,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <label>
                 Notes (optional)
-                <textarea name="notes" rows="3" placeholder="Engine (Godot/Unity/TS/Tabletop), upcoming Steam Next Fest or print lock date..."></textarea>
+                <textarea name="notes" rows="3" placeholder="Engine (Godot/Unity/TS/C++/Tabletop), fixed-tick or turn-based, upcoming Next Fest or print lock..."></textarea>
               </label>
-              <label style="flex-direction:row;align-items:center;gap:8px;text-transform:none;font-size:12px;color:var(--ink);">
+              <label style="flex-direction:row;align-items:center;gap:8px;text-transform:none;font-size:13px;color:var(--ink);">
                 <input type="checkbox" name="wantOfflineBot" style="width:auto;" />
                 Also interested in exporting a &lt;500 KiB offline AI opponent
               </label>
-              <button type="submit" class="btn btn-primary" id="submitBtn">Assess my game's testability →</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Free feasibility check</button>
               <div id="formStatus" class="mono" style="font-size:12px;min-height:18px;"></div>
             </form>
           </div>
@@ -206,12 +208,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         if (currentMode === 'bot_waitlist') {
           urlInput.required = false;
           formHeader.textContent = '<500 KiB OFFLINE BOT RUNTIME WAITLIST';
-          submitBtn.textContent = 'Join offline bot waitlist →';
+          submitBtn.textContent = 'Join offline bot waitlist';
           metaFields.style.opacity = '0.7';
         } else {
           urlInput.required = true;
-          formHeader.textContent = 'FREE 20-MIN FEASIBILITY ASSESSMENT';
-          submitBtn.textContent = "Assess my game's testability →";
+          formHeader.textContent = 'FREE FEASIBILITY CHECK · 20-MIN VERDICT';
+          submitBtn.textContent = 'Free feasibility check';
           metaFields.style.opacity = '1';
         }
         formStatus.textContent = '';

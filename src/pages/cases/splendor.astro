@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import splendor from '../../data/manifests/splendor-claim-manifest.json';
+
+const off = splendor.official_space_cowboys_337_76;
+const tp = off.throughput_bench_py;
+const flywheel = off.exit_flywheel_summary;
+---
+
+<BaseLayout title="Splendor Case Study — Neural Search & Exploit Discovery | Metabreak" currentPath="/cases/splendor">
+  <section class="band" style="padding:52px 0 40px;">
+    <div class="wrap">
+      <div class="kicker">CASE 02 · 2P ENGINE BUILDER (UNAFFILIATED BASE-GAME RULES)</div>
+      <h1>Splendor: 100% CPU Neural Search &amp; Exploit Discovery</h1>
+      <p class="subhead">
+        Native C99 PufferLib environment running at 4.82M transitions/s on CPU—catching stalling exploits under naive PPO and outperforming MCTS-512 &amp; MCTS-1024 on paired deals.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/play/splendor">Open interactive replay scrubber →</a>
+        <a class="btn btn-mono" href="/manifests/splendor-claim-manifest.json">splendor-claim-manifest.json</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">VERIFIED MANIFEST METRICS</div>
+        <h2>Key findings across 3,584 G10 holdout games.</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">64 PAIRED DEALS · BASE RULES (337/76)</div>
+          <div class="card-stat ok">90.6% / 88.7%</div>
+          <h3>vs MCTS-512 &amp; MCTS-1024</h3>
+          <p class="muted" style="font-size:14px;">
+            <span class="mono">G10+PUCT(128)</span> scored 90.6% vs MCTS-512 and 88.7% vs MCTS-1024 with 0.00% turn-cap stalls across 3,584 G10 evaluation games.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">LITE VARIANT (320/67) · NAIVE SPARSE PPO</div>
+          <div class="card-stat err">59.7% stalls</div>
+          <h3>Stalling exploit caught</h3>
+          <p class="muted" style="font-size:14px;">
+            Under naive sparse terminal loss (gamma=0.995), early PPO policies mathematically learned to stall to the turn cap rather than risk losing—caught immediately by cap-rate telemetry.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">NATIVE C99 PUFFERLIB · 100% CPU</div>
+          <div class="card-stat ok">{(tp.raw_c_greedy_transitions_per_sec / 1e6).toFixed(2)}M / s</div>
+          <h3>{flywheel.total_positions.toLocaleString()} PUCT positions</h3>
+          <p class="muted" style="font-size:14px;">
+            Trained entirely on CPU (8 PyTorch threads) across {flywheel.generations} Expert Iteration generations and {flywheel.total_puct_games.toLocaleString()} PUCT self-play games.
+          </p>
+        </div>
+      </div>
+
+      <div class="disclosure-box" style="margin-top:28px;">
+        <strong style="color:var(--ink);">Rules &amp; variant separation disclosure:</strong>
+        {off.rules_label}. Metrics from the Lite variant (320/67) and Base-Game variant (337/76) are strictly partitioned in <a class="link-action" style="font-size:12px;" href="/manifests/splendor-claim-manifest.json">splendor-claim-manifest.json</a>. Unaffiliated research implementation; Splendor is a trademark of Space Cowboys.
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap closing-cta">
+      <div class="kicker" style="margin-bottom:0;">FREE FEASIBILITY CHECK</div>
+      <h2>Want to test if your game fits a headless RL eval?</h2>
+      <a class="btn btn-primary" href="/studios">Free feasibility check</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -5,14 +5,14 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
 ---
 
 <BaseLayout title="/agents — Machine-Readable Specs & Claim Manifests | Metabreak" currentPath="/agents">
-  <section class="band" style="padding:44px 0;">
+  <section class="band" style="padding:52px 0 72px;">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
         <div>
-          <div class="sec-kicker">MACHINE-READABLE SURFACE · /agents</div>
+          <div class="kicker">MACHINE-READABLE SURFACE · /agents</div>
           <h1>Specs, Adapter Contract &amp; Frozen Claim Manifests</h1>
         </div>
-        <a class="btn" href="/llms.txt">GET /llms.txt</a>
+        <a class="btn btn-mono" href="/llms.txt">GET /llms.txt</a>
       </div>
 
       <div class="split-2" style="margin-bottom:28px;">
@@ -22,7 +22,7 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
             <span>v{archia.manifest_version}</span>
           </div>
           <div class="panel-body">
-            <div class="kv-list" style="margin-bottom:14px;">
+            <div class="kv-list" style="margin-bottom:16px;">
               <div class="kv-row"><span>Git Commit</span><span class="mono">{archia.git_commit.slice(0, 12)}</span></div>
               <div class="kv-row"><span>Export SHA-256</span><span class="mono">{archia.js_web_export.sha256.slice(0, 16)}…</span></div>
               <div class="kv-row"><span>Regimes</span><span>2000g_3seed_league, 1000g_4x_mirror, 500g_short_run</span></div>
@@ -37,7 +37,7 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
             <span>v{splendor.manifest_version}</span>
           </div>
           <div class="panel-body">
-            <div class="kv-list" style="margin-bottom:14px;">
+            <div class="kv-list" style="margin-bottom:16px;">
               <div class="kv-row"><span>Git Commit</span><span class="mono">{splendor.git_commit.slice(0, 12)}</span></div>
               <div class="kv-row"><span>Total PUCT Positions</span><span class="mono">{splendor.official_space_cowboys_337_76.exit_flywheel_summary.total_positions.toLocaleString()}</span></div>
               <div class="kv-row"><span>Variants</span><span>Lite (320/67) &amp; Base-Game (337/76), strictly partitioned</span></div>
@@ -49,7 +49,7 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
 
       <div class="panel" style="margin-bottom:28px;">
         <div class="panel-head">
-          <span>METABREAK CLI · 6-METHOD ADAPTER CONTRACT (1..N SEQUENTIAL, TS/NODE)</span>
+          <span>METABREAK CLI · 6-METHOD ADAPTER CONTRACT (TS/JS, PYTHON, C# .NET)</span>
           <span>REPLAY = seed + number[]</span>
         </div>
         <div class="panel-body">
@@ -64,18 +64,26 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
   fingerprint(state: S): string; // deterministic state hash for replay & cycle detection
 }
 
-// CLI Commands:
+// Certified Workers (Protocol v1 over ephemeral loopback TCP + canonical JSON):
+//   - TypeScript / Node (in-process)
+//   - Python 3 (stdlib-only)
+//   - C# .NET 8 (pure rules, zero UnityEngine dependency)
+//   - Godot 4 GDScript (experimental)
+
+// CLI Commands (https://github.com/makotec-xyz/metabreak):
 // $ npx metabreak init
 // $ npx metabreak check ./game.ts --games 2000 --max-steps 200
 // $ npx metabreak hunt  ./game.ts --seconds 20
-// $ npx metabreak replay ./game.ts traces/cycle-418.json
+// $ npx metabreak replay ./game.ts traces/cycle-1.json
+// $ npx metabreak parity --authoritative ... --accelerator ...
+// $ npx metabreak verify-worker --cmd "..." --mode both
 // $ npx metabreak diff   before.json after.json`}</pre>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
-          <span>STUDIO INTAKE ENDPOINT</span>
+          <span>STUDIO INTAKE ENDPOINT · PUFFERLIB HEADLESS EVAL</span>
           <span>CLOUDFLARE PAGES FUNCTION</span>
         </div>
         <div class="panel-body">
@@ -86,7 +94,7 @@ Content-Type: application/json
   "kind": "feasibility" | "bot_waitlist",
   "email": "design@studio.com",
   "gameUrl": "https://store.steampowered.com/app/...",
-  "genre": "deckbuilder | wargame | autobattler | tabletop | tcg",
+  "genre": "deckbuilder | wargame | autobattler | tactical-rts | tower-defense | action-roguelike | tabletop | tcg",
   "players": "1p | 2p | 3-4p | 5p+",
   "wantOfflineBot": true
 }`}</pre>

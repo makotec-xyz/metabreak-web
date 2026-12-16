@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import archia from '../../data/manifests/archia-claim-manifest.json';
+
+const league = archia.eval_regimes['2000g_3seed_league'];
+const v3SeatSpread = league.seat_order_fairness.pass_v3_0d08ae4.spread_pp;
+const v4SeatSpread = league.seat_order_fairness.pass_v4.spread_pp;
+const v3FactionSpread = league.faction_balance_7_factions.pass_v3_spread_pp;
+const v4FactionSpread = league.faction_balance_7_factions.pass_v4_spread_pp;
+const bastion = league.building_telemetry_pass_v4.Bastion;
+const sacrifice = league.combat_bidding_telemetry_pass_v4.sacrifice_bid_gt_0;
+const exp = archia.js_web_export;
+
+const factionsData = Object.entries(league.faction_balance_7_factions.factions).map(([name, f]: [string, any]) => ({
+  name,
+  v3: f.v3_wr_pct,
+  v4: f.v4_wr_pct,
+  s401: f.cross_seed_wr_pct.seed_401,
+  s402: f.cross_seed_wr_pct.seed_402,
+  s403: f.cross_seed_wr_pct.seed_403
+}));
+
+const seatsData = {
+  v3: {
+    spread: v3SeatSpread,
+    vals: [
+      league.seat_order_fairness.pass_v3_0d08ae4.seat_a_pct,
+      league.seat_order_fairness.pass_v3_0d08ae4.seat_b_pct,
+      league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct,
+      league.seat_order_fairness.pass_v3_0d08ae4.seat_d_pct
+    ]
+  },
+  v4: {
+    spread: v4SeatSpread,
+    vals: [
+      league.seat_order_fairness.pass_v4.seat_a_pct,
+      league.seat_order_fairness.pass_v4.seat_b_pct,
+      league.seat_order_fairness.pass_v4.seat_c_pct,
+      league.seat_order_fairness.pass_v4.seat_d_pct
+    ]
+  }
+};
+
+const cabalV4 = (league.faction_balance_7_factions.factions as Record<string, any>)['Cabal'].v4_wr_pct;
+const seedC = league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct;
+---
+
+<BaseLayout title="ARCHIA Case Study — Example Release-Gate Oscilloscope | Metabreak" currentPath="/cases/archia">
+  <section class="band" style="padding:52px 0 40px;">
+    <div class="wrap">
+      <div class="kicker">CASE 01 · INTERNAL 4P ASYMMETRIC HEX RESEARCH BUILD</div>
+      <h1>ARCHIA: Pass v3 ↔ Pass v4 Release Gate</h1>
+      <p class="subhead">
+        Example release-gate report from 2,000 games of 3-seed League Self-Play—showing why honest patch gates flag regressions and dead content alongside improvements.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/play/archia">Play the {Math.round(exp.kib)} KiB INT8 bot →</a>
+        <a class="btn btn-mono" href="/manifests/archia-claim-manifest.json">archia-claim-manifest.json</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ARCHIA OSCILLOSCOPE -->
+  <section class="band alt" style="padding:48px 0 72px;">
+    <div class="wrap">
+      <div class="scope">
+        <div class="scope-bar">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span class="mono dim" style="font-size:12px;">PATCH:</span>
+            <div class="toggle-group" id="patchToggle">
+              <button class="toggle-btn" data-patch="v3">Pass v3 (0d08ae4)</button>
+              <button class="toggle-btn active" data-patch="v4">Pass v4 (Candidate)</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span class="mono dim" style="font-size:12px;">POLICY-POPULATION SENSITIVITY (v4):</span>
+            <div class="toggle-group" id="seedToggle">
+              <button class="toggle-btn seed active" data-seed="combined">3-Seed Combined</button>
+              <button class="toggle-btn seed" data-seed="s401">Seed 401</button>
+              <button class="toggle-btn seed" data-seed="s402">Seed 402</button>
+              <button class="toggle-btn seed" data-seed="s403">Seed 403</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gate-banner" id="gateBanner">
+          <span class="status-badge" id="gatePill">FLAGGED FOR DESIGN REVIEW</span>
+          <div class="gate-copy" id="gateCopy">
+            Pass v4 cut seat spread <strong class="mono">{v3SeatSpread} → {v4SeatSpread} pp</strong>, but 7-faction spread regressed <strong class="mono">{v3FactionSpread} → {v4FactionSpread} pp</strong> and Cabal fell to <strong class="mono">{cabalV4}%</strong>.
+          </div>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-col">
+            <div class="col-label">
+              <span>7-FACTION WIN RATE (LINE = 25% PARITY)</span>
+              <span id="factionSpreadLabel" class="mono err">SPREAD: {v4FactionSpread} pp</span>
+            </div>
+            <div id="factionBars"></div>
+          </div>
+
+          <div class="scope-col">
+            <div class="col-label">
+              <span>4-SEAT ORDER FAIRNESS</span>
+              <span id="seatSpreadLabel" class="mono ok">SPREAD: {v4SeatSpread} pp</span>
+            </div>
+            <div class="seat-grid" id="seatGrid"></div>
+
+            <div class="col-label" style="margin-top:8px;">
+              <span>DEAD-CONTENT TELEMETRY (PASS v4)</span>
+              <span class="mono err">DESIGNER ACTIONABLE</span>
+            </div>
+            <div class="dead-strip">
+              <div class="dead-cell">
+                <div class="dim" style="font-size:11px;">BASTION BUILDING</div>
+                <div class="err" style="font-size:16px;font-weight:600;margin:3px 0;">{bastion.pick_rate_pct}% pick · {bastion.wr_when_built_pct}% WR</div>
+                <div class="muted">{bastion.picks} / 8,000 seat-games</div>
+              </div>
+              <div class="dead-cell">
+                <div class="dim" style="font-size:11px;">SACRIFICE COMBAT BID</div>
+                <div class="err" style="font-size:16px;font-weight:600;margin:3px 0;">{sacrifice.share_pct}% share · {sacrifice.withdraw_success_pct}% OK</div>
+                <div class="muted">{sacrifice.count} / 49,480 seat-battles</div>
+              </div>
+            </div>
+
+            <div class="disclosure-box">
+              <strong style="color:var(--ink);">Methodology &amp; compute disclosure:</strong>
+              Per-seed columns reflect both seed variance and a 5.7× compute disparity (Seed 401 ran 47.2M steps vs 8.3M/8.4M for Seeds 402/403). Legacy ARCHIA markdown CIs are Wald 95% intervals; <span class="mono">vs_3x_random</span> uses exact 95% Wilson [98.1%, 100.0%]. Full provenance in <a class="link-action" style="font-size:12px;" href="/manifests/archia-claim-manifest.json">archia-claim-manifest.json</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap closing-cta">
+      <div class="kicker" style="margin-bottom:0;">WANT THIS FOR YOUR GAME?</div>
+      <h2>Send your rules link for a free 20-minute feasibility check.</h2>
+      <a class="btn btn-primary" href="/studios">Free feasibility check</a>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ factionsData, seatsData, v3SeatSpread, v4SeatSpread, v3FactionSpread, v4FactionSpread, cabalV4, seedC }}>
+    let state = { patch: 'v4', seed: 'combined' };
+
+    function renderScope() {
+      const barsEl = document.getElementById('factionBars');
+      const seatEl = document.getElementById('seatGrid');
+      const pill = document.getElementById('gatePill');
+      const copy = document.getElementById('gateCopy');
+      const fSpread = document.getElementById('factionSpreadLabel');
+      const sSpread = document.getElementById('seatSpreadLabel');
+
+      const key = state.patch === 'v3' ? 'v3' : (state.seed === 'combined' ? 'v4' : state.seed);
+      const vals = factionsData.map((f) => f[key]);
+      const spread = (Math.max(...vals) - Math.min(...vals)).toFixed(1);
+
+      fSpread.textContent = `SPREAD: ${spread} pp`;
+      fSpread.style.color = parseFloat(spread) > 12 ? 'var(--coral)' : 'var(--emerald)';
+
+      barsEl.innerHTML = factionsData
+        .map((f) => {
+          const val = f[key];
+          const width = Math.min(100, (val / 50) * 100);
+          const isAlert = val >= 32 || val <= 18;
+          const isParity = val >= 23 && val <= 27;
+          const fillCls = isAlert ? 'alert' : isParity ? '' : 'neutral';
+          const diff = state.patch === 'v4' && state.seed === 'combined' ? f.v4 - f.v3 : null;
+          const deltaHtml =
+            diff === null
+              ? ''
+              : ` <span style="font-size:11px;color:${
+                  Math.abs(diff) < 1 ? 'var(--ink-dim)' : diff > 0 ? 'var(--emerald)' : 'var(--coral)'
+                }">${diff > 0 ? '+' : ''}${diff.toFixed(1)}</span>`;
+          return `
+            <div class="bar-row">
+              <div class="bar-name">${f.name}</div>
+              <div class="bar-track">
+                <div class="parity-line"></div>
+                <div class="bar-fill ${fillCls}" style="width:${width}%"></div>
+              </div>
+              <div class="bar-num">${val.toFixed(1)}%${deltaHtml}</div>
+            </div>`;
+        })
+        .join('');
+
+      const sData = seatsData[state.patch];
+      sSpread.textContent = `SPREAD: ${sData.spread.toFixed(1)} pp`;
+      sSpread.style.color = sData.spread > 10 ? 'var(--coral)' : 'var(--emerald)';
+      seatEl.innerHTML = ['Seat A', 'Seat B', 'Seat C', 'Seat D']
+        .map((lbl, i) => {
+          const v = sData.vals[i];
+          const col = v >= 31 || v <= 20 ? 'var(--coral)' : 'var(--ink)';
+          return `<div class="seat-cell"><span class="mono dim" style="font-size:12px;">${lbl}</span><span class="mono" style="font-size:18px;font-weight:600;color:${col}">${v.toFixed(1)}%</span></div>`;
+        })
+        .join('');
+
+      const bohemiaObj = factionsData.find((f) => f.name === 'Bohemia');
+
+      if (state.patch === 'v3') {
+        pill.textContent = 'PASS v3 · SEAT SKEW ALERT';
+        copy.innerHTML = `7-faction spread is <strong class="mono">${v3FactionSpread} pp</strong>, but Seat C spikes to <strong class="mono">${seedC}%</strong> (<strong class="mono">${v3SeatSpread} pp</strong> seat spread).`;
+      } else if (state.seed !== 'combined' && bohemiaObj) {
+        pill.textContent = `POPULATION SENSITIVITY · ${state.seed.toUpperCase()}`;
+        copy.innerHTML = `Isolating <strong class="mono">${state.seed.toUpperCase()}</strong>: Bohemia reads <strong class="mono">${bohemiaObj[state.seed].toFixed(1)}%</strong> vs combined <strong class="mono">${bohemiaObj.v4.toFixed(1)}%</strong>. Always evaluate across multiple seeds and equal budgets.`;
+      } else {
+        pill.textContent = 'FLAGGED FOR DESIGN REVIEW';
+        copy.innerHTML = `Pass v4 cut seat spread <strong class="mono">${v3SeatSpread} → ${v4SeatSpread} pp</strong>, but 7-faction spread regressed <strong class="mono">${v3FactionSpread} → ${v4FactionSpread} pp</strong> and Cabal fell to <strong class="mono">${cabalV4}%</strong>.`;
+      }
+    }
+
+    document.querySelectorAll('#patchToggle button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#patchToggle button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.patch = btn.dataset.patch;
+        renderScope();
+      });
+    });
+
+    document.querySelectorAll('#seedToggle button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#seedToggle button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.seed = btn.dataset.seed;
+        if (state.patch === 'v3') {
+          state.patch = 'v4';
+          document.querySelectorAll('#patchToggle button').forEach((b) => b.classList.toggle('active', b.dataset.patch === 'v4'));
+        }
+        renderScope();
+      });
+    });
+
+    renderScope();
+  </script>
+</BaseLayout>

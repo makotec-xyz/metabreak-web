@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import archia from '../../data/manifests/archia-claim-manifest.json';
+import splendor from '../../data/manifests/splendor-claim-manifest.json';
+
+const league = archia.eval_regimes['2000g_3seed_league'];
+const v4FactionSpread = league.faction_balance_7_factions.pass_v4_spread_pp;
+const v3Seat = league.seat_order_fairness.pass_v3_0d08ae4.spread_pp;
+const v4Seat = league.seat_order_fairness.pass_v4.spread_pp;
+const exportKib = Math.round(archia.js_web_export.kib);
+const splendorMcts512Pct = Number(
+  ((splendor as any).official_space_cowboys_337_76?.holdout_g10_puct_vs_mcts?.mcts_512?.winrate * 100 || 90.625).toFixed(1)
+);
+---
+
+<BaseLayout title="Cases — Published Adversarial Balance Studies | Metabreak" currentPath="/cases">
+  <section class="band" style="padding:56px 0 44px;">
+    <div class="wrap">
+      <div class="kicker">PUBLISHED RESEARCH CASES</div>
+      <h1>Every number backed by a frozen manifest.</h1>
+      <p class="subhead">
+        Two completed internal research builds showing release-gate regressions, dead-content discovery, multi-seed sensitivity, and shippable offline AI exports.
+      </p>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap split-2">
+      <div class="card">
+        <div class="mono dim" style="font-size:12px;">4P ASYMMETRIC HEX WARGAME · 7 FACTIONS</div>
+        <div class="card-stat err">{v4FactionSpread} pp flagged</div>
+        <h3>ARCHIA Release-Gate Study</h3>
+        <p class="muted" style="font-size:14px;">
+          2,000-game 3-seed League Self-Play comparing Pass v3 vs Pass v4: seat spread improved {v3Seat} → {v4Seat} pp while 7-faction spread regressed to {v4FactionSpread} pp, plus dead-content telemetry and a {exportKib} KiB browser bot.
+        </p>
+        <div class="card-links">
+          <a class="link-action" href="/cases/archia">Open interactive oscilloscope →</a>
+          <a class="btn" style="padding:8px 14px;" href="/play/archia">Play {exportKib} KiB bot</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mono dim" style="font-size:12px;">2P ENGINE BUILDER · UNAFFILIATED BASE RULES</div>
+        <div class="card-stat ok">{splendorMcts512Pct}% vs MCTS-512</div>
+        <h3>Splendor Neural Search &amp; Exploit Study</h3>
+        <p class="muted" style="font-size:14px;">
+          100% CPU-trained Expert Iteration over 2,396,885 positions: caught a 59.7% stalling exploit under naive sparse PPO, overturned heuristic Noble meta, and achieved 0.00% turn-cap rate across 3,584 G10 eval games.
+        </p>
+        <div class="card-links">
+          <a class="link-action" href="/cases/splendor">Read full study →</a>
+          <a class="btn" style="padding:8px 14px;" href="/play/splendor">Scrub replay</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

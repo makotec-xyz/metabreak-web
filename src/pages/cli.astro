@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="CLI — Metabreak Check, Hunt & Multi-Runtime Parity | Metabreak"
+  description="Free MIT CLI for turn-based 1..N sequential games in TypeScript/JS, Python, C# .NET 8, and Godot 4."
+  currentPath="/cli"
+>
+  <section class="band" style="padding:56px 0 48px;">
+    <div class="wrap">
+      <div class="kicker">FREE · MIT · LOCAL EXISTENCE PROOFS</div>
+      <h1>Metabreak CLI</h1>
+      <p class="subhead">
+        Check invariants, hunt reproducible exploit lines, and verify cross-language rule parity locally—zero GPU, zero RL setup.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-mono" id="copyInstallBtn">
+          $ npx metabreak init
+        </button>
+        <a class="btn" href="https://github.com/makotec-xyz/metabreak" target="_blank" rel="noopener">
+          GitHub Repository ↗
+        </a>
+        <a class="link-action" href="/agents">Adapter &amp; Protocol Spec →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTED RUNTIMES -->
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">MULTI-RUNTIME WORKERS</div>
+        <h2>Run natively in your game's language.</h2>
+        <p class="sec-lead">
+          Turn-based, 1–N sequential games (solo roguelikes, deckbuilders, card, board, tactics). All workers share Protocol v1 over ephemeral loopback TCP + canonical JSON.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="mono ok" style="font-size:12px;">CERTIFIED · IN-PROCESS</div>
+          <h3>TypeScript / JavaScript</h3>
+          <p class="muted" style="font-size:14px;">
+            Direct Node ESM execution at &gt;1M steps/s. Supports both mutable and functional <span class="mono">step()</span> via <span class="mono">seed + actionIndex[]</span> replay.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mono ok" style="font-size:12px;">CERTIFIED · STDLIB ONLY</div>
+          <h3>Python 3 &amp; C# .NET 8</h3>
+          <p class="muted" style="font-size:14px;">
+            Zero-dependency Python stdlib worker and pure C# .NET 8 worker (zero <span class="mono">UnityEngine</span> dependency)—live-certified bit-for-bit against TS via <span class="mono">verify-worker</span>.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">PREVIEW · EXPERIMENTAL</div>
+          <h3>Godot 4 (GDScript)</h3>
+          <p class="muted" style="font-size:14px;">
+            Pure <span class="mono">RefCounted</span> GDScript 4 worker included in <span class="mono">workers/godot/</span> for headless scene-free rules testing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE OUTPUT: CHECK + HUNT + BALANCE CARD -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">SAMPLE OUTPUT · EXAMPLES/BROKEN-DECKBUILDER.TS</div>
+        <h2>What a single local run catches.</h2>
+      </div>
+
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <span>SAMPLE OUTPUT · TERMINAL</span>
+            <span>CHECK · HUNT · REPLAY</span>
+          </div>
+          <div class="panel-body">
+            <div class="cmd-box">
+              <span><span class="ok">$</span> npx metabreak hunt ./examples/broken-deckbuilder.ts --seconds 1</span>
+            </div>
+            <pre class="term-log">{`METABREAK · Broken Deckbuilder (1P Demo)
+  games: 300  |  failures: 3  |  breaks hunted: 3
+
+  [check] exception (seed=1, shrunk 11 -> 6 steps):
+          Zero-mana division in unstable_transmute (turn=2)
+  [hunt]  cycle detected (seed=1, loop len 2):
+          spark_ritual -> echo_crystal (infinite mana)
+  [hunt]  fastest_win:solo (seed=49, 2 steps, score=1350):
+          overcharge -> shatter_lance
+
+  repro:  $ npx metabreak replay ./game.ts traces/cycle-1.json
+  out:    balance-card.html  balance-card.svg  check-report.v1.json`}</pre>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>SAMPLE OUTPUT · SHAREABLE BALANCE CARD</span>
+            <span>HTML + SVG</span>
+          </div>
+          <div class="panel-body">
+            <div style="border:1px solid var(--border);border-radius:10px;background:var(--bg-deep);padding:18px;font-family:var(--mono);margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px;">
+                <span class="ok">BROKEN-DECKBUILDER (SAMPLE)</span>
+                <span class="err">3 BREAKS HUNTED</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px;">
+                  <div class="dim" style="font-size:11px;">GAMES</div>
+                  <div style="font-size:20px;font-weight:600;">300</div>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px;">
+                  <div class="dim" style="font-size:11px;">FAILURES</div>
+                  <div class="err" style="font-size:20px;font-weight:600;">3</div>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px;">
+                  <div class="dim" style="font-size:11px;">HUNTED</div>
+                  <div class="err" style="font-size:20px;font-weight:600;">3</div>
+                </div>
+              </div>
+              <div class="muted" style="font-size:12px;">
+                Emits self-contained HTML + crisp SVG cards for READMEs, Discord, and GitHub Action job summaries.
+              </div>
+            </div>
+            <p class="muted" style="font-size:14px;">
+              Free <span class="mono">check + hunt</span> proves an exploit exists locally. Ready to measure full meta distributions under strong adversarial play? <a class="link-action" href="/studios">Explore Studio evals →</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARITY & VERIFY-WORKER -->
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">DIFFERENTIAL PARITY &amp; CI</div>
+        <h2>Prove your fast simulator matches your shipping engine.</h2>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <h3><span class="mono">metabreak parity</span></h3>
+          <p class="muted" style="font-size:14px;">
+            Run identical seeded trajectories across two workers (e.g., C# .NET shipping rules vs Python/C99 RL simulator). Any state-hash, legal-action, or outcome divergence is auto-shrunk to a minimal repro trace.
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="mono">metabreak verify-worker</span> &amp; GitHub Action</h3>
+          <p class="muted" style="font-size:14px;">
+            7-check conformance suite (handshake, golden Mulberry32 vectors, batch cancellation, graceful shutdown, reference fixture parity) plus a drop-in <span class="mono">action.yml</span> for PR gates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.getElementById('copyInstallBtn')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      navigator.clipboard?.writeText('npx metabreak init');
+      const prev = btn.textContent;
+      btn.textContent = 'Copied: npx metabreak init';
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1600);
+    });
+  </script>
+</BaseLayout>

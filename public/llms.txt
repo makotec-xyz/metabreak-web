@@ -1,9 +1,13 @@
 # Metabreak (metabreak.dev)
-> Adversarial RL Game-Balance, Deterministic Rule/Exploit Checking, and Shippable <500 KiB INT8 AI Bots. Built by Makotec.
+> Adversarial playtesting for systems-heavy games. Free CLI for turn-based games today; studio RL evals (PufferLib) for anything deterministic & headless. Built by Makotec.
 
 ## Primary Surfaces
-- Homepage (CLI + Example Release-Gate Oscilloscope): https://metabreak.dev/
-- Studio Adversarial Eval & Feasibility Intake: https://metabreak.dev/studios
+- Homepage (Overview): https://metabreak.dev/
+- Free CLI (TS/JS, Python, C# .NET 8, Godot 4 preview): https://metabreak.dev/cli
+- Studio Adversarial Eval & Free Feasibility Check: https://metabreak.dev/studios
+- Published Cases Index: https://metabreak.dev/cases
+- ARCHIA Release-Gate Case Study: https://metabreak.dev/cases/archia
+- Splendor Neural Search Case Study: https://metabreak.dev/cases/splendor
 - Live Playable 268 KiB INT8 Browser Bot (ARCHIA): https://metabreak.dev/play/archia
 - Interactive Splendor Replay (G10+PUCT vs MCTS-1024): https://metabreak.dev/play/splendor
 - Machine-Readable Specs & Adapter Contract: https://metabreak.dev/agents
@@ -12,12 +16,11 @@
 - ARCHIA Manifest: https://metabreak.dev/manifests/archia-claim-manifest.json
 - Splendor Manifest: https://metabreak.dev/manifests/splendor-claim-manifest.json
 
-## Free CLI (`metabreak`)
-- Commands: `metabreak init`, `metabreak check`, `metabreak hunt`, `metabreak replay`, `metabreak diff`
-- Adapter contract: 6-method TypeScript/Node interface for 1..N sequential players (supports mutable or functional `step()`).
+## Free CLI (`metabreak` — https://github.com/makotec-xyz/metabreak)
+- Commands: `init`, `check`, `hunt`, `replay`, `parity`, `verify-worker`, `diff`
+- Certified workers: TS/JS (in-process), Python 3 (stdlib), C# .NET 8 (pure rules); experimental Godot 4 GDScript.
 - Deterministic replay: `seed + number[]` (indices into `legal(state)`).
-- Free tier produces local existence proofs (crashes, invariant violations, turn-cap stalls, fastest-win bounds, max-score, fingerprint cycles) + HTML & SVG Balance Cards.
-- Paid tier delivers multi-seed RL adversarial balance distributions, dead-content telemetry, and optional <500 KiB INT8 offline bots.
 
 ## Studio Intake API
 - `POST /api/assess` — JSON `{ kind: "feasibility" | "bot_waitlist", email, gameUrl?, genre?, players?, notes?, wantOfflineBot? }`
+- Genres: `deckbuilder | wargame | autobattler | tactical-rts | tower-defense | action-roguelike | tabletop | tcg`

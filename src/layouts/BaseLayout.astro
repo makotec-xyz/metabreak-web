@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = 'Adversarial RL game-balance testing, deterministic exploit hunting, and shippable sub-millisecond INT8 bots.',
+  description = 'Adversarial playtesting for systems-heavy games. Free CLI for turn-based games today; studio evals for anything that runs headless.',
   currentPath = '/'
 } = Astro.props;
 ---
@@ -43,14 +43,14 @@ const {
             </svg>
           </div>
           <span class="brand-name">Metabreak</span>
-          <span class="brand-pill">metabreak.dev</span>
+          <span class="brand-domain">metabreak.dev</span>
         </a>
-        <nav class="site-nav">
-          <a href="/" class={currentPath === '/' ? 'active' : ''}>CLI + Gate</a>
-          <a href="/play/archia" class={currentPath === '/play/archia' ? 'active' : ''}>Play ARCHIA</a>
-          <a href="/play/splendor" class={currentPath === '/play/splendor' ? 'active' : ''}>Splendor Replay</a>
-          <a href="/agents" class={`mono ${currentPath === '/agents' ? 'active' : ''}`}>/agents</a>
-          <a href="/studios" class="nav-cta">Studios</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/cli" class={currentPath === '/cli' ? 'active' : ''}>CLI</a>
+          <a href="/studios" class={`hide-sm ${currentPath === '/studios' ? 'active' : ''}`}>Studios</a>
+          <a href="/cases" class={currentPath.startsWith('/cases') ? 'active' : ''}>Cases</a>
+          <a href="/play/archia" class={`hide-sm ${currentPath.startsWith('/play') ? 'active' : ''}`}>Play</a>
+          <a href="/studios" class="nav-cta">Free feasibility check</a>
         </nav>
       </div>
     </header>
@@ -62,7 +62,8 @@ const {
     <footer class="site-footer">
       <div class="wrap foot-inner">
         <span>Metabreak · metabreak.dev · Built by Makotec</span>
-        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;">
+          <a href="https://github.com/makotec-xyz/metabreak" target="_blank" rel="noopener">GitHub</a>
           <a href="/agents">/agents</a>
           <a href="/llms.txt">llms.txt</a>
           <a href="/manifests/archia-claim-manifest.json">archia-manifest.json</a>

@@ -6,417 +6,205 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
 const league = archia.eval_regimes['2000g_3seed_league'];
 const v3SeatSpread = league.seat_order_fairness.pass_v3_0d08ae4.spread_pp;
 const v4SeatSpread = league.seat_order_fairness.pass_v4.spread_pp;
-const v3FactionSpread = league.faction_balance_7_factions.pass_v3_spread_pp;
 const v4FactionSpread = league.faction_balance_7_factions.pass_v4_spread_pp;
-const exportKib = Math.round(archia.js_web_export.kib);
-const exportMs = archia.js_web_export.timing_ms_per_move.node_ms.toFixed(2);
+const factionsByName = league.faction_balance_7_factions.factions as Record<string, any>;
+const bohemia = factionsByName['Bohemia'];
+const cabal = factionsByName['Cabal'];
 const bastion = league.building_telemetry_pass_v4.Bastion;
-const sacrifice = league.combat_bidding_telemetry_pass_v4.sacrifice_bid_gt_0;
-const bohemia = league.faction_balance_7_factions.factions.Bohemia;
-const cabal = league.faction_balance_7_factions.factions.Cabal;
+const exportKib = Math.round(archia.js_web_export.kib);
 
-const factionsData = Object.entries(league.faction_balance_7_factions.factions).map(([name, f]: [string, any]) => ({
-  name,
-  v3: f.v3_wr_pct,
-  v4: f.v4_wr_pct,
-  s401: f.cross_seed_wr_pct.seed_401,
-  s402: f.cross_seed_wr_pct.seed_402,
-  s403: f.cross_seed_wr_pct.seed_403
-}));
-
-const seatsData = {
-  v3: {
-    spread: v3SeatSpread,
-    vals: [
-      league.seat_order_fairness.pass_v3_0d08ae4.seat_a_pct,
-      league.seat_order_fairness.pass_v3_0d08ae4.seat_b_pct,
-      league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct,
-      league.seat_order_fairness.pass_v3_0d08ae4.seat_d_pct
-    ]
-  },
-  v4: {
-    spread: v4SeatSpread,
-    vals: [
-      league.seat_order_fairness.pass_v4.seat_a_pct,
-      league.seat_order_fairness.pass_v4.seat_b_pct,
-      league.seat_order_fairness.pass_v4.seat_c_pct,
-      league.seat_order_fairness.pass_v4.seat_d_pct
-    ]
-  }
-};
+const splendorMcts512Pct = Number(
+  ((splendor as any).official_space_cowboys_337_76?.holdout_g10_puct_vs_mcts?.mcts_512?.winrate * 100 || 90.625).toFixed(1)
+);
 ---
 
 <BaseLayout title="Metabreak — Catch balance regressions before your players do." currentPath="/">
-  <!-- SPLIT EDITORIAL HERO: DIRECTION B (TACTICAL STRATEGY STUDIO) -->
+  <!-- SECTION 1: HERO (STRICTLY 3 HEADLINE NUMBERS ON THE REGRESSION CARD) -->
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">ADVERSARIAL PLAYTESTING FOR STRATEGY STUDIOS</div>
+        <div class="kicker">ADVERSARIAL PLAYTESTING FOR SYSTEMS-HEAVY GAMES</div>
         <h1>Catch balance regressions before your players do.</h1>
         <p class="subhead">
-          Start free in 10 minutes with <span class="mono" style="color:var(--ink-bright);">metabreak check</span> + <span class="mono" style="color:var(--ink-bright);">hunt</span> for deterministic bug, stall, and exploit-line proofs in any 1..N sequential game—or bring in our multi-seed RL league for studio release gates and sub-millisecond offline bots.
+          RL agents play your game thousands of times and report what's overpowered, dead, or exploitable. Free CLI for turn-based games today; studio evals for anything that runs headless.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-mono" href="#cli">$ npx metabreak hunt →</a>
-          <a class="btn" href="/studios">Studio Assessment → /studios</a>
-        </div>
-
-        <!-- STRICTLY <= 3 HEADLINE NUMBERS ABOVE THE FOLD -->
-        <div class="kpi-row">
-          <div class="kpi-chip">
-            <div class="num">{v3SeatSpread} → {v4SeatSpread} pp</div>
-            <div class="lbl">
-              ARCHIA 4P seat spread (v3→v4)
-              <span class="warn">Factions flagged {v3FactionSpread}→{v4FactionSpread} pp</span>
-            </div>
-          </div>
-          <div class="kpi-chip">
-            <div class="num">90.6%</div>
-            <div class="lbl">2P Splendor base rules vs MCTS-512 (64 paired deals)</div>
-          </div>
-          <div class="kpi-chip">
-            <div class="num">{exportKib} KiB</div>
-            <div class="lbl">ARCHIA JS INT8 weights ({exportMs} ms Node forward pass)</div>
-          </div>
+          <button type="button" class="btn btn-primary btn-mono" id="copyCliBtn">
+            $ npx metabreak hunt
+          </button>
+          <a class="link-action" href="/cli" style="padding:0 6px;">Docs →</a>
+          <a class="btn" href="/studios">Free feasibility check</a>
         </div>
       </div>
 
-      <!-- Stylized 37-Hex ARCHIA Release-Gate Telemetry Card -->
-      <div class="tactical-card">
-        <div class="tc-head">
-          <span style="color:var(--ink-muted);">ARCHIA // EXAMPLE RELEASE GATE</span>
-          <span class="status-badge">FLAGGED FOR REVIEW</span>
+      <!-- Simplified ARCHIA Regression Card (Only 3 manifest-bound numbers) -->
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <span class="mono dim" style="font-size:12px;">ARCHIA · PASS v4</span>
+          <span class="status-badge">FLAGGED</span>
         </div>
-        <div class="tc-body">
-          <div class="hex-stage">
-            <svg viewBox="0 0 150 138" width="150" height="138" fill="none" aria-hidden="true">
-              <g stroke="#2a364c" stroke-width="1.2">
-                <polygon points="75,47 89,55 89,71 75,79 61,71 61,55" fill="rgba(60,212,149,0.22)" stroke="#3cd495" />
-                <polygon points="75,15 89,23 89,39 75,47 61,39 61,23" fill="rgba(242,100,87,0.28)" stroke="#f26457" />
-                <polygon points="103,31 117,39 117,55 103,63 89,55 89,39" fill="rgba(240,180,76,0.22)" stroke="#f0b44c" />
-                <polygon points="103,63 117,71 117,87 103,95 89,87 89,71" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
-                <polygon points="75,79 89,87 89,103 75,111 61,103 61,87" fill="rgba(242,100,87,0.22)" stroke="#f26457" />
-                <polygon points="47,63 61,71 61,87 47,95 33,87 33,71" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
-                <polygon points="47,31 61,39 61,55 47,63 33,55 33,39" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
-                <polygon points="19,47 33,55 33,71 19,79 5,71 5,55" fill="rgba(255,255,255,0.02)" />
-                <polygon points="131,47 145,55 145,71 131,79 117,71 117,55" fill="rgba(255,255,255,0.02)" />
-                <polygon points="47,95 61,103 61,119 47,127 33,119 33,103" fill="rgba(255,255,255,0.02)" />
-                <polygon points="103,95 117,103 117,119 103,127 89,119 89,103" fill="rgba(255,255,255,0.02)" />
-              </g>
-              <text x="75" y="66" text-anchor="middle" fill="#eef2f7" font-family="IBM Plex Mono" font-size="9" font-weight="600">37 HEX</text>
-              <text x="75" y="34" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono" font-size="8">{bohemia.v4_wr_pct}%</text>
-              <text x="75" y="98" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono" font-size="8">{cabal.v4_wr_pct}%</text>
-            </svg>
-            <div class="hex-legend">
-              <div class="hex-row"><span style="color:var(--ink-muted)">Seat Spread</span><span class="ok">{v3SeatSpread} → {v4SeatSpread} pp</span></div>
-              <div class="hex-row"><span style="color:var(--ink-muted)">Faction Spread</span><span class="err">{v3FactionSpread} → {v4FactionSpread} pp</span></div>
-              <div class="hex-row"><span style="color:var(--ink-muted)">Bohemia (Top)</span><span class="err">{bohemia.v4_wr_pct}% (+{bohemia.delta_pp})</span></div>
-              <div class="hex-row"><span style="color:var(--ink-muted)">Cabal (Floor)</span><span class="err">{cabal.v4_wr_pct}% ({cabal.delta_pp})</span></div>
-              <div class="hex-row"><span style="color:var(--ink-muted)">League Sample</span><span>2,000 games</span></div>
+
+        <div class="hero-hex-row">
+          <svg viewBox="0 0 150 138" width="124" height="114" fill="none" aria-hidden="true">
+            <g stroke="#2a364c" stroke-width="1.2">
+              <polygon points="75,47 89,55 89,71 75,79 61,71 61,55" fill="rgba(60,212,149,0.22)" stroke="#3cd495" />
+              <polygon points="75,15 89,23 89,39 75,47 61,39 61,23" fill="rgba(242,100,87,0.28)" stroke="#f26457" />
+              <polygon points="103,31 117,39 117,55 103,63 89,55 89,39" fill="rgba(100,116,139,0.22)" stroke="#64748b" />
+              <polygon points="103,63 117,71 117,87 103,95 89,87 89,71" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
+              <polygon points="75,79 89,87 89,103 75,111 61,103 61,87" fill="rgba(242,100,87,0.22)" stroke="#f26457" />
+              <polygon points="47,63 61,71 61,87 47,95 33,87 33,71" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
+              <polygon points="47,31 61,39 61,55 47,63 33,55 33,39" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
+            </g>
+          </svg>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="muted">7-faction spread</span>
+              <span class="val">{v4FactionSpread} pp</span>
+            </div>
+            <div class="hero-stat">
+              <span class="muted">Bohemia (top)</span>
+              <span class="val">{bohemia.v4_wr_pct}%</span>
+            </div>
+            <div class="hero-stat">
+              <span class="muted">Cabal (floor)</span>
+              <span class="val">{cabal.v4_wr_pct}%</span>
             </div>
           </div>
-          <div class="tc-foot">
-            <span class="warn-text">GATE NOTE:</span> Pass v4 cut seat spread, but 7-faction spread regressed to {v4FactionSpread} pp and Cabal fell to {cabal.v4_wr_pct}%. <a href="#oscilloscope" style="color:var(--amber);text-decoration:underline;">Inspect full diff ↓</a>
-          </div>
         </div>
+
+        <a class="link-action" href="/cases/archia">Read the case →</a>
       </div>
     </div>
   </div>
 
-  <!-- 01 / FREE XMAS-BREAK CLI: METABREAK CHECK + HUNT -->
-  <section class="band alt" id="cli">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">01 / FREE LOCAL CLI · TYPE-SAFE TS/NODE · 1..N SEQUENTIAL GAMES</div>
-          <h2>Metabreak Check + Hunt: local existence proofs in 10 minutes.</h2>
-        </div>
-        <div class="sec-meta">Zero RL · Zero GPU · Mutable or Functional step() · MIT</div>
-      </div>
-
-      <div class="split-2">
-        <div class="panel">
-          <div class="panel-head">
-            <span>FREE TIER · EXISTENCE PROOFS (LOCAL)</span>
-            <span>init · check · hunt · replay · diff</span>
-          </div>
-          <div class="panel-body">
-            <div class="cmd-box">
-              <span><span class="ok">$</span> npx metabreak hunt ./game.ts --seconds 20</span>
-              <button class="btn btn-mono" style="padding:4px 10px;font-size:11px;" id="copyHuntBtn">COPY</button>
-            </div>
-            <div class="term-log">
-              <div>[metabreak] 6-method adapter (1..N sequential, seed + action-index replay)</div>
-              <div class="ok">[check]     2,000 rollouts · determinism 100% · 0 unhandled exceptions</div>
-              <div class="err">[hunt]      fastest_win (solo): 2 turns · repro: traces/fastest-win.json</div>
-              <div class="err">[hunt]      cycle detected: repeated fingerprint at turn 4 (infinite mana)</div>
-              <div class="err">[check]     stall_rate: 8.4% hit max-steps cap · shrunk to 9 actions</div>
-              <div>[artifact]  wrote balance-card.html + balance-card.svg (README/X ready)</div>
-              <div>[replay]    $ npx metabreak replay ./game.ts traces/cycle-418.json</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <span>LADDER · EXISTENCE PROOFS → META DISTRIBUTIONS</span>
-            <span>SHAREABLE BALANCE CARD</span>
-          </div>
-          <div class="panel-body">
-            <div style="border:1px solid rgba(60, 212, 149, 0.4);border-radius:10px;background:var(--bg-deep);padding:16px;font-family:var(--mono);margin-bottom:16px;">
-              <div style="display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px;">
-                <span class="ok">METABREAK CARD // BROKEN-DECKBUILDER</span>
-                <span class="err">2 BREAKS HUNTED</span>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
-                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:9px;">
-                  <div style="font-size:10px;color:var(--ink-dim);">GAMES</div>
-                  <div style="font-size:18px;font-weight:600;">2,000</div>
-                </div>
-                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:9px;">
-                  <div style="font-size:10px;color:var(--ink-dim);">FAILURES</div>
-                  <div style="font-size:18px;font-weight:600;" class="err">14</div>
-                </div>
-                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:9px;">
-                  <div style="font-size:10px;color:var(--ink-dim);">BREAKS HUNTED</div>
-                  <div style="font-size:18px;font-weight:600;" class="err">2</div>
-                </div>
-              </div>
-              <div style="font-size:11.5px;color:var(--ink-muted);">
-                Free <span style="color:var(--ink);">check + hunt</span> proves an exploit <em>exists</em> locally. Paid <a href="/studios" class="warn-text" style="text-decoration:underline;">Studio Adversarial Eval</a> measures the full multi-seed meta distribution.
-              </div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn btn-mono" href="/agents" style="font-size:12px;padding:9px 14px;">Inspect 6-Method Adapter Spec →</a>
-              <a class="btn btn-mono" href="/studios#waitlist" style="font-size:12px;padding:9px 14px;">&lt;500 KiB Bot Waitlist</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 / INTERACTIVE ARCHIA EXAMPLE RELEASE-GATE OSCILLOSCOPE -->
-  <section class="band" id="oscilloscope">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">02 / EXAMPLE RELEASE-GATE REPORT · ARCHIA (INTERNAL 4P HEX RESEARCH BUILD)</div>
-          <h2>Honest release gates flag regressions and dead content.</h2>
-        </div>
-        <div class="sec-meta">Regime: 2,000-game 3-seed League · 25.0% = 4P Parity</div>
-      </div>
-
-      <div class="scope">
-        <div class="scope-bar">
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span class="mono" style="font-size:11px;color:var(--ink-dim);">PATCH:</span>
-            <div class="toggle-group" id="patchToggle">
-              <button class="toggle-btn" data-patch="v3">Pass v3 (0d08ae4)</button>
-              <button class="toggle-btn active" data-patch="v4">Pass v4 (Candidate)</button>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span class="mono" style="font-size:11px;color:var(--ink-dim);">POLICY-POPULATION SENSITIVITY (v4):</span>
-            <div class="toggle-group" id="seedToggle">
-              <button class="toggle-btn seed active" data-seed="combined">3-Seed Combined</button>
-              <button class="toggle-btn seed" data-seed="s401">Seed 401</button>
-              <button class="toggle-btn seed" data-seed="s402">Seed 402</button>
-              <button class="toggle-btn seed" data-seed="s403">Seed 403</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="gate-banner" id="gateBanner">
-          <span class="status-badge" id="gatePill">FLAGGED FOR DESIGN REVIEW</span>
-          <div class="gate-copy" id="gateCopy">
-            Example Release-Gate Report: Pass v4 cut seat spread <strong class="mono">{v3SeatSpread} → {v4SeatSpread} pp</strong>, but 7-faction spread regressed <strong class="mono">{v3FactionSpread} → {v4FactionSpread} pp</strong> and Cabal fell to <strong class="mono">17.4%</strong>.
-          </div>
-        </div>
-
-        <div class="scope-grid">
-          <div class="scope-col">
-            <div class="col-label">
-              <span>7-FACTION WIN RATE (LINE = 25% PARITY)</span>
-              <span id="factionSpreadLabel" class="mono err">SPREAD: {v4FactionSpread} pp</span>
-            </div>
-            <div id="factionBars"></div>
-          </div>
-
-          <div class="scope-col">
-            <div class="col-label">
-              <span>4-SEAT ORDER FAIRNESS</span>
-              <span id="seatSpreadLabel" class="mono ok">SPREAD: {v4SeatSpread} pp</span>
-            </div>
-            <div class="seat-grid" id="seatGrid"></div>
-
-            <div class="col-label" style="margin-top:6px;">
-              <span>DEAD-CONTENT TELEMETRY (PASS v4)</span>
-              <span class="mono err">DESIGNER ACTIONABLE</span>
-            </div>
-            <div class="dead-strip">
-              <div class="dead-cell">
-                <div style="color:var(--ink-dim);font-size:10px;">BASTION BUILDING</div>
-                <div class="err" style="font-size:15.5px;font-weight:600;margin:2px 0;">{bastion.pick_rate_pct}% pick · {bastion.wr_when_built_pct}% WR</div>
-                <div style="color:var(--ink-muted);font-size:11px;">{bastion.picks} / 8,000 seat-games</div>
-              </div>
-              <div class="dead-cell">
-                <div style="color:var(--ink-dim);font-size:10px;">SACRIFICE COMBAT BID</div>
-                <div class="err" style="font-size:15.5px;font-weight:600;margin:2px 0;">{sacrifice.share_pct}% share · {sacrifice.withdraw_success_pct}% OK</div>
-                <div style="color:var(--ink-muted);font-size:11px;">{sacrifice.count} / 49,480 seat-battles</div>
-              </div>
-            </div>
-
-            <div class="telemetry-note">
-              <strong>Policy-population sensitivity disclosure:</strong> Per-seed columns reflect both seed variance and a 5.7× compute disparity (Seed 401 ran 47.2M steps vs 8.3M/8.4M for Seeds 402/403). Legacy ARCHIA markdown CIs are Wald 95%; see <a href="/manifests/archia-claim-manifest.json" style="color:var(--amber);text-decoration:underline;">archia-claim-manifest.json</a>.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 / LIVE PLAYABLE & INTERACTIVE PROOF DEMOS -->
+  <!-- SECTION 2: TWO WAYS IN -->
   <section class="band alt">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <div class="sec-kicker">03 / ZERO-BACKEND BROWSER PROOFS</div>
-          <h2>Play the exported bot or scrub the replay.</h2>
-        </div>
-        <div class="sec-meta">100% Static · Client-Side Execution</div>
+        <div class="kicker">TWO WAYS IN</div>
+        <h2>Start free on your laptop, or scale to a studio league.</h2>
       </div>
 
       <div class="split-2">
-        <div class="panel">
-          <div class="panel-head">
-            <span>ARCHIA · LIVE PLAYABLE 268 KiB INT8 AI</span>
-            <span class="ok">PURE JS · 0.25 ms NODE</span>
-          </div>
-          <div class="panel-body">
-            <h3 style="margin-bottom:8px;">4-Player Asymmetric Hex Wargame</h3>
-            <p style="color:var(--ink-muted);font-size:14px;margin-bottom:18px;">
-              Play directly in your browser against the INT8 weights exported from League Self-Play. Zero server inference, zero GPU, offline-ready.
-            </p>
-            <a class="btn btn-primary" href="/play/archia">Launch ARCHIA Browser Arena →</a>
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">FREE · MIT · LOCAL</div>
+          <h3>Free CLI</h3>
+          <p class="muted">
+            Turn-based, 1–N players: card, board, deckbuilder, tactics. Write a 6-method adapter in TS/JS, Python, or C# .NET and get reproducible exploit traces in minutes.
+          </p>
+          <div class="card-links">
+            <a class="link-action" href="/cli">CLI quickstart →</a>
+            <a class="muted" style="font-size:14px;text-decoration:none;" href="https://github.com/makotec-xyz/metabreak" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <span>SPLENDOR · INTERACTIVE REPLAY SCRUBBER</span>
-            <span class="ok">90.6% vs MCTS-512</span>
-          </div>
-          <div class="panel-body">
-            <h3 style="margin-bottom:8px;">2P Base-Game Rules (Unaffiliated)</h3>
-            <p style="color:var(--ink-muted);font-size:14px;margin-bottom:18px;">
-              Step move-by-move through <span class="mono">G10+PUCT(128)</span> vs <span class="mono">MctsBot(1024)</span> — trained 100% on CPU across <span class="mono">{splendor.official_space_cowboys_337_76.exit_flywheel_summary.total_positions.toLocaleString()}</span> self-play positions.
-            </p>
-            <a class="btn" href="/play/splendor">Open Splendor Replay Scrubber →</a>
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">FROM $1,500 · HEADLESS RL</div>
+          <h3>Studio eval</h3>
+          <p class="muted">
+            Auto-battlers, tactical and RTS micro, action roguelikes, tower defense, deckbuilders. If your rules step headless and deterministic from a seed, we can train against them.
+          </p>
+          <div class="card-links">
+            <a class="link-action" href="/studios">Studio evals &amp; pricing →</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <script is:inline define:vars={{ factionsData, seatsData }}>
-    let state = { patch: 'v4', seed: 'combined' };
+  <!-- SECTION 3: WHAT YOU GET BACK -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">WHAT YOU GET BACK</div>
+        <h2>Actionable balance evidence, not vague playtest notes.</h2>
+      </div>
 
-    function renderScope() {
-      const barsEl = document.getElementById('factionBars');
-      const seatEl = document.getElementById('seatGrid');
-      const pill = document.getElementById('gatePill');
-      const copy = document.getElementById('gateCopy');
-      const fSpread = document.getElementById('factionSpreadLabel');
-      const sSpread = document.getElementById('seatSpreadLabel');
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-stat ok">{v3SeatSpread} → {v4SeatSpread} pp</div>
+          <h3>Overpowered &amp; seat-skewed</h3>
+          <p class="muted">
+            Measure faction and turn-order spread across patches so you catch regressions before launch day.
+          </p>
+        </div>
 
-      const key = state.patch === 'v3' ? 'v3' : (state.seed === 'combined' ? 'v4' : state.seed);
-      const vals = factionsData.map((f) => f[key]);
-      const spread = (Math.max(...vals) - Math.min(...vals)).toFixed(1);
+        <div class="card">
+          <div class="card-stat err">{bastion.pick_rate_pct}% pick</div>
+          <h3>Dead content</h3>
+          <p class="muted">
+            Surface cards, buildings, and bids strong agents ignore—like ARCHIA's Bastion ({bastion.wr_when_built_pct}% WR when built).
+          </p>
+        </div>
 
-      fSpread.textContent = `SPREAD: ${spread} pp`;
-      fSpread.style.color = parseFloat(spread) > 12 ? 'var(--coral)' : 'var(--emerald)';
+        <div class="card">
+          <div class="card-stat" style="color:var(--ink-bright);">seed + steps</div>
+          <h3>Exploits &amp; stalls</h3>
+          <p class="muted">
+            Every crash, infinite loop, or degenerate win line ships with a shrunk, deterministic replay trace.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      barsEl.innerHTML = factionsData
-        .map((f) => {
-          const val = f[key];
-          const width = Math.min(100, (val / 50) * 100);
-          const isAlert = val >= 32 || val <= 18;
-          const isParity = val >= 23 && val <= 27;
-          const fillCls = isAlert ? 'alert' : isParity ? '' : 'neutral';
-          const diff = state.patch === 'v4' && state.seed === 'combined' ? f.v4 - f.v3 : null;
-          const deltaHtml =
-            diff === null
-              ? ''
-              : ` <span style="font-size:11px;color:${
-                  Math.abs(diff) < 1 ? 'var(--ink-dim)' : diff > 0 ? 'var(--emerald)' : 'var(--coral)'
-                }">${diff > 0 ? '+' : ''}${diff.toFixed(1)}</span>`;
-          return `
-            <div class="bar-row">
-              <div class="bar-name">${f.name}</div>
-              <div class="bar-track">
-                <div class="parity-line"></div>
-                <div class="bar-fill ${fillCls}" style="width:${width}%"></div>
-              </div>
-              <div class="bar-num">${val.toFixed(1)}%${deltaHtml}</div>
-            </div>`;
-        })
-        .join('');
+  <!-- SECTION 4: CASES -->
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">PUBLISHED CASES</div>
+        <h2>Inspect the data—or play the exported bot.</h2>
+      </div>
 
-      const sData = seatsData[state.patch];
-      sSpread.textContent = `SPREAD: ${sData.spread.toFixed(1)} pp`;
-      sSpread.style.color = sData.spread > 10 ? 'var(--coral)' : 'var(--emerald)';
-      seatEl.innerHTML = ['Seat A', 'Seat B', 'Seat C', 'Seat D']
-        .map((lbl, i) => {
-          const v = sData.vals[i];
-          const col = v >= 31 || v <= 20 ? 'var(--coral)' : 'var(--ink)';
-          return `<div class="seat-cell"><span class="seat-label">${lbl}</span><span class="seat-val" style="color:${col}">${v.toFixed(1)}%</span></div>`;
-        })
-        .join('');
+      <div class="split-2">
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">4P ASYMMETRIC HEX WARGAME</div>
+          <div class="card-stat ok">{exportKib} KiB bot</div>
+          <h3>ARCHIA</h3>
+          <p class="muted">
+            3-seed League Self-Play release gate comparing Pass v3 vs Pass v4, dead-content telemetry, and a live playable INT8 browser export.
+          </p>
+          <div class="card-links">
+            <a class="link-action" href="/cases/archia">Read case →</a>
+            <a class="btn" style="padding:8px 14px;" href="/play/archia">Play live bot</a>
+          </div>
+        </div>
 
-      if (state.patch === 'v3') {
-        pill.textContent = 'PASS v3 · SEAT SKEW ALERT';
-        copy.innerHTML =
-          'Example Release-Gate Report: 7-faction spread is <strong class="mono">9.8 pp</strong>, but Seat C spikes to <strong class="mono">33.3%</strong> (<strong class="mono">12.8 pp</strong> seat spread).';
-      } else if (state.seed !== 'combined') {
-        pill.textContent = `POPULATION SENSITIVITY · ${state.seed.toUpperCase()}`;
-        copy.innerHTML = `Isolating <strong class="mono">${state.seed.toUpperCase()}</strong>: Bohemia reads <strong class="mono">${factionsData[0][state.seed].toFixed(1)}%</strong> vs combined <strong class="mono">32.6%</strong>. Always evaluate across multiple seeds and equal budgets.`;
-      } else {
-        pill.textContent = 'FLAGGED FOR DESIGN REVIEW';
-        copy.innerHTML =
-          'Example Release-Gate Report: Pass v4 cut seat spread <strong class="mono">12.8 → 7.2 pp</strong>, but 7-faction spread regressed <strong class="mono">9.8 → 15.2 pp</strong> and Cabal fell to <strong class="mono">17.4%</strong>.';
-      }
-    }
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">2P ENGINE BUILDER (UNAFFILIATED)</div>
+          <div class="card-stat ok">{splendorMcts512Pct}%</div>
+          <h3>Splendor</h3>
+          <p class="muted">
+            CPU-trained neural search beating MCTS-512 across 64 paired deals on 2P base-game rules, plus an interactive move-by-move replay scrubber.
+          </p>
+          <div class="card-links">
+            <a class="link-action" href="/cases/splendor">Read case →</a>
+            <a class="btn" style="padding:8px 14px;" href="/play/splendor">Scrub replay</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    document.querySelectorAll('#patchToggle button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#patchToggle button').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.patch = btn.dataset.patch;
-        renderScope();
-      });
-    });
+  <!-- SECTION 5: CLOSING CTA BAND -->
+  <section class="band">
+    <div class="wrap closing-cta">
+      <div class="kicker" style="margin-bottom:0;">FREE FEASIBILITY CHECK</div>
+      <h2>Not sure which track fits? Send a link, get a verdict in 20 minutes.</h2>
+      <a class="btn btn-primary" href="/studios">Free feasibility check</a>
+    </div>
+  </section>
 
-    document.querySelectorAll('#seedToggle button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#seedToggle button').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.seed = btn.dataset.seed;
-        if (state.patch === 'v3') {
-          state.patch = 'v4';
-          document.querySelectorAll('#patchToggle button').forEach((b) => b.classList.toggle('active', b.dataset.patch === 'v4'));
-        }
-        renderScope();
-      });
-    });
-
-    document.getElementById('copyHuntBtn')?.addEventListener('click', (e) => {
-      navigator.clipboard?.writeText('npx metabreak hunt ./game.ts --seconds 20');
+  <script is:inline>
+    document.getElementById('copyCliBtn')?.addEventListener('click', (e) => {
       const btn = e.currentTarget;
-      btn.textContent = 'COPIED';
-      setTimeout(() => (btn.textContent = 'COPY'), 1400);
+      navigator.clipboard?.writeText('npx metabreak hunt');
+      const prev = btn.textContent;
+      btn.textContent = 'Copied: npx metabreak hunt';
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1600);
     });
-
-    renderScope();
   </script>
 </BaseLayout>
