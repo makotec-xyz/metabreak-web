@@ -1,16 +1,16 @@
-# Metabreak (metabreak.gg)
+# Metabreak (metabreak.dev)
 > Adversarial RL Game-Balance, Deterministic Rule/Exploit Checking, and Shippable <500 KiB INT8 AI Bots. Built by Makotec.
 
 ## Primary Surfaces
-- Homepage (CLI + Example Release-Gate Oscilloscope): https://metabreak.gg/
-- Studio Adversarial Eval & Feasibility Intake: https://metabreak.gg/studios
-- Live Playable 268 KiB INT8 Browser Bot (ARCHIA): https://metabreak.gg/play/archia
-- Interactive Splendor Replay (G10+PUCT vs MCTS-1024): https://metabreak.gg/play/splendor
-- Machine-Readable Specs & Adapter Contract: https://metabreak.gg/agents
+- Homepage (CLI + Example Release-Gate Oscilloscope): https://metabreak.dev/
+- Studio Adversarial Eval & Feasibility Intake: https://metabreak.dev/studios
+- Live Playable 268 KiB INT8 Browser Bot (ARCHIA): https://metabreak.dev/play/archia
+- Interactive Splendor Replay (G10+PUCT vs MCTS-1024): https://metabreak.dev/play/splendor
+- Machine-Readable Specs & Adapter Contract: https://metabreak.dev/agents
 
 ## Frozen Claim Manifests (JSON)
-- ARCHIA Manifest: https://metabreak.gg/manifests/archia-claim-manifest.json
-- Splendor Manifest: https://metabreak.gg/manifests/splendor-claim-manifest.json
+- ARCHIA Manifest: https://metabreak.dev/manifests/archia-claim-manifest.json
+- Splendor Manifest: https://metabreak.dev/manifests/splendor-claim-manifest.json
 
 ## Free CLI (`metabreak`)
 - Commands: `metabreak init`, `metabreak check`, `metabreak hunt`, `metabreak replay`, `metabreak diff`

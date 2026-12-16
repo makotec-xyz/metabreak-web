@@ -1,4 +1,4 @@
-# metabreak-web (`metabreak.gg`)
+# metabreak-web (`metabreak.dev`)
 
 Static-first Astro + TypeScript website for **Metabreak** — Adversarial RL Game-Balance, Deterministic Invariant/Exploit Checking (`metabreak check` / `metabreak hunt`), and Shippable `<500 KiB` INT8 AI Bots.
 
