@@ -6,14 +6,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Studios — Adversarial Balance Evaluation & Feasibility | Metabreak"
   currentPath="/studios"
 >
-  <div class="hero" style="padding:52px 0 44px;">
+  <div class="hero" style="padding:52px 0 46px;">
     <div class="wrap">
-      <div class="kicker">
-        <span class="kicker-dot"></span>
-        FOR STRATEGY, DECKBUILDER &amp; TABLETOP STUDIOS
-      </div>
-      <h1>Two-track adversarial evaluation for pre-launch &amp; live patches.</h1>
-      <p class="subhead">
+      <div class="eyebrow">FOR STRATEGY, DECKBUILDER &amp; TABLETOP STUDIOS</div>
+      <h1 style="max-width:860px;">Two-track adversarial evaluation for pre-launch &amp; live patches.</h1>
+      <p class="subhead" style="max-width:720px;margin-bottom:0;">
         When random rollouts and playtest spreadsheets miss emergent loops, seat skew, or dead mechanics, we run matched multi-seed adversarial RL and deliver a verifiable release-gate diff—plus an optional sub-millisecond INT8 offline bot.
       </p>
     </div>
@@ -41,7 +38,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p style="color:var(--ink-muted);font-size:14px;margin-bottom:14px;">
               Implement the 6-method TypeScript adapter for any 1..N sequential game. Find crashes, conservation diffs, turn-cap stalls, infinite-loop cycles, and fastest-win bounds with deterministic <span class="mono">seed + action-index</span> replays.
             </p>
-            <div class="mono" style="font-size:12px;color:var(--ink-dim);border-top:1px solid var(--line-subtle);padding-top:10px;">
+            <div class="mono" style="font-size:12px;color:var(--ink-dim);border-top:1px solid var(--border-subtle);padding-top:10px;">
               Answers: "Can a player break my ruleset or trigger a dead loop?"
             </div>
           </div>
@@ -57,7 +54,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p style="color:var(--ink-muted);font-size:14px;margin-bottom:14px;">
               Multi-seed self-play across independent seeds with clustered 95% CIs, dead-card/building pick-vs-win telemetry (e.g., ARCHIA Bastion <span class="mono">4.1%</span> pick / <span class="mono">12.9%</span> WR), and optional <span class="mono">&lt;500 KiB</span> INT8 bot export.
             </p>
-            <div class="mono" style="font-size:12px;color:var(--ink-dim);border-top:1px solid var(--line-subtle);padding-top:10px;">
+            <div class="mono" style="font-size:12px;color:var(--ink-dim);border-top:1px solid var(--border-subtle);padding-top:10px;">
               Answers: "Which faction, card, or seat actually dominates under optimal play?"
             </div>
           </div>
@@ -81,25 +78,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="panel">
           <div class="panel-head">
             <span>STEP 01</span>
-            <span class="ok">FREE · 20 MIN / 48H</span>
+            <span class="ok">FREE · 20 MIN</span>
           </div>
           <div class="panel-body">
-            <h3 style="margin-bottom:8px;">Feasibility Assessment</h3>
+            <h3 style="margin-bottom:8px;">Free 20-min Feasibility Assessment</h3>
             <div class="mono ok" style="font-size:24px;font-weight:600;margin-bottom:10px;">$0</div>
             <p style="color:var(--ink-muted);font-size:13.5px;">
-              Send your Steam page, tabletop rulebook, or repo. Within 48 hours we tell you honestly whether your game fits free <span class="mono">metabreak check/hunt</span> or merits an adversarial RL diagnostic.
+              Send your Steam page, tabletop rulebook, or repo. In a 20-minute assessment we tell you honestly whether your game fits free <span class="mono">metabreak check/hunt</span> or merits an adversarial RL diagnostic.
             </p>
           </div>
         </div>
 
-        <div class="panel" style="border-color:var(--signal);">
+        <div class="panel" style="border-color:rgba(240, 180, 76, 0.55);">
           <div class="panel-head">
             <span>STEP 02</span>
-            <span class="ok">FIXED SCOPE</span>
+            <span class="warn-text">FIXED SCOPE</span>
           </div>
           <div class="panel-body">
             <h3 style="margin-bottom:8px;">Scoped Paid Diagnostic</h3>
-            <div class="mono ok" style="font-size:24px;font-weight:600;margin-bottom:10px;">$1,500 – $3,000</div>
+            <div class="mono warn-text" style="font-size:24px;font-weight:600;margin-bottom:10px;">$1,500 – $3,000</div>
             <p style="color:var(--ink-muted);font-size:13.5px;">
               Scoped headless sim or adapter parity verification + multi-seed adversarial balance diagnostic report with Wilson/clustered CIs, dead-mechanic telemetry, and reproducible exploit traces.
             </p>
@@ -131,17 +128,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="sec-kicker">03 / DIRECT INTAKE · POST /api/assess</div>
           <h2 style="margin-bottom:12px;">Assess my game's testability.</h2>
           <p style="color:var(--ink-muted);font-size:14.5px;margin-bottom:20px;">
-            Drop a Steam store link, itch.io prototype, Kickstarter draft, or rules PDF. Or switch the mode to join the quiet waitlist for our standalone <span class="mono">&lt;500 KiB</span> offline INT8 bot exporter.
+            Drop a Steam store link, itch.io prototype, Kickstarter draft, or rules PDF for a free 20-minute feasibility assessment—or switch the mode to join the quiet waitlist for our standalone <span class="mono">&lt;500 KiB</span> offline INT8 bot exporter.
           </p>
           <div class="toggle-group" id="modeToggle">
-            <button type="button" class="toggle-btn active" data-mode="feasibility">Studio Feasibility Assessment</button>
+            <button type="button" class="toggle-btn active" data-mode="feasibility">Free 20-min Feasibility Assessment</button>
             <button type="button" class="toggle-btn" data-mode="bot_waitlist">&lt;500 KiB Offline Bot Waitlist</button>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <span id="formHeader">FEASIBILITY ASSESSMENT · 48H TURNAROUND</span>
+            <span id="formHeader">FREE 20-MIN FEASIBILITY ASSESSMENT</span>
             <span>POST /api/assess</span>
           </div>
           <div class="panel-body">
@@ -213,7 +210,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           metaFields.style.opacity = '0.7';
         } else {
           urlInput.required = true;
-          formHeader.textContent = 'FEASIBILITY ASSESSMENT · 48H TURNAROUND';
+          formHeader.textContent = 'FREE 20-MIN FEASIBILITY ASSESSMENT';
           submitBtn.textContent = "Assess my game's testability →";
           metaFields.style.opacity = '1';
         }

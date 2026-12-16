@@ -1,5 +1,5 @@
 ---
-import '../styles/dark-mako.css';
+import '../styles/tactical-studio.css';
 
 interface Props {
   title: string;
@@ -23,7 +23,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -31,15 +31,25 @@ const {
     <header class="site-header">
       <div class="wrap nav-inner">
         <a class="brand" href="/">
-          <div class="brand-mark"><span></span></div>
+          <div class="brand-hex">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true">
+              <polygon
+                points="14,2 25,8 25,20 14,26 3,20 3,8"
+                stroke="#f0b44c"
+                stroke-width="2"
+                fill="rgba(240,180,76,0.12)"
+              />
+              <polygon points="14,8 19,11 19,17 14,20 9,17 9,11" fill="#3cd495" />
+            </svg>
+          </div>
           <span class="brand-name">Metabreak</span>
-          <span class="brand-domain">metabreak.gg</span>
+          <span class="brand-pill">metabreak.gg</span>
         </a>
         <nav class="site-nav">
           <a href="/" class={currentPath === '/' ? 'active' : ''}>CLI + Gate</a>
           <a href="/play/archia" class={currentPath === '/play/archia' ? 'active' : ''}>Play ARCHIA</a>
           <a href="/play/splendor" class={currentPath === '/play/splendor' ? 'active' : ''}>Splendor Replay</a>
-          <a href="/agents" class={currentPath === '/agents' ? 'active' : ''}>/agents</a>
+          <a href="/agents" class={`mono ${currentPath === '/agents' ? 'active' : ''}`}>/agents</a>
           <a href="/studios" class="nav-cta">Studios</a>
         </nav>
       </div>

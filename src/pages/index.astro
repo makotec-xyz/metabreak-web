@@ -12,6 +12,8 @@ const exportKib = Math.round(archia.js_web_export.kib);
 const exportMs = archia.js_web_export.timing_ms_per_move.node_ms.toFixed(2);
 const bastion = league.building_telemetry_pass_v4.Bastion;
 const sacrifice = league.combat_bidding_telemetry_pass_v4.sacrifice_bid_gt_0;
+const bohemia = league.faction_balance_7_factions.factions.Bohemia;
+const cabal = league.faction_balance_7_factions.factions.Cabal;
 
 const factionsData = Object.entries(league.faction_balance_7_factions.factions).map(([name, f]: [string, any]) => ({
   name,
@@ -45,44 +47,76 @@ const seatsData = {
 ---
 
 <BaseLayout title="Metabreak — Catch balance regressions before your players do." currentPath="/">
-  <!-- HERO: CLI-FIRST + STRICTLY <= 3 HEADLINE NUMBERS -->
+  <!-- SPLIT EDITORIAL HERO: DIRECTION B (TACTICAL STRATEGY STUDIO) -->
   <div class="hero">
-    <div class="wrap">
-      <div class="kicker">
-        <span class="kicker-dot"></span>
-        ADVERSARIAL RL · DETERMINISTIC EXPLOIT HUNTING · SHIPPABLE INT8 BOTS
-      </div>
-      <h1>Catch balance regressions before your players do.</h1>
-      <p class="subhead">
-        Start free in 10 minutes with <span class="mono" style="color:var(--ink-bright);">metabreak check</span> + <span class="mono" style="color:var(--ink-bright);">hunt</span> for deterministic bug, stall, and exploit-line proofs in any 1..N sequential game—or bring in our multi-seed RL league for studio balance gates and sub-millisecond offline bots.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#cli">$ npx metabreak hunt →</a>
-        <a class="btn" href="/studios">Studio Assessment → /studios</a>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">ADVERSARIAL PLAYTESTING FOR STRATEGY STUDIOS</div>
+        <h1>Catch balance regressions before your players do.</h1>
+        <p class="subhead">
+          Start free in 10 minutes with <span class="mono" style="color:var(--ink-bright);">metabreak check</span> + <span class="mono" style="color:var(--ink-bright);">hunt</span> for deterministic bug, stall, and exploit-line proofs in any 1..N sequential game—or bring in our multi-seed RL league for studio release gates and sub-millisecond offline bots.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-mono" href="#cli">$ npx metabreak hunt →</a>
+          <a class="btn" href="/studios">Studio Assessment → /studios</a>
+        </div>
+
+        <!-- STRICTLY <= 3 HEADLINE NUMBERS ABOVE THE FOLD -->
+        <div class="kpi-row">
+          <div class="kpi-chip">
+            <div class="num">{v3SeatSpread} → {v4SeatSpread} pp</div>
+            <div class="lbl">
+              ARCHIA 4P seat spread (v3→v4)
+              <span class="warn">Factions flagged {v3FactionSpread}→{v4FactionSpread} pp</span>
+            </div>
+          </div>
+          <div class="kpi-chip">
+            <div class="num">90.6%</div>
+            <div class="lbl">2P Splendor base rules vs MCTS-512 (64 paired deals)</div>
+          </div>
+          <div class="kpi-chip">
+            <div class="num">{exportKib} KiB</div>
+            <div class="lbl">ARCHIA JS INT8 weights ({exportMs} ms Node forward pass)</div>
+          </div>
+        </div>
       </div>
 
-      <!-- STRICTLY <= 3 HEADLINE NUMBERS ABOVE THE FOLD -->
-      <div class="receipts">
-        <div class="receipt">
-          <div class="receipt-tag"><span>01 / ARCHIA 4P LEAGUE</span><span>2,000 GAMES</span></div>
-          <div class="receipt-val">{v3SeatSpread} → {v4SeatSpread} pp</div>
-          <div class="receipt-desc">
-            Pass v3 → v4 seat-order spread.<br />
-            <span class="receipt-flag">Faction spread flagged: {v3FactionSpread} → {v4FactionSpread} pp</span>
-          </div>
+      <!-- Stylized 37-Hex ARCHIA Release-Gate Telemetry Card -->
+      <div class="tactical-card">
+        <div class="tc-head">
+          <span style="color:var(--ink-muted);">ARCHIA // EXAMPLE RELEASE GATE</span>
+          <span class="status-badge">FLAGGED FOR REVIEW</span>
         </div>
-        <div class="receipt">
-          <div class="receipt-tag"><span>02 / SPLENDOR 2P BASE</span><span>64 PAIRED DEALS</span></div>
-          <div class="receipt-val">90.6%</div>
-          <div class="receipt-desc">
-            <span class="mono">G10+PUCT(128)</span> vs MCTS-512 on 2P base-game rules (unaffiliated, 0% cap across 3,584 G10 eval games).
+        <div class="tc-body">
+          <div class="hex-stage">
+            <svg viewBox="0 0 150 138" width="150" height="138" fill="none" aria-hidden="true">
+              <g stroke="#2a364c" stroke-width="1.2">
+                <polygon points="75,47 89,55 89,71 75,79 61,71 61,55" fill="rgba(60,212,149,0.22)" stroke="#3cd495" />
+                <polygon points="75,15 89,23 89,39 75,47 61,39 61,23" fill="rgba(242,100,87,0.28)" stroke="#f26457" />
+                <polygon points="103,31 117,39 117,55 103,63 89,55 89,39" fill="rgba(240,180,76,0.22)" stroke="#f0b44c" />
+                <polygon points="103,63 117,71 117,87 103,95 89,87 89,71" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
+                <polygon points="75,79 89,87 89,103 75,111 61,103 61,87" fill="rgba(242,100,87,0.22)" stroke="#f26457" />
+                <polygon points="47,63 61,71 61,87 47,95 33,87 33,71" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
+                <polygon points="47,31 61,39 61,55 47,63 33,55 33,39" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
+                <polygon points="19,47 33,55 33,71 19,79 5,71 5,55" fill="rgba(255,255,255,0.02)" />
+                <polygon points="131,47 145,55 145,71 131,79 117,71 117,55" fill="rgba(255,255,255,0.02)" />
+                <polygon points="47,95 61,103 61,119 47,127 33,119 33,103" fill="rgba(255,255,255,0.02)" />
+                <polygon points="103,95 117,103 117,119 103,127 89,119 89,103" fill="rgba(255,255,255,0.02)" />
+              </g>
+              <text x="75" y="66" text-anchor="middle" fill="#eef2f7" font-family="IBM Plex Mono" font-size="9" font-weight="600">37 HEX</text>
+              <text x="75" y="34" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono" font-size="8">{bohemia.v4_wr_pct}%</text>
+              <text x="75" y="98" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono" font-size="8">{cabal.v4_wr_pct}%</text>
+            </svg>
+            <div class="hex-legend">
+              <div class="hex-row"><span style="color:var(--ink-muted)">Seat Spread</span><span class="ok">{v3SeatSpread} → {v4SeatSpread} pp</span></div>
+              <div class="hex-row"><span style="color:var(--ink-muted)">Faction Spread</span><span class="err">{v3FactionSpread} → {v4FactionSpread} pp</span></div>
+              <div class="hex-row"><span style="color:var(--ink-muted)">Bohemia (Top)</span><span class="err">{bohemia.v4_wr_pct}% (+{bohemia.delta_pp})</span></div>
+              <div class="hex-row"><span style="color:var(--ink-muted)">Cabal (Floor)</span><span class="err">{cabal.v4_wr_pct}% ({cabal.delta_pp})</span></div>
+              <div class="hex-row"><span style="color:var(--ink-muted)">League Sample</span><span>2,000 games</span></div>
+            </div>
           </div>
-        </div>
-        <div class="receipt">
-          <div class="receipt-tag"><span>03 / SHIPPABLE WEIGHTS</span><span>INT8 · NODE</span></div>
-          <div class="receipt-val">{exportKib} KiB</div>
-          <div class="receipt-desc">
-            ARCHIA JS INT8 weights running at <span class="mono">{exportMs} ms</span> Node forward pass (<span class="mono">64/64</span> top-1 parity).
+          <div class="tc-foot">
+            <span class="warn-text">GATE NOTE:</span> Pass v4 cut seat spread, but 7-faction spread regressed to {v4FactionSpread} pp and Cabal fell to {cabal.v4_wr_pct}%. <a href="#oscilloscope" style="color:var(--amber);text-decoration:underline;">Inspect full diff ↓</a>
           </div>
         </div>
       </div>
@@ -109,7 +143,7 @@ const seatsData = {
           <div class="panel-body">
             <div class="cmd-box">
               <span><span class="ok">$</span> npx metabreak hunt ./game.ts --seconds 20</span>
-              <button class="btn" style="padding:4px 10px;font-size:11px;" id="copyHuntBtn">COPY</button>
+              <button class="btn btn-mono" style="padding:4px 10px;font-size:11px;" id="copyHuntBtn">COPY</button>
             </div>
             <div class="term-log">
               <div>[metabreak] 6-method adapter (1..N sequential, seed + action-index replay)</div>
@@ -126,35 +160,35 @@ const seatsData = {
         <div class="panel">
           <div class="panel-head">
             <span>LADDER · EXISTENCE PROOFS → META DISTRIBUTIONS</span>
-            <span>DARK MAKO BALANCE CARD</span>
+            <span>SHAREABLE BALANCE CARD</span>
           </div>
           <div class="panel-body">
-            <div style="border:1px solid var(--signal);background:var(--bg);padding:16px;font-family:var(--mono);margin-bottom:14px;">
-              <div style="display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;">
+            <div style="border:1px solid rgba(60, 212, 149, 0.4);border-radius:10px;background:var(--bg-deep);padding:16px;font-family:var(--mono);margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px;">
                 <span class="ok">METABREAK CARD // BROKEN-DECKBUILDER</span>
                 <span class="err">2 BREAKS HUNTED</span>
               </div>
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
-                <div style="background:var(--well);border:1px solid var(--line-subtle);padding:9px;">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:9px;">
                   <div style="font-size:10px;color:var(--ink-dim);">GAMES</div>
                   <div style="font-size:18px;font-weight:600;">2,000</div>
                 </div>
-                <div style="background:var(--well);border:1px solid var(--line-subtle);padding:9px;">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:9px;">
                   <div style="font-size:10px;color:var(--ink-dim);">FAILURES</div>
                   <div style="font-size:18px;font-weight:600;" class="err">14</div>
                 </div>
-                <div style="background:var(--well);border:1px solid var(--line-subtle);padding:9px;">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:9px;">
                   <div style="font-size:10px;color:var(--ink-dim);">BREAKS HUNTED</div>
                   <div style="font-size:18px;font-weight:600;" class="err">2</div>
                 </div>
               </div>
               <div style="font-size:11.5px;color:var(--ink-muted);">
-                Free <span style="color:var(--ink);">check + hunt</span> proves an exploit <em>exists</em> locally. Paid <a href="/studios" class="ok" style="text-decoration:underline;">Studio Adversarial Eval</a> measures the full multi-seed meta distribution.
+                Free <span style="color:var(--ink);">check + hunt</span> proves an exploit <em>exists</em> locally. Paid <a href="/studios" class="warn-text" style="text-decoration:underline;">Studio Adversarial Eval</a> measures the full multi-seed meta distribution.
               </div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn" href="/agents" style="font-size:12px;padding:9px 14px;">Inspect 6-Method Adapter Spec →</a>
-              <a class="btn" href="/studios#waitlist" style="font-size:12px;padding:9px 14px;">&lt;500 KiB Bot Waitlist</a>
+              <a class="btn btn-mono" href="/agents" style="font-size:12px;padding:9px 14px;">Inspect 6-Method Adapter Spec →</a>
+              <a class="btn btn-mono" href="/studios#waitlist" style="font-size:12px;padding:9px 14px;">&lt;500 KiB Bot Waitlist</a>
             </div>
           </div>
         </div>
@@ -194,7 +228,7 @@ const seatsData = {
         </div>
 
         <div class="gate-banner" id="gateBanner">
-          <span class="gate-pill" id="gatePill">FLAGGED FOR DESIGN REVIEW</span>
+          <span class="status-badge" id="gatePill">FLAGGED FOR DESIGN REVIEW</span>
           <div class="gate-copy" id="gateCopy">
             Example Release-Gate Report: Pass v4 cut seat spread <strong class="mono">{v3SeatSpread} → {v4SeatSpread} pp</strong>, but 7-faction spread regressed <strong class="mono">{v3FactionSpread} → {v4FactionSpread} pp</strong> and Cabal fell to <strong class="mono">17.4%</strong>.
           </div>
@@ -223,18 +257,18 @@ const seatsData = {
             <div class="dead-strip">
               <div class="dead-cell">
                 <div style="color:var(--ink-dim);font-size:10px;">BASTION BUILDING</div>
-                <div class="err" style="font-size:16px;font-weight:600;margin:2px 0;">{bastion.pick_rate_pct}% pick · {bastion.wr_when_built_pct}% WR</div>
+                <div class="err" style="font-size:15.5px;font-weight:600;margin:2px 0;">{bastion.pick_rate_pct}% pick · {bastion.wr_when_built_pct}% WR</div>
                 <div style="color:var(--ink-muted);font-size:11px;">{bastion.picks} / 8,000 seat-games</div>
               </div>
               <div class="dead-cell">
                 <div style="color:var(--ink-dim);font-size:10px;">SACRIFICE COMBAT BID</div>
-                <div class="err" style="font-size:16px;font-weight:600;margin:2px 0;">{sacrifice.share_pct}% share · {sacrifice.withdraw_success_pct}% OK</div>
+                <div class="err" style="font-size:15.5px;font-weight:600;margin:2px 0;">{sacrifice.share_pct}% share · {sacrifice.withdraw_success_pct}% OK</div>
                 <div style="color:var(--ink-muted);font-size:11px;">{sacrifice.count} / 49,480 seat-battles</div>
               </div>
             </div>
 
             <div class="telemetry-note">
-              <strong>Policy-population sensitivity disclosure:</strong> Per-seed columns reflect both seed variance and a 5.7× compute disparity (Seed 401 ran 47.2M steps vs 8.3M/8.4M for Seeds 402/403). Legacy ARCHIA markdown CIs are Wald 95%; see <a href="/manifests/archia-claim-manifest.json" style="color:var(--signal);">archia-claim-manifest.json</a>.
+              <strong>Policy-population sensitivity disclosure:</strong> Per-seed columns reflect both seed variance and a 5.7× compute disparity (Seed 401 ran 47.2M steps vs 8.3M/8.4M for Seeds 402/403). Legacy ARCHIA markdown CIs are Wald 95%; see <a href="/manifests/archia-claim-manifest.json" style="color:var(--amber);text-decoration:underline;">archia-claim-manifest.json</a>.
             </div>
           </div>
         </div>
@@ -301,7 +335,7 @@ const seatsData = {
       const spread = (Math.max(...vals) - Math.min(...vals)).toFixed(1);
 
       fSpread.textContent = `SPREAD: ${spread} pp`;
-      fSpread.style.color = parseFloat(spread) > 12 ? 'var(--alert)' : 'var(--signal)';
+      fSpread.style.color = parseFloat(spread) > 12 ? 'var(--coral)' : 'var(--emerald)';
 
       barsEl.innerHTML = factionsData
         .map((f) => {
@@ -315,7 +349,7 @@ const seatsData = {
             diff === null
               ? ''
               : ` <span style="font-size:11px;color:${
-                  Math.abs(diff) < 1 ? 'var(--ink-dim)' : diff > 0 ? 'var(--signal)' : 'var(--alert)'
+                  Math.abs(diff) < 1 ? 'var(--ink-dim)' : diff > 0 ? 'var(--emerald)' : 'var(--coral)'
                 }">${diff > 0 ? '+' : ''}${diff.toFixed(1)}</span>`;
           return `
             <div class="bar-row">
@@ -331,12 +365,12 @@ const seatsData = {
 
       const sData = seatsData[state.patch];
       sSpread.textContent = `SPREAD: ${sData.spread.toFixed(1)} pp`;
-      sSpread.style.color = sData.spread > 10 ? 'var(--alert)' : 'var(--signal)';
+      sSpread.style.color = sData.spread > 10 ? 'var(--coral)' : 'var(--emerald)';
       seatEl.innerHTML = ['Seat A', 'Seat B', 'Seat C', 'Seat D']
         .map((lbl, i) => {
           const v = sData.vals[i];
-          const col = v >= 31 || v <= 20 ? 'var(--alert)' : 'var(--ink)';
-          return `<div class="seat-cell"><div class="seat-label">${lbl}</div><div class="seat-val" style="color:${col}">${v.toFixed(1)}%</div></div>`;
+          const col = v >= 31 || v <= 20 ? 'var(--coral)' : 'var(--ink)';
+          return `<div class="seat-cell"><span class="seat-label">${lbl}</span><span class="seat-val" style="color:${col}">${v.toFixed(1)}%</span></div>`;
         })
         .join('');
 

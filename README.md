@@ -3,7 +3,7 @@
 Static-first Astro + TypeScript website for **Metabreak** — Adversarial RL Game-Balance, Deterministic Invariant/Exploit Checking (`metabreak check` / `metabreak hunt`), and Shippable `<500 KiB` INT8 AI Bots.
 
 ## Visual System
-**Direction A — Dark Mako Lab Instrument** (`#000000` / `#0c0e0c` canvas, `#151715` surface wells, `1px #343832` hairlines, `#b8cc52` single chartreuse signal, `#e06c58` regression alert, `Instrument Sans` + `IBM Plex Mono` `tabular-nums`, zero gradients/shadows).
+**Direction B — Tactical Strategy Studio** (deep obsidian `#0b0e13` canvas, slate panels `#12161e` / `#171c26`, muted `#242e40` borders, warm amber `#f0b44c` primary, emerald `#3cd495` parity/pass, coral `#f26457` alert/regression, `Space Grotesk` headings + `Inter` body + `IBM Plex Mono` `tabular-nums`).
 
 ## Truth-Boundary Build Contract
 `scripts/sync-manifests.mjs` runs automatically before `dev` and `build`. It:
