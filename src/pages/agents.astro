@@ -72,11 +72,11 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
 
 // CLI Commands (https://github.com/makotec-xyz/metabreak):
 // $ npx metabreak init
-// $ npx metabreak check ./game.ts --games 2000 --max-steps 200
-// $ npx metabreak hunt  ./game.ts --seconds 20
-// $ npx metabreak replay ./game.ts traces/cycle-1.json
+// $ npx metabreak check game.adapter.ts --games 2000 --max-steps 200
+// $ npx metabreak hunt  examples/broken-deckbuilder.ts --seconds 20
+// $ npx metabreak replay traces/cycle-1.json --adapter examples/broken-deckbuilder.ts
 // $ npx metabreak parity --authoritative ... --accelerator ...
-// $ npx metabreak verify-worker --cmd "..." --mode both
+// $ npx metabreak verify-worker --cmd "..." --mode both --fixture examples/nim-skew.ts
 // $ npx metabreak diff   before.json after.json`}</pre>
         </div>
       </div>

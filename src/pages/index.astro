@@ -13,9 +13,11 @@ const cabal = factionsByName['Cabal'];
 const bastion = league.building_telemetry_pass_v4.Bastion;
 const exportKib = Math.round(archia.js_web_export.kib);
 
-const splendorMcts512Pct = Number(
-  ((splendor as any).official_space_cowboys_337_76?.holdout_g10_puct_vs_mcts?.mcts_512?.winrate * 100 || 90.625).toFixed(1)
-);
+const puct512Wr = splendor.official_space_cowboys_337_76?.holdout_g10?.puct128_vs_mcts512?.winrate;
+if (typeof puct512Wr !== 'number') {
+  throw new Error('Missing holdout_g10.puct128_vs_mcts512.winrate in splendor-claim-manifest.json');
+}
+const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
 ---
 
 <BaseLayout title="Metabreak — Catch balance regressions before your players do." currentPath="/">
@@ -30,7 +32,7 @@ const splendorMcts512Pct = Number(
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn-primary btn-mono" id="copyCliBtn">
-            $ npx metabreak hunt
+            $ npx metabreak hunt examples/broken-deckbuilder.ts
           </button>
           <a class="link-action" href="/cli" style="padding:0 6px;">Docs →</a>
           <a class="btn" href="/studios">Free feasibility check</a>
@@ -199,9 +201,9 @@ const splendorMcts512Pct = Number(
   <script is:inline>
     document.getElementById('copyCliBtn')?.addEventListener('click', (e) => {
       const btn = e.currentTarget;
-      navigator.clipboard?.writeText('npx metabreak hunt');
+      navigator.clipboard?.writeText('npx metabreak hunt examples/broken-deckbuilder.ts');
       const prev = btn.textContent;
-      btn.textContent = 'Copied: npx metabreak hunt';
+      btn.textContent = 'Copied: npx metabreak hunt ...';
       setTimeout(() => {
         btn.textContent = prev;
       }, 1600);

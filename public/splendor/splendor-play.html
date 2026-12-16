@@ -493,7 +493,18 @@
       return;
     }
     if (env.phase === 3) {
-      if (a >= 70 && a <= 74) { env.pendingPay[a - 70]--; env.pendingGold++; computeLegal(); return; }
+      if (a >= 70 && a <= 74) {
+        const c = a - 70;
+        if (env.pendingPay[c] > 0 && env.pendingGold < p.gems[5]) {
+          env.pendingPay[c]--;
+          env.pendingGold++;
+        }
+        const remPay = env.pendingPay[0] + env.pendingPay[1] + env.pendingPay[2] + env.pendingPay[3] + env.pendingPay[4];
+        if (remPay > 0 && env.pendingGold < p.gems[5]) {
+          computeLegal();
+          return;
+        }
+      }
       commitBuy();
       return;
     }
@@ -743,7 +754,7 @@
     .then(ab => {
       model = new window.SplendorG10AI.SplendorG10Model(ab);
       const st = document.getElementById('modelStatus');
-      st.textContent = 'G10 INT8 Ready (64/64 PyTorch parity)';
+      st.textContent = 'G10 INT8 Ready (255/256 PyTorch parity)';
       st.style.color = 'var(--emerald)';
       newGame();
     })

@@ -177,36 +177,36 @@
         let oppShortSum = 0;
         const shortArr = [0, 0, 0, 0, 0];
         for (let c = 0; c < 5; c++) {
-          const cost = cards[cOff + 7 + c] * 7.0;
-          const net = Math.max(0, cost - selfBon[c]);
-          const sh = Math.max(0, net - selfGems[c]);
+          const cost = Math.fround(cards[cOff + 7 + c] * 7.0);
+          const net = Math.fround(Math.max(0, cost - selfBon[c]));
+          const sh = Math.fround(Math.max(0, net - selfGems[c]));
           shortArr[c] = sh;
-          shortSum += sh;
-          cardIn[oOff + 12 + c] = net / 7.0;
-          cardIn[oOff + 17 + c] = sh / 7.0;
+          shortSum = Math.fround(shortSum + sh);
+          cardIn[oOff + 12 + c] = Math.fround(net / 7.0);
+          cardIn[oOff + 17 + c] = Math.fround(sh / 7.0);
 
-          const oNet = Math.max(0, cost - oppBon[c]);
-          oppShortSum += Math.max(0, oNet - oppGems[c]);
+          const oNet = Math.fround(Math.max(0, cost - oppBon[c]));
+          oppShortSum = Math.fround(oppShortSum + Math.fround(Math.max(0, oNet - oppGems[c])));
         }
-        const goldDef = Math.max(0, shortSum - selfGold);
+        const goldDef = Math.fround(Math.max(0, shortSum - selfGold));
         const isAff = (goldDef <= 1e-4 ? 1.0 : 0.0) * p;
         const isBoard = i < 12 ? 1.0 : 0.0;
-        const oppDef = Math.max(0, oppShortSum - oppGold) * isBoard;
+        const oppDef = Math.fround(Math.max(0, oppShortSum - oppGold)) * isBoard;
         const oppAff = (oppDef <= 1e-4 ? 1.0 : 0.0) * p * isBoard;
 
         let syn = 0;
         for (let c = 0; c < 5; c++) syn += cards[cOff + 1 + c] * nobleNeed[c];
         syn *= p;
 
-        cardIn[oOff + 22] = goldDef / 7.0;
+        cardIn[oOff + 22] = Math.fround(goldDef / 7.0);
         cardIn[oOff + 23] = isAff;
-        cardIn[oOff + 24] = oppDef / 7.0;
+        cardIn[oOff + 24] = Math.fround(oppDef / 7.0);
         cardIn[oOff + 25] = oppAff;
         cardIn[oOff + 26] = syn;
         const slotIdx = i < 12 ? Math.floor(i / 4) : 3;
         cardIn[oOff + 27 + slotIdx] = 1.0;
 
-        const near = (goldDef <= 4.0 ? 1.0 : 0.0) * p;
+        const near = (goldDef <= 4.0 + 1e-6 ? 1.0 : 0.0) * p;
         nearCount += near;
         for (let c = 0; c < 5; c++) colorDemandSum[c] += shortArr[c] * near;
       }

@@ -230,7 +230,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     document.getElementById('assessForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget);
+      const form = e.currentTarget;
+      const fd = new FormData(form);
       const payload = {
         kind: currentMode,
         gameUrl: fd.get('gameUrl'),
@@ -250,18 +251,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           formStatus.className = 'mono ok';
           formStatus.textContent = `OK (${data.id}): ${data.message}`;
-          e.currentTarget.reset();
+          form.reset();
         } else {
           formStatus.className = 'mono err';
-          formStatus.textContent = data.error || 'Submission failed.';
+          formStatus.textContent = data.error || `Submission failed (HTTP ${res.status}). Please try again.`;
         }
       } catch {
-        formStatus.className = 'mono ok';
-        formStatus.textContent = 'LOCAL PREVIEW: payload validated (Cloudflare Pages Function handles /api/assess in production).';
+        formStatus.className = 'mono err';
+        formStatus.textContent = 'Network error: could not reach /api/assess. Please check your connection and try again.';
       } finally {
         submitBtn.disabled = false;
       }

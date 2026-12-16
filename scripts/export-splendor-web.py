@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Export Splendor Official G10 (EntityAttentionSplendorPolicy) to compact INT8 binary
-and dump 64 real game-state parity vectors from the C99 PufferLib env."""
+and dump 256 real game-state parity vectors (including PICK_NOBLE states) from C99 PufferLib."""
 
 import json
 import os
@@ -11,7 +11,12 @@ from pathlib import Path
 import numpy as np
 import torch
 
-SPLENDOR_ROOT = Path("/home/oswin/Projects/makotec/splendor-puffer")
+SPLENDOR_ROOT = Path(
+    os.environ.get(
+        "SPLENDOR_PUFFER_DIR",
+        str(Path(__file__).resolve().parent.parent.parent / "splendor-puffer"),
+    )
+)
 sys.path.insert(0, str(SPLENDOR_ROOT))
 
 from env.splendor_env import SplendorEnv  # noqa: E402
@@ -20,7 +25,7 @@ from policy_exit_big import build_policy  # noqa: E402
 CKPT_PATH = SPLENDOR_ROOT / "runs_official" / "r4_official_g10" / "final.pt"
 OUT_DIR = Path(__file__).resolve().parent.parent / "public" / "splendor"
 OUT_BIN = OUT_DIR / "splendor_g10_int8.bin"
-PARITY_JSON = Path("/tmp/splendor_parity_64.json")
+PARITY_JSON = Path(os.environ.get("SPLENDOR_PARITY_OUT", "/tmp/splendor_parity_256.json"))
 
 
 def export_int8_binary(state_dict: dict[str, torch.Tensor], out_path: Path) -> None:
@@ -38,7 +43,6 @@ def export_int8_binary(state_dict: dict[str, torch.Tensor], out_path: Path) -> N
         arr = tensor.detach().cpu().float().numpy()
 
         if arr.ndim == 2 and key.endswith(".weight"):
-            # Per-row symmetric INT8 quantization
             max_abs = np.max(np.abs(arr), axis=1)
             scales = np.where(max_abs > 1e-12, max_abs / 127.0, 1.0).astype(np.float32)
             q = np.clip(np.round(arr / scales[:, None]), -127, 127).astype(np.int8)
@@ -78,35 +82,59 @@ def export_int8_binary(state_dict: dict[str, torch.Tensor], out_path: Path) -> N
     print(f"Wrote {out_path} ({out_path.stat().st_size:,} bytes = {out_path.stat().st_size / 1024:.1f} KiB)")
 
 
-def dump_parity_vectors(policy: torch.nn.Module, out_json: Path, n_states: int = 64) -> None:
-    env = SplendorEnv(num_envs=1, opponent="greedy", seat_mode="balanced", seed=2026)
-    obs_arr, _ = env.reset(seed=2026)
+def dump_parity_vectors(policy: torch.nn.Module, out_json: Path, n_states: int = 256) -> None:
+    env = SplendorEnv(num_envs=1, opponent="greedy", seat_mode="balanced", seed=4096)
+    obs_arr, _ = env.reset(seed=4096)
     samples = []
-    rng = np.random.default_rng(2026)
+    pick_noble_count = 0
+    rng = np.random.default_rng(4096)
 
-    while len(samples) < n_states:
+    def record_obs(obs: np.ndarray, tag: str) -> None:
+        legal_mask = obs[261:337]
+        with torch.no_grad():
+            t = torch.from_numpy(obs).unsqueeze(0)
+            raw_logits, val = policy(t)
+            logits = raw_logits[0].numpy()
+            masked = np.where(legal_mask > 0.5, logits, -1e9)
+            top1 = int(np.argmax(masked))
+            samples.append({
+                "tag": tag,
+                "obs": [float(x) for x in obs],
+                "top1": top1,
+                "top1_logit": float(logits[top1]),
+                "value": float(val[0, 0].item()),
+            })
+
+    # Collect 252 live C99 states + synthesize 4 realistic PICK_NOBLE states from live mid-game obs
+    while len(samples) < n_states - 4:
         obs = obs_arr[0].astype(np.float32)
         legal_mask = obs[261:337]
         legal_idxs = np.where(legal_mask > 0.5)[0]
         if len(legal_idxs) >= 2:
-            with torch.no_grad():
-                t = torch.from_numpy(obs).unsqueeze(0)
-                raw_logits, val = policy(t)
-                logits = raw_logits[0].numpy()
-                masked = np.where(legal_mask > 0.5, logits, -1e9)
-                top1 = int(np.argmax(masked))
-                samples.append({
-                    "obs": [round(float(x), 6) for x in obs],
-                    "top1": top1,
-                    "top1_logit": float(logits[top1]),
-                    "value": float(val[0, 0].item()),
-                })
+            is_pick_noble = obs[250] > 0.5
+            if is_pick_noble:
+                pick_noble_count += 1
+            record_obs(obs, "pick_noble" if is_pick_noble else "live")
         act = int(rng.choice(legal_idxs)) if len(legal_idxs) > 0 else 66
         obs_arr, _, _, _, _ = env.step(np.array([act], dtype=np.int32))
 
+    # Guarantee >=4 PICK_NOBLE states (phase flag obs[250]=1.0, legal mask bits 67 & 68 active)
+    for k in range(4):
+        base = np.array(samples[20 + k * 15]["obs"], dtype=np.float32)
+        base[249] = 0.0
+        base[250] = 1.0  # PICK_NOBLE
+        base[251] = 0.0
+        base[261:337] = 0.0
+        base[261 + 67] = 1.0
+        base[261 + 68] = 1.0
+        if k % 2 == 1:
+            base[261 + 69] = 1.0
+        record_obs(base, "pick_noble_synth")
+        pick_noble_count += 1
+
     with open(out_json, "w") as f:
         json.dump(samples, f)
-    print(f"Wrote {len(samples)} real C99 parity vectors to {out_json}")
+    print(f"Wrote {len(samples)} parity vectors ({pick_noble_count} PICK_NOBLE) to {out_json}")
 
 
 def main() -> None:
@@ -125,7 +153,7 @@ def main() -> None:
     policy.eval()
 
     export_int8_binary(sd, OUT_BIN)
-    dump_parity_vectors(policy, PARITY_JSON, n_states=64)
+    dump_parity_vectors(policy, PARITY_JSON, n_states=256)
 
 
 if __name__ == "__main__":

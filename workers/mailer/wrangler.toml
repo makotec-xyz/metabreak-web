@@ -1,6 +1,7 @@
 name = "metabreak-mailer"
 main = "index.ts"
 compatibility_date = "2026-01-01"
+workers_dev = false
 
 [[send_email]]
 name = "SEND_EMAIL"

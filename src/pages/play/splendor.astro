@@ -3,6 +3,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import splendor from '../../data/manifests/splendor-claim-manifest.json';
 
 const off = splendor.official_space_cowboys_337_76;
+const g10 = off.holdout_g10;
+if (
+  typeof g10?.raw_vs_mcts512?.winrate !== 'number' ||
+  typeof g10?.puct128_vs_mcts512?.winrate !== 'number' ||
+  typeof g10?.puct128_vs_mcts1024?.winrate !== 'number'
+) {
+  throw new Error('Missing required holdout_g10 winrate metrics in splendor-claim-manifest.json');
+}
+const rawVsMcts512 = (g10.raw_vs_mcts512.winrate * 100).toFixed(2);
+const puctVsMcts512 = (g10.puct128_vs_mcts512.winrate * 100).toFixed(2);
+const puctVsMcts1024 = (g10.puct128_vs_mcts1024.winrate * 100).toFixed(2);
 ---
 
 <BaseLayout title="Play Splendor vs G10 INT8 AI (Browser) | Metabreak" currentPath="/play/splendor">
@@ -31,27 +42,35 @@ const off = splendor.official_space_cowboys_337_76;
         ></iframe>
 
         <aside class="demo-sidebar">
-          <div class="kicker" style="margin-bottom:0;">VERIFIED MODEL &amp; MANIFEST</div>
+          <div class="kicker" style="margin-bottom:0;">LIVE TAB · RAW BROWSER INT8</div>
           <div class="kv-list">
+            <div class="kv-row">
+              <span class="muted">Checkpoint</span>
+              <span>r4_official_g10</span>
+            </div>
             <div class="kv-row">
               <span class="muted">Browser Weights</span>
               <span class="ok">1.14 MiB INT8</span>
             </div>
             <div class="kv-row">
               <span class="muted">PyTorch Parity</span>
-              <span class="ok">64/64 (100.0%)</span>
+              <span class="ok">255/256 (99.6%)</span>
             </div>
             <div class="kv-row">
-              <span class="muted">JS Forward Pass</span>
-              <span class="ok">~4.2 ms / move</span>
+              <span class="muted">Raw FP32 vs MCTS-512</span>
+              <span class="ok">{rawVsMcts512}%</span>
             </div>
+          </div>
+
+          <div class="kicker" style="margin-bottom:0;margin-top:4px;">REPLAY TAB · G10 + PUCT(128)</div>
+          <div class="kv-list">
             <div class="kv-row">
               <span class="muted">vs MCTS-512 (64d)</span>
-              <span class="ok">90.6%</span>
+              <span class="ok">{puctVsMcts512}%</span>
             </div>
             <div class="kv-row">
               <span class="muted">vs MCTS-1024 (64d)</span>
-              <span class="ok">88.7%</span>
+              <span class="ok">{puctVsMcts1024}%</span>
             </div>
             <div class="kv-row">
               <span class="muted">G10 Turn-Cap Rate</span>
@@ -64,8 +83,8 @@ const off = splendor.official_space_cowboys_337_76;
           </div>
 
           <div class="disclosure-box">
-            <strong style="color:var(--ink);">Browser execution note:</strong>
-            The Live tab runs the raw 1.15M-parameter <span class="mono">r4_official_g10</span> Entity-Attention policy (quantized per-row INT8) directly in your browser with zero server inference. The Replay tab shows <span class="mono">G10+PUCT(128)</span> vs <span class="mono">MctsBot(1024)</span> on Deal #1,000,000. Unaffiliated research implementation.
+            <strong style="color:var(--ink);">Raw vs Search distinction:</strong>
+            The Live tab runs the raw 1.15M-param <span class="mono">r4_official_g10</span> policy quantized to per-row INT8 in-browser (no tree search; FP32 raw scores {rawVsMcts512}% vs MCTS-512). The Replay tab shows <span class="mono">G10+PUCT(128)</span> ({puctVsMcts512}% vs MCTS-512, {puctVsMcts1024}% vs MCTS-1024). Unaffiliated research implementation.
           </div>
 
           <a class="btn btn-primary" href="/studios" style="width:100%;">Free feasibility check</a>

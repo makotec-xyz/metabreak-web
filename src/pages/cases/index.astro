@@ -8,9 +8,11 @@ const v4FactionSpread = league.faction_balance_7_factions.pass_v4_spread_pp;
 const v3Seat = league.seat_order_fairness.pass_v3_0d08ae4.spread_pp;
 const v4Seat = league.seat_order_fairness.pass_v4.spread_pp;
 const exportKib = Math.round(archia.js_web_export.kib);
-const splendorMcts512Pct = Number(
-  ((splendor as any).official_space_cowboys_337_76?.holdout_g10_puct_vs_mcts?.mcts_512?.winrate * 100 || 90.625).toFixed(1)
-);
+const puct512Wr = splendor.official_space_cowboys_337_76?.holdout_g10?.puct128_vs_mcts512?.winrate;
+if (typeof puct512Wr !== 'number') {
+  throw new Error('Missing holdout_g10.puct128_vs_mcts512.winrate in splendor-claim-manifest.json');
+}
+const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
 ---
 
 <BaseLayout title="Cases — Published Adversarial Balance Studies | Metabreak" currentPath="/cases">

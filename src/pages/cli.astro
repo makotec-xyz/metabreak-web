@@ -81,7 +81,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
           <div class="panel-body">
             <div class="cmd-box">
-              <span><span class="ok">$</span> npx metabreak hunt ./examples/broken-deckbuilder.ts --seconds 1</span>
+              <span><span class="ok">$</span> npx metabreak hunt examples/broken-deckbuilder.ts --seconds 1</span>
             </div>
             <pre class="term-log">{`METABREAK · Broken Deckbuilder (1P Demo)
   games: 300  |  failures: 3  |  breaks hunted: 3
@@ -93,7 +93,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   [hunt]  fastest_win:solo (seed=49, 2 steps, score=1350):
           overcharge -> shatter_lance
 
-  repro:  $ npx metabreak replay ./game.ts traces/cycle-1.json
+  repro:  $ npx metabreak replay traces/cycle-1.json --adapter examples/broken-deckbuilder.ts
   out:    balance-card.html  balance-card.svg  check-report.v1.json`}</pre>
           </div>
         </div>
