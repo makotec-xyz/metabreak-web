@@ -1,0 +1,12 @@
+name = "metabreak-web"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "LEADS_DB"
+database_name = "metabreak-leads"
+database_id = "e768c46b-e75e-4017-8f0e-c39d59ac1839"
+
+[[services]]
+binding = "MAILER"
+service = "metabreak-mailer"

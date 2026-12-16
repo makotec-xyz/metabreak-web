@@ -142,6 +142,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
           <div class="panel-body">
             <form class="form-stack" id="assessForm">
+              <input
+                type="text"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+                style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;"
+              />
               <label id="urlField">
                 Game / Rules / Repo URL
                 <input type="url" name="gameUrl" placeholder="https://store.steampowered.com/app/..." required />
@@ -230,7 +238,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         genre: fd.get('genre'),
         players: fd.get('players'),
         notes: fd.get('notes'),
-        wantOfflineBot: fd.get('wantOfflineBot') === 'on'
+        wantOfflineBot: fd.get('wantOfflineBot') === 'on',
+        website: fd.get('website')
       };
       submitBtn.disabled = true;
       formStatus.className = 'mono';
