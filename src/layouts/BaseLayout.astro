@@ -47,9 +47,19 @@ const {
         </a>
         <nav class="site-nav" aria-label="Primary">
           <a href="/cli" class={currentPath === '/cli' ? 'active' : ''}>CLI</a>
-          <a href="/studios" class={`hide-sm ${currentPath === '/studios' ? 'active' : ''}`}>Studios</a>
+          <a href="/studios" class={currentPath === '/studios' ? 'active' : ''}>Studios</a>
           <a href="/cases" class={currentPath.startsWith('/cases') ? 'active' : ''}>Cases</a>
-          <a href="/play/archia" class={`hide-sm ${currentPath.startsWith('/play') ? 'active' : ''}`}>Play</a>
+          <a href="/play/archia" class={currentPath.startsWith('/play') ? 'active' : ''}>Play</a>
+          <details class="mobile-menu">
+            <summary aria-label="Open navigation menu">Menu</summary>
+            <div class="mobile-menu-panel">
+              <a href="/cli">CLI Quickstart</a>
+              <a href="/studios">Studios</a>
+              <a href="/cases">Published Cases</a>
+              <a href="/play/archia">Play ARCHIA</a>
+              <a href="/play/splendor">Play Splendor</a>
+            </div>
+          </details>
           <a href="/studios" class="nav-cta">Free feasibility check</a>
         </nav>
       </div>

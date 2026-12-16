@@ -5,6 +5,21 @@ import splendor from '../../data/manifests/splendor-claim-manifest.json';
 const off = splendor.official_space_cowboys_337_76;
 const tp = off.throughput_bench_py;
 const flywheel = off.exit_flywheel_summary;
+const g10 = off.holdout_g10;
+const lite = (splendor as any).splendor_standard_lite_320_67;
+
+if (
+  typeof g10?.puct128_vs_mcts512?.winrate !== 'number' ||
+  typeof g10?.puct128_vs_mcts1024?.winrate !== 'number' ||
+  typeof lite?.holdout_progression?.base_s1_vs_greedy?.cap_rate !== 'number'
+) {
+  throw new Error('Missing required Splendor manifest metrics in splendor-claim-manifest.json');
+}
+
+const puct512 = (g10.puct128_vs_mcts512.winrate * 100).toFixed(1);
+const puct1024 = (g10.puct128_vs_mcts1024.winrate * 100).toFixed(1);
+const totalG10Games = Object.values(g10).reduce((acc: number, v: any) => acc + (typeof v?.num_games === 'number' ? v.num_games : 0), 0);
+const stallPct = (lite.holdout_progression.base_s1_vs_greedy.cap_rate * 100).toFixed(1);
 ---
 
 <BaseLayout title="Splendor Case Study — Neural Search & Exploit Discovery | Metabreak" currentPath="/cases/splendor">
@@ -13,10 +28,10 @@ const flywheel = off.exit_flywheel_summary;
       <div class="kicker">CASE 02 · 2P ENGINE BUILDER (UNAFFILIATED BASE-GAME RULES)</div>
       <h1>Splendor: 100% CPU Neural Search &amp; Exploit Discovery</h1>
       <p class="subhead">
-        Native C99 PufferLib environment running at 4.82M transitions/s on CPU—catching stalling exploits under naive PPO and outperforming MCTS-512 &amp; MCTS-1024 on paired deals.
+        Native C99 PufferLib environment running at {(tp.raw_c_greedy_transitions_per_sec / 1e6).toFixed(2)}M transitions/s on CPU—catching stalling exploits under naive PPO and outperforming MCTS-512 &amp; MCTS-1024 on paired deals.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/play/splendor">Open interactive replay scrubber →</a>
+        <a class="btn btn-primary" href="/play/splendor">Play live vs G10 INT8 AI →</a>
         <a class="btn btn-mono" href="/manifests/splendor-claim-manifest.json">splendor-claim-manifest.json</a>
       </div>
     </div>
@@ -26,22 +41,22 @@ const flywheel = off.exit_flywheel_summary;
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">VERIFIED MANIFEST METRICS</div>
-        <h2>Key findings across 3,584 G10 holdout games.</h2>
+        <h2>Key findings across {totalG10Games.toLocaleString()} G10 holdout games.</h2>
       </div>
 
       <div class="grid-3">
         <div class="card">
           <div class="mono dim" style="font-size:12px;">64 PAIRED DEALS · BASE RULES (337/76)</div>
-          <div class="card-stat ok">90.6% / 88.7%</div>
+          <div class="card-stat ok">{puct512}% / {puct1024}%</div>
           <h3>vs MCTS-512 &amp; MCTS-1024</h3>
           <p class="muted" style="font-size:14px;">
-            <span class="mono">G10+PUCT(128)</span> scored 90.6% vs MCTS-512 and 88.7% vs MCTS-1024 with 0.00% turn-cap stalls across 3,584 G10 evaluation games.
+            <span class="mono">G10+PUCT(128)</span> scored {puct512}% vs MCTS-512 and {puct1024}% vs MCTS-1024 with 0.00% turn-cap stalls across {totalG10Games.toLocaleString()} G10 evaluation games.
           </p>
         </div>
 
         <div class="card">
           <div class="mono dim" style="font-size:12px;">LITE VARIANT (320/67) · NAIVE SPARSE PPO</div>
-          <div class="card-stat err">59.7% stalls</div>
+          <div class="card-stat err">{stallPct}% stalls</div>
           <h3>Stalling exploit caught</h3>
           <p class="muted" style="font-size:14px;">
             Under naive sparse terminal loss (gamma=0.995), early PPO policies mathematically learned to stall to the turn cap rather than risk losing—caught immediately by cap-rate telemetry.

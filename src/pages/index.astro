@@ -13,6 +13,12 @@ const cabal = factionsByName['Cabal'];
 const bastion = league.building_telemetry_pass_v4.Bastion;
 const exportKib = Math.round(archia.js_web_export.kib);
 
+const heroBars = Object.entries(factionsByName).map(([name, f]: [string, any]) => ({
+  name,
+  wr: f.v4_wr_pct as number,
+  cls: f.v4_wr_pct >= 32 || f.v4_wr_pct <= 18 ? 'alert' : f.v4_wr_pct >= 23 && f.v4_wr_pct <= 27 ? '' : 'neutral'
+}));
+
 const puct512Wr = splendor.official_space_cowboys_337_76?.holdout_g10?.puct128_vs_mcts512?.winrate;
 if (typeof puct512Wr !== 'number') {
   throw new Error('Missing holdout_g10.puct128_vs_mcts512.winrate in splendor-claim-manifest.json');
@@ -21,7 +27,7 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
 ---
 
 <BaseLayout title="Metabreak — Catch balance regressions before your players do." currentPath="/">
-  <!-- SECTION 1: HERO (STRICTLY 3 HEADLINE NUMBERS ON THE REGRESSION CARD) -->
+  <!-- SECTION 1: HERO -->
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -32,47 +38,45 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn-primary btn-mono" id="copyCliBtn">
-            $ npx metabreak hunt examples/broken-deckbuilder.ts
+            <span id="copyCliLabel">$ npx metabreak demo</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
           </button>
           <a class="link-action" href="/cli" style="padding:0 6px;">Docs →</a>
           <a class="btn" href="/studios">Free feasibility check</a>
         </div>
       </div>
 
-      <!-- Simplified ARCHIA Regression Card (Only 3 manifest-bound numbers) -->
+      <!-- Hero ARCHIA Regression Card: 7 Mini Faction Bars + 15.2 pp Dominant -->
       <div class="hero-card">
         <div class="hero-card-top">
           <span class="mono dim" style="font-size:12px;">ARCHIA · PASS v4</span>
           <span class="status-badge">FLAGGED</span>
         </div>
 
-        <div class="hero-hex-row">
-          <svg viewBox="0 0 150 138" width="124" height="114" fill="none" aria-hidden="true">
-            <g stroke="#2a364c" stroke-width="1.2">
-              <polygon points="75,47 89,55 89,71 75,79 61,71 61,55" fill="rgba(60,212,149,0.22)" stroke="#3cd495" />
-              <polygon points="75,15 89,23 89,39 75,47 61,39 61,23" fill="rgba(242,100,87,0.28)" stroke="#f26457" />
-              <polygon points="103,31 117,39 117,55 103,63 89,55 89,39" fill="rgba(100,116,139,0.22)" stroke="#64748b" />
-              <polygon points="103,63 117,71 117,87 103,95 89,87 89,71" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
-              <polygon points="75,79 89,87 89,103 75,111 61,103 61,87" fill="rgba(242,100,87,0.22)" stroke="#f26457" />
-              <polygon points="47,63 61,71 61,87 47,95 33,87 33,71" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
-              <polygon points="47,31 61,39 61,55 47,63 33,55 33,39" fill="rgba(60,212,149,0.16)" stroke="#3cd495" />
-            </g>
-          </svg>
+        <div class="hero-spread-row">
+          <span class="muted" style="font-size:14px;">7-faction spread</span>
+          <span class="hero-spread-num">{v4FactionSpread} pp</span>
+        </div>
 
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <span class="muted">7-faction spread</span>
-              <span class="val">{v4FactionSpread} pp</span>
+        <div class="hero-mini-bars" aria-label="ARCHIA Pass v4 7-faction win rates">
+          {heroBars.map((b) => (
+            <div class="mini-bar-row">
+              <span class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{b.name}</span>
+              <div class="mini-bar-track">
+                <div class="parity-line"></div>
+                <div class={`mini-bar-fill ${b.cls}`} style={`width:${Math.min(100, (b.wr / 50) * 100)}%`}></div>
+              </div>
+              <span class="mono" style="text-align:right;color:var(--ink-muted);">{b.wr.toFixed(1)}%</span>
             </div>
-            <div class="hero-stat">
-              <span class="muted">Bohemia (top)</span>
-              <span class="val">{bohemia.v4_wr_pct}%</span>
-            </div>
-            <div class="hero-stat">
-              <span class="muted">Cabal (floor)</span>
-              <span class="val">{cabal.v4_wr_pct}%</span>
-            </div>
-          </div>
+          ))}
+        </div>
+
+        <div class="hero-secondary-row">
+          <span>Bohemia <strong class="err">{bohemia.v4_wr_pct}%</strong></span>
+          <span>Cabal <strong class="err">{cabal.v4_wr_pct}%</strong></span>
         </div>
 
         <a class="link-action" href="/cases/archia">Read the case →</a>
@@ -141,10 +145,10 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
         </div>
 
         <div class="card">
-          <div class="card-stat" style="color:var(--ink-bright);">seed + steps</div>
-          <h3>Exploits &amp; stalls</h3>
+          <div class="card-stat err">1 reset bug</div>
+          <h3>Exploits &amp; determinism</h3>
           <p class="muted">
-            Every crash, infinite loop, or degenerate win line ships with a shrunk, deterministic replay trace.
+            We found a stale <span class="mono">pending_bld</span> reset bug in a C99 engine trained for 63.9M steps. <a class="link-action" style="font-size:14px;" href="/cli">See receipt →</a>
           </p>
         </div>
       </div>
@@ -162,14 +166,14 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
       <div class="split-2">
         <div class="card">
           <div class="mono dim" style="font-size:12px;">4P ASYMMETRIC HEX WARGAME</div>
-          <div class="card-stat ok">{exportKib} KiB bot</div>
+          <div class="card-stat ok">8,000 games · 2×2</div>
           <h3>ARCHIA</h3>
           <p class="muted">
-            3-seed League Self-Play release gate comparing Pass v3 vs Pass v4, dead-content telemetry, and a live playable INT8 browser export.
+            The v3→v4 patch fixed seats (-9.85 / -7.22 pp); the faction blow-up came from frozen-champion substitution, not the rules.
           </p>
           <div class="card-links">
             <a class="link-action" href="/cases/archia">Read case →</a>
-            <a class="btn" style="padding:8px 14px;" href="/play/archia">Play live bot</a>
+            <a class="btn" style="padding:8px 14px;" href="/play/archia">Play {exportKib} KiB bot</a>
           </div>
         </div>
 
@@ -178,11 +182,11 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
           <div class="card-stat ok">{splendorMcts512Pct}%</div>
           <h3>Splendor</h3>
           <p class="muted">
-            CPU-trained neural search beating MCTS-512 across 64 paired deals on 2P base-game rules, plus an interactive move-by-move replay scrubber.
+            CPU-trained neural search beating MCTS-512 across 64 paired deals on 2P base-game rules—plus live browser play vs G10 INT8.
           </p>
           <div class="card-links">
             <a class="link-action" href="/cases/splendor">Read case →</a>
-            <a class="btn" style="padding:8px 14px;" href="/play/splendor">Scrub replay</a>
+            <a class="btn" style="padding:8px 14px;" href="/play/splendor">Play live AI</a>
           </div>
         </div>
       </div>
@@ -199,14 +203,14 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
   </section>
 
   <script is:inline>
-    document.getElementById('copyCliBtn')?.addEventListener('click', (e) => {
-      const btn = e.currentTarget;
-      navigator.clipboard?.writeText('npx metabreak hunt examples/broken-deckbuilder.ts');
-      const prev = btn.textContent;
-      btn.textContent = 'Copied: npx metabreak hunt ...';
+    document.getElementById('copyCliBtn')?.addEventListener('click', () => {
+      const lbl = document.getElementById('copyCliLabel');
+      navigator.clipboard?.writeText('npx metabreak demo')?.catch(() => {});
+      if (!lbl) return;
+      lbl.textContent = 'Copied!';
       setTimeout(() => {
-        btn.textContent = prev;
-      }, 1600);
+        lbl.textContent = '$ npx metabreak demo';
+      }, 1500);
     });
   </script>
 </BaseLayout>

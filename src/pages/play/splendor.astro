@@ -14,10 +14,11 @@ if (
 const rawVsMcts512 = (g10.raw_vs_mcts512.winrate * 100).toFixed(2);
 const puctVsMcts512 = (g10.puct128_vs_mcts512.winrate * 100).toFixed(2);
 const puctVsMcts1024 = (g10.puct128_vs_mcts1024.winrate * 100).toFixed(2);
+const totalG10Games = Object.values(g10).reduce((acc: number, v: any) => acc + (typeof v?.num_games === 'number' ? v.num_games : 0), 0);
 ---
 
 <BaseLayout title="Play Splendor vs G10 INT8 AI (Browser) | Metabreak" currentPath="/play/splendor">
-  <section class="band" style="padding:40px 0 64px;">
+  <section class="band" style="padding:36px 0 64px;">
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
         <div>
@@ -33,63 +34,46 @@ const puctVsMcts1024 = (g10.puct128_vs_mcts1024.winrate * 100).toFixed(2);
         </div>
       </div>
 
-      <div class="demo-frame-grid">
+      <!-- Full-width Arena unlocking the 2-column desktop Splendor board -->
+      <div class="play-arena-wide">
         <iframe
           id="splendorFrame"
           class="demo-iframe"
           src="/splendor/splendor-play.html"
           title="Play 2P Splendor Live vs G10 INT8 AI"
         ></iframe>
+      </div>
 
-        <aside class="demo-sidebar">
-          <div class="kicker" style="margin-bottom:0;">LIVE TAB · RAW BROWSER INT8</div>
-          <div class="kv-list">
-            <div class="kv-row">
-              <span class="muted">Checkpoint</span>
-              <span>r4_official_g10</span>
-            </div>
-            <div class="kv-row">
-              <span class="muted">Browser Weights</span>
-              <span class="ok">1.14 MiB INT8</span>
-            </div>
-            <div class="kv-row">
-              <span class="muted">PyTorch Parity</span>
-              <span class="ok">255/256 (99.6%)</span>
-            </div>
-            <div class="kv-row">
-              <span class="muted">Raw FP32 vs MCTS-512</span>
-              <span class="ok">{rawVsMcts512}%</span>
-            </div>
-          </div>
+      <!-- Compact Horizontal Telemetry Strip Below Arena -->
+      <div class="play-meta-strip">
+        <div class="play-meta-cell">
+          <div class="mono dim" style="font-size:11px;">LIVE TAB · RAW BROWSER INT8</div>
+          <div class="mono ok" style="font-size:20px;font-weight:700;margin:2px 0;">{rawVsMcts512}%</div>
+          <div class="muted" style="font-size:12px;">FP32 raw vs MCTS-512 · 255/256 INT8 parity</div>
+        </div>
+        <div class="play-meta-cell">
+          <div class="mono dim" style="font-size:11px;">REPLAY TAB · G10 + PUCT(128)</div>
+          <div class="mono ok" style="font-size:20px;font-weight:700;margin:2px 0;">{puctVsMcts512}%</div>
+          <div class="muted" style="font-size:12px;">vs MCTS-512 ({puctVsMcts1024}% vs MCTS-1024)</div>
+        </div>
+        <div class="play-meta-cell">
+          <div class="mono dim" style="font-size:11px;">BROWSER WEIGHTS</div>
+          <div class="mono" style="font-size:20px;font-weight:700;margin:2px 0;">1.14 MiB</div>
+          <div class="muted" style="font-size:12px;">Per-row INT8 · zero server inference</div>
+        </div>
+        <div class="play-meta-cell">
+          <div class="mono dim" style="font-size:11px;">G10 TURN-CAP RATE</div>
+          <div class="mono ok" style="font-size:20px;font-weight:700;margin:2px 0;">0.00%</div>
+          <div class="muted" style="font-size:12px;">Across {totalG10Games.toLocaleString()} eval games · {off.exit_flywheel_summary.total_positions.toLocaleString()} PUCT pos</div>
+        </div>
+      </div>
 
-          <div class="kicker" style="margin-bottom:0;margin-top:4px;">REPLAY TAB · G10 + PUCT(128)</div>
-          <div class="kv-list">
-            <div class="kv-row">
-              <span class="muted">vs MCTS-512 (64d)</span>
-              <span class="ok">{puctVsMcts512}%</span>
-            </div>
-            <div class="kv-row">
-              <span class="muted">vs MCTS-1024 (64d)</span>
-              <span class="ok">{puctVsMcts1024}%</span>
-            </div>
-            <div class="kv-row">
-              <span class="muted">G10 Turn-Cap Rate</span>
-              <span class="ok">0.00% (3,584g)</span>
-            </div>
-            <div class="kv-row">
-              <span class="muted">PUCT Positions</span>
-              <span>{off.exit_flywheel_summary.total_positions.toLocaleString()}</span>
-            </div>
-          </div>
-
-          <div class="disclosure-box">
-            <strong style="color:var(--ink);">Raw vs Search distinction:</strong>
-            The Live tab runs the raw 1.15M-param <span class="mono">r4_official_g10</span> policy quantized to per-row INT8 in-browser (no tree search; FP32 raw scores {rawVsMcts512}% vs MCTS-512). The Replay tab shows <span class="mono">G10+PUCT(128)</span> ({puctVsMcts512}% vs MCTS-512, {puctVsMcts1024}% vs MCTS-1024). Unaffiliated research implementation.
-          </div>
-
-          <a class="btn btn-primary" href="/studios" style="width:100%;">Free feasibility check</a>
-          <a class="btn btn-mono" href="/cases/splendor" style="width:100%;font-size:12px;">Inspect Splendor case study →</a>
-        </aside>
+      <div class="disclosure-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+        <span style="max-width:74ch;">
+          <strong style="color:var(--ink);">Raw vs Search distinction:</strong>
+          The Live tab runs raw <span class="mono">r4_official_g10</span> INT8 directly in-browser (no tree search; FP32 raw = {rawVsMcts512}% vs MCTS-512). The Replay tab shows <span class="mono">G10+PUCT(128)</span> ({puctVsMcts512}% vs MCTS-512). Unaffiliated research implementation.
+        </span>
+        <a class="btn btn-primary" href="/studios">Free feasibility check</a>
       </div>
     </div>
   </section>

@@ -43,6 +43,17 @@ const seatsData = {
 
 const cabalV4 = (league.faction_balance_7_factions.factions as Record<string, any>)['Cabal'].v4_wr_pct;
 const seedC = league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct;
+
+const ce = (archia as any).matched_2x2_crosseval;
+if (!ce?.cells?.v3_rules__v3_policy || !ce?.cells?.v4_rules__v4_policy) {
+  throw new Error('Missing matched_2x2_crosseval in archia-claim-manifest.json');
+}
+const ceCells = [
+  { label: 'Pass v3 rules × v3 champion (Seed 101)', d: ce.cells.v3_rules__v3_policy },
+  { label: 'Pass v3 rules × v4 champion (Seed 401)', d: ce.cells.v3_rules__v4_policy },
+  { label: 'Pass v4 rules × v3 champion (Seed 101)', d: ce.cells.v4_rules__v3_policy },
+  { label: 'Pass v4 rules × v4 champion (Seed 401)', d: ce.cells.v4_rules__v4_policy }
+];
 ---
 
 <BaseLayout title="ARCHIA Case Study — Example Release-Gate Oscilloscope | Metabreak" currentPath="/cases/archia">
@@ -51,7 +62,7 @@ const seedC = league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct;
       <div class="kicker">CASE 01 · INTERNAL 4P ASYMMETRIC HEX RESEARCH BUILD</div>
       <h1>ARCHIA: Pass v3 ↔ Pass v4 Release Gate</h1>
       <p class="subhead">
-        Example release-gate report from 2,000 games of 3-seed League Self-Play—showing why honest patch gates flag regressions and dead content alongside improvements.
+        Two separate evaluation regimes: an 8,000-game paired 2×2 cross-eval separating rule effects from frozen-champion substitution, plus the 2,000-game 3-seed League Oscilloscope.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/play/archia">Play the {Math.round(exp.kib)} KiB INT8 bot →</a>
@@ -60,9 +71,61 @@ const seedC = league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct;
     </div>
   </section>
 
-  <!-- INTERACTIVE ARCHIA OSCILLOSCOPE -->
-  <section class="band alt" style="padding:48px 0 72px;">
+  <!-- REGIME A: 8,000-GAME MATCHED 2x2 CROSS-EVAL ("PATCH OR CHAMPION?") -->
+  <section class="band alt">
     <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">REGIME A · {ce.protocol.total_games.toLocaleString()}-GAME MATCHED 2×2 MIRROR CROSS-EVAL</div>
+        <h2>Patch or champion?</h2>
+        <p class="sec-lead">
+          The v3→v4 patch fixed seats (<strong class="ok mono">-9.85 / -7.22 pp</strong>). The faction blow-up (<strong class="err mono">+13.1 / +15.0 pp</strong>) came from substituting the frozen champion, not the rules.
+        </p>
+      </div>
+
+      <div class="crosseval-grid" style="margin-bottom:20px;">
+        {ceCells.map((cell) => (
+          <div class="ce-cell">
+            <div class="mono dim" style="font-size:12px;margin-bottom:10px;">{cell.label}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <div class="mono dim" style="font-size:11px;">SEAT SPREAD</div>
+                <div class={`mono ${cell.d.seat_spread_pp < 12 ? 'ok' : 'err'}`} style="font-size:24px;font-weight:700;">
+                  {cell.d.seat_spread_pp.toFixed(2)} pp
+                </div>
+                <div class="mono muted" style="font-size:11px;">
+                  95% CI [{cell.d.seat_spread_bootstrap_95_ci_pp[0]}, {cell.d.seat_spread_bootstrap_95_ci_pp[1]}]
+                </div>
+              </div>
+              <div>
+                <div class="mono dim" style="font-size:11px;">7-FACTION SPREAD</div>
+                <div class={`mono ${cell.d.faction_spread_pp < 22 ? 'ok' : 'err'}`} style="font-size:24px;font-weight:700;">
+                  {cell.d.faction_spread_pp.toFixed(2)} pp
+                </div>
+                <div class="mono muted" style="font-size:11px;">
+                  95% CI [{cell.d.faction_spread_bootstrap_95_ci_pp[0]}, {cell.d.faction_spread_bootstrap_95_ci_pp[1]}]
+                </div>
+              </div>
+            </div>
+            <div class="mono dim" style="font-size:11px;margin-top:10px;border-top:1px solid var(--border-subtle);padding-top:8px;">
+              Top: {cell.d.max_faction} · Floor: {cell.d.min_faction} · n={cell.d.num_games.toLocaleString()}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="disclosure-box">
+        <strong style="color:var(--ink);">Frozen-champion scope caveat:</strong> {ce.protocol.caveat}
+      </div>
+    </div>
+  </section>
+
+  <!-- REGIME B: INTERACTIVE ARCHIA 2,000-GAME LEAGUE OSCILLOSCOPE -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">REGIME B · 2,000-GAME 3-SEED LEAGUE OSCILLOSCOPE (SEPARATE REGIME)</div>
+        <h2>Inspect Pass v3 ↔ Pass v4 faction, seat &amp; dead-content telemetry.</h2>
+      </div>
       <div class="scope">
         <div class="scope-bar">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">

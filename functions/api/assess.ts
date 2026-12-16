@@ -57,7 +57,35 @@ function isValidHttpUrl(raw: string): boolean {
   }
 }
 
+function isAllowedOrigin(origin: string | null): boolean {
+  if (!origin) return true; // Allow non-browser curl/CLI requests
+  try {
+    const u = new URL(origin);
+    if (u.origin === 'https://metabreak.dev' || u.origin === 'https://metabreak-web.pages.dev') {
+      return true;
+    }
+    if (u.protocol === 'https:' && u.hostname.endsWith('.metabreak-web.pages.dev')) {
+      return true;
+    }
+    if (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export const onRequestPost = async (context: { request: Request; env: Env }) => {
+  // 0. Enforce Origin allowlist when Origin header is present
+  const origin = context.request.headers.get('origin');
+  if (!isAllowedOrigin(origin)) {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'Origin not allowed.' }),
+      { status: 403, headers: JSON_HEADERS }
+    );
+  }
+
   // 1. Enforce <= 16 KiB body size limit before JSON parsing
   const contentLen = Number(context.request.headers.get('content-length') ?? '0');
   if (Number.isFinite(contentLen) && contentLen > MAX_BODY_BYTES) {
@@ -170,7 +198,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
   let d1Error: string | null = null;
   if (context.env.LEADS_DB) {
     try {
-      await context.env.LEADS_DB.prepare(
+      const d1Res = await context.env.LEADS_DB.prepare(
         `INSERT INTO leads (id, created_at, track, email, game_url, genre, engine, notes, ip_country, email_sent, email_error)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, NULL)`
       )
@@ -186,7 +214,11 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           record.ipCountry
         )
         .run();
-      storedInD1 = true;
+      if (d1Res && d1Res.success === true) {
+        storedInD1 = true;
+      } else {
+        d1Error = 'D1 insert returned success=false';
+      }
     } catch (err) {
       d1Error = err instanceof Error ? err.message : String(err);
     }

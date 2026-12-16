@@ -16,7 +16,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary btn-mono" id="copyInstallBtn">
-          $ npx metabreak init
+          $ npx metabreak demo
         </button>
         <a class="btn" href="https://github.com/makotec-xyz/metabreak" target="_blank" rel="noopener">
           GitHub Repository ↗
@@ -26,8 +26,51 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- SUPPORTED RUNTIMES -->
+  <!-- LEAD RECEIPT: REAL C99 pending_bld DETERMINISM CATCH -->
   <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">REAL-WORLD CATCH · ARCHIA C99 ENGINE</div>
+        <h2>We found a reset bug in a C99 engine trained for 63.9M steps.</h2>
+      </div>
+
+      <div class="panel" style="border-color:rgba(242,100,87,0.45);">
+        <div class="panel-head">
+          <span>TACTICAL RECEIPT · DETERMINISM FAILURE</span>
+          <span class="status-badge">BUG CAUGHT</span>
+        </div>
+        <div class="panel-body">
+          <div style="font-family:var(--display);font-size:28px;font-weight:700;color:var(--ink-bright);margin-bottom:10px;">
+            Cross-episode stale <span class="mono err">pending_bld</span> in <span class="mono">archia.h</span>
+          </div>
+          <p class="muted" style="max-width:68ch;margin-bottom:18px;">
+            Running <span class="mono">metabreak check</span> through the Python worker against ARCHIA's native C99 engine immediately flagged a determinism failure: <span class="mono">archia_reset()</span> failed to clear <span class="mono">pending_bld</span> across episodes, leaking prior-game building state into subsequent rollouts.
+          </p>
+          <div class="play-meta-strip" style="margin-bottom:0;">
+            <div class="play-meta-cell">
+              <div class="mono dim" style="font-size:11px;">ADAPTER SIZE</div>
+              <div class="mono" style="font-size:18px;font-weight:600;">105 LOC</div>
+            </div>
+            <div class="play-meta-cell">
+              <div class="mono dim" style="font-size:11px;">FAILURE CLASS</div>
+              <div class="mono err" style="font-size:18px;font-weight:600;">non_deterministic</div>
+            </div>
+            <div class="play-meta-cell">
+              <div class="mono dim" style="font-size:11px;">WORKER RUNTIME</div>
+              <div class="mono" style="font-size:18px;font-weight:600;">Python → C99</div>
+            </div>
+            <div class="play-meta-cell">
+              <div class="mono dim" style="font-size:11px;">REPRODUCED</div>
+              <div class="mono ok" style="font-size:18px;font-weight:600;">100% deterministic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTED RUNTIMES -->
+  <section class="band">
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">MULTI-RUNTIME WORKERS</div>
@@ -66,22 +109,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <!-- SAMPLE OUTPUT: CHECK + HUNT + BALANCE CARD -->
-  <section class="band">
+  <section class="band alt">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">SAMPLE OUTPUT · EXAMPLES/BROKEN-DECKBUILDER.TS</div>
-        <h2>What a single local run catches.</h2>
+        <div class="kicker">SAMPLE OUTPUT · NPX METABREAK DEMO</div>
+        <h2>Zero-checkout demo: catch 3 breaks in 1 second.</h2>
       </div>
 
       <div class="split-2">
         <div class="panel">
           <div class="panel-head">
             <span>SAMPLE OUTPUT · TERMINAL</span>
-            <span>CHECK · HUNT · REPLAY</span>
+            <span>DEMO · CHECK · HUNT · REPLAY</span>
           </div>
           <div class="panel-body">
             <div class="cmd-box">
-              <span><span class="ok">$</span> npx metabreak hunt examples/broken-deckbuilder.ts --seconds 1</span>
+              <span><span class="ok">$</span> npx metabreak demo</span>
             </div>
             <pre class="term-log">{`METABREAK · Broken Deckbuilder (1P Demo)
   games: 300  |  failures: 3  |  breaks hunted: 3
@@ -93,21 +136,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   [hunt]  fastest_win:solo (seed=49, 2 steps, score=1350):
           overcharge -> shatter_lance
 
-  repro:  $ npx metabreak replay traces/cycle-1.json --adapter examples/broken-deckbuilder.ts
+  repro:  $ npx metabreak replay .metabreak/traces/hunt-cycle-s1.json --adapter examples/broken-deckbuilder.ts
   out:    balance-card.html  balance-card.svg  check-report.v1.json`}</pre>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <span>SAMPLE OUTPUT · SHAREABLE BALANCE CARD</span>
+            <span>SAMPLE OUTPUT · 1200×630 TACTICAL RECEIPT</span>
             <span>HTML + SVG</span>
           </div>
           <div class="panel-body">
             <div style="border:1px solid var(--border);border-radius:10px;background:var(--bg-deep);padding:18px;font-family:var(--mono);margin-bottom:18px;">
               <div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px;">
-                <span class="ok">BROKEN-DECKBUILDER (SAMPLE)</span>
-                <span class="err">3 BREAKS HUNTED</span>
+                <span class="err">INFINITE CYCLE IN 2 STEPS</span>
+                <span class="dim">SEED #1</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink);margin-bottom:14px;">
+                spark_ritual → echo_crystal <span class="dim">(loop len 2)</span>
               </div>
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
                 <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px;">
@@ -124,7 +170,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
               </div>
               <div class="muted" style="font-size:12px;">
-                Emits self-contained HTML + crisp SVG cards for READMEs, Discord, and GitHub Action job summaries.
+                Emits self-contained HTML + 1200×630 OG-ready SVG cards for READMEs, X, Discord, and GitHub Action job summaries.
               </div>
             </div>
             <p class="muted" style="font-size:14px;">
@@ -137,7 +183,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <!-- PARITY & VERIFY-WORKER -->
-  <section class="band alt">
+  <section class="band">
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">DIFFERENTIAL PARITY &amp; CI</div>
@@ -164,9 +210,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <script is:inline>
     document.getElementById('copyInstallBtn')?.addEventListener('click', (e) => {
       const btn = e.currentTarget;
-      navigator.clipboard?.writeText('npx metabreak init');
+      navigator.clipboard?.writeText('npx metabreak demo')?.catch(() => {});
       const prev = btn.textContent;
-      btn.textContent = 'Copied: npx metabreak init';
+      btn.textContent = 'Copied: npx metabreak demo';
       setTimeout(() => {
         btn.textContent = prev;
       }, 1600);

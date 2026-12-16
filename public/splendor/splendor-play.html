@@ -75,10 +75,27 @@
   }
   .deck-box:hover { border-color: var(--amber); color: var(--ink); }
   .card {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
-    padding: 8px; display: flex; flex-direction: column; justify-content: space-between; min-height: 92px;
+    background: var(--surface-2); border: 1px solid var(--border); border-top: 3px solid var(--border);
+    border-radius: 8px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between; min-height: 94px;
   }
   .card.affordable { border-color: var(--emerald); }
+  .eval-bar-wrap {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 12px; margin-bottom: 10px; font-size: 11px;
+  }
+  .eval-track {
+    flex: 1; height: 10px; background: var(--emerald); border-radius: 5px; overflow: hidden;
+    display: flex; justify-content: flex-end;
+  }
+  .eval-ai { height: 100%; background: var(--coral); transition: width 0.3s ease; }
+  .log-entry { padding: 3px 6px; border-left: 2px solid transparent; }
+  .log-entry.latest { border-left-color: var(--amber); color: var(--ink); background: rgba(240,180,76,0.08); }
+  .endgame-card {
+    background: var(--surface); border: 1px solid var(--amber); border-radius: 10px;
+    padding: 16px; margin-bottom: 12px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .endgame-card.show { display: flex; }
   .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
   .card-pts { font-weight: 700; font-size: 15px; }
   .gem-dot {
@@ -134,6 +151,22 @@
     <button class="btn" id="swapSeatBtn">Play as Seat 2</button>
     <button class="btn btn-amber" id="newGameBtn">New Deal</button>
   </div>
+</div>
+
+<div class="eval-bar-wrap mono">
+  <span style="color:var(--emerald);" id="youEvalLbl">You 50%</span>
+  <div class="eval-track" aria-label="AI Win probability evaluation bar">
+    <div class="eval-ai" id="aiEvalFill" style="width:50%;"></div>
+  </div>
+  <span style="color:var(--coral);" id="aiEvalLbl">G10 AI 50%</span>
+</div>
+
+<div class="endgame-card" id="endgameCard">
+  <div>
+    <div id="endgameTitle" style="font-size:16px;font-weight:700;margin-bottom:4px;"></div>
+    <div id="endgameSummary" class="mono" style="font-size:12px;color:var(--muted);"></div>
+  </div>
+  <button class="btn btn-amber" onclick="document.getElementById('newGameBtn').click()">Play Another Deal</button>
 </div>
 
 <div class="banner" id="turnBanner">
@@ -560,8 +593,11 @@
       const out = model.forward(obs);
       const dt = performance.now() - t0;
       document.getElementById('aiMsStat').textContent = `AI: ${dt.toFixed(1)} ms`;
-      const wp = Math.max(0, Math.min(100, ((out.value + 1) * 50))).toFixed(0);
-      document.getElementById('aiValStat').textContent = `AI Win%: ${wp}%`;
+      const wp = Math.max(0, Math.min(100, ((out.value + 1) * 50)));
+      document.getElementById('aiValStat').textContent = `AI Win%: ${wp.toFixed(0)}%`;
+      document.getElementById('aiEvalFill').style.width = `${wp.toFixed(1)}%`;
+      document.getElementById('aiEvalLbl').textContent = `G10 AI ${wp.toFixed(0)}%`;
+      document.getElementById('youEvalLbl').textContent = `You ${(100 - wp).toFixed(0)}%`;
       step(out.action);
       render();
       maybeAiTurn();
@@ -627,26 +663,36 @@
     bActs.innerHTML = '';
     banner.className = 'banner';
 
+    const eg = document.getElementById('endgameCard');
     if (env.done) {
       const youWon = env.winner === humanSeat;
       banner.className = `banner ${env.winner === -1 ? '' : (youWon ? 'win' : 'loss')}`;
-      bText.textContent = env.winner === -1
+      const title = env.winner === -1
         ? `Draw! Final score ${env.players[humanSeat].points}–${env.players[1 - humanSeat].points}.`
         : (youWon ? `You won ${env.players[humanSeat].points}–${env.players[1 - humanSeat].points}!` : `G10 INT8 AI won ${env.players[1 - humanSeat].points}–${env.players[humanSeat].points}.`);
+      bText.textContent = title;
+      document.getElementById('endgameTitle').textContent = title;
+      document.getElementById('endgameSummary').textContent = `You: ${env.players[humanSeat].points} VP (${env.players[humanSeat].purchased} cards) · G10 AI: ${env.players[1 - humanSeat].points} VP (${env.players[1 - humanSeat].purchased} cards) · ${Math.ceil(env.halfTurns / 2)} rounds`;
+      eg.classList.add('show');
     } else if (env.current !== humanSeat) {
+      eg.classList.remove('show');
       bText.textContent = 'G10 INT8 AI is thinking...';
     } else if (env.phase === 1) {
+      eg.classList.remove('show');
       bText.textContent = `You hold ${totalGems(env.players[humanSeat])} gems (>10). Click a gem below to discard:`;
       for (let c = 0; c < 6; c++) if (env.legal[60 + c]) {
         bActs.innerHTML += `<button class="btn" data-act="${60 + c}">Discard ${COLORS[c]}</button>`;
       }
     } else if (env.phase === 2) {
+      eg.classList.remove('show');
       bText.textContent = 'Multiple nobles eligible! Click a highlighted noble to claim it.';
     } else if (env.phase === 3) {
+      eg.classList.remove('show');
       bText.textContent = `Optional gold substitution (gold used: ${env.pendingGold}/${env.players[humanSeat].gems[5]}):`;
       for (let c = 0; c < 5; c++) if (env.legal[70 + c]) bActs.innerHTML += `<button class="btn" data-act="${70 + c}">Sub Gold for ${COLORS[c]}</button>`;
       bActs.innerHTML += `<button class="btn btn-amber" data-act="75">Confirm Buy</button>`;
     } else {
+      eg.classList.remove('show');
       bText.textContent = 'Your turn — draft gems from the bank, or Buy / Reserve a development card.';
       if (env.legal[66]) bActs.innerHTML += `<button class="btn" data-act="66">Pass</button>`;
     }
@@ -675,7 +721,7 @@
         const resAct = 45 + t * 4 + s;
         const canBuy = humanTurn && env.legal[buyAct];
         const canRes = humanTurn && env.legal[resAct];
-        return `<div class="card ${canBuy ? 'affordable' : ''}">
+        return `<div class="card ${canBuy ? 'affordable' : ''}" style="border-top-color:${COLOR_HEX[card.color]};">
           <div>
             <div class="card-top"><span class="card-pts mono">${card.points || ''}</span>${dotHtml(card.color)}</div>
             <div class="costs mono">${card.cost.map((n, c) => n ? `<span class="cost-tag">${dotHtml(c)}${n}</span>` : '').join('')}</div>
@@ -711,7 +757,7 @@
 
     renderPlayer(document.getElementById('humanBox'), humanSeat, `You (Seat ${humanSeat + 1})`);
     renderPlayer(document.getElementById('aiBox'), 1 - humanSeat, `G10 INT8 AI (Seat ${2 - humanSeat})`);
-    document.getElementById('logEl').innerHTML = logs.map(l => `<div>${l}</div>`).join('');
+    document.getElementById('logEl').innerHTML = logs.map((l, idx) => `<div class="log-entry ${idx === 0 ? 'latest' : ''}">${l}</div>`).join('');
   }
 
   document.body.addEventListener('click', (e) => {
