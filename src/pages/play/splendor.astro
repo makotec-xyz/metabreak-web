@@ -5,30 +5,46 @@ import splendor from '../../data/manifests/splendor-claim-manifest.json';
 const off = splendor.official_space_cowboys_337_76;
 ---
 
-<BaseLayout title="Splendor Interactive Replay (G10+PUCT vs MCTS-1024) | Metabreak" currentPath="/play/splendor">
+<BaseLayout title="Play Splendor vs G10 INT8 AI (Browser) | Metabreak" currentPath="/play/splendor">
   <section class="band" style="padding:40px 0 64px;">
     <div class="wrap">
-      <div class="sec-head" style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+      <div class="sec-head" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
         <div>
-          <div class="kicker">INTERACTIVE REPLAY SCRUBBER · SPLENDOR (UNAFFILIATED)</div>
-          <h2>G10+PUCT(128) vs MctsBot(1024) — Deal #1,000,000</h2>
+          <div class="kicker">ZERO-BACKEND BROWSER ARENA · 2P SPLENDOR (UNAFFILIATED)</div>
+          <h2>Play live against G10 INT8 AI—or scrub the MCTS-1024 replay.</h2>
         </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a class="btn" href="/cases/splendor">Read Splendor case →</a>
-          <a class="btn" href="/demos/splendor-replay.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <div class="toggle-group" id="splendorModeTabs">
+            <button type="button" class="toggle-btn active" data-tab="live">Play Live vs G10 AI (Browser)</button>
+            <button type="button" class="toggle-btn" data-tab="replay">Watch G10+PUCT(128) vs MCTS-1024 Replay</button>
+          </div>
+          <a class="btn" href="/cases/splendor">Read case →</a>
         </div>
       </div>
 
       <div class="demo-frame-grid">
         <iframe
+          id="splendorFrame"
           class="demo-iframe"
-          src="/demos/splendor-replay.html"
-          title="Splendor Interactive Replay Scrubber"
+          src="/splendor/splendor-play.html"
+          title="Play 2P Splendor Live vs G10 INT8 AI"
         ></iframe>
 
         <aside class="demo-sidebar">
-          <div class="kicker" style="margin-bottom:0;">VERIFIED MANIFEST TELEMETRY</div>
+          <div class="kicker" style="margin-bottom:0;">VERIFIED MODEL &amp; MANIFEST</div>
           <div class="kv-list">
+            <div class="kv-row">
+              <span class="muted">Browser Weights</span>
+              <span class="ok">1.14 MiB INT8</span>
+            </div>
+            <div class="kv-row">
+              <span class="muted">PyTorch Parity</span>
+              <span class="ok">64/64 (100.0%)</span>
+            </div>
+            <div class="kv-row">
+              <span class="muted">JS Forward Pass</span>
+              <span class="ok">~4.2 ms / move</span>
+            </div>
             <div class="kv-row">
               <span class="muted">vs MCTS-512 (64d)</span>
               <span class="ok">90.6%</span>
@@ -42,21 +58,14 @@ const off = splendor.official_space_cowboys_337_76;
               <span class="ok">0.00% (3,584g)</span>
             </div>
             <div class="kv-row">
-              <span class="muted">C99 Throughput</span>
-              <span>4.82M steps/s</span>
-            </div>
-            <div class="kv-row">
               <span class="muted">PUCT Positions</span>
               <span>{off.exit_flywheel_summary.total_positions.toLocaleString()}</span>
-            </div>
-            <div class="kv-row">
-              <span class="muted">Compute</span>
-              <span>100% CPU (8t)</span>
             </div>
           </div>
 
           <div class="disclosure-box">
-            <strong style="color:var(--ink);">Rules disclosure:</strong> {off.rules_label}. Unaffiliated research implementation; Splendor is a trademark of Space Cowboys.
+            <strong style="color:var(--ink);">Browser execution note:</strong>
+            The Live tab runs the raw 1.15M-parameter <span class="mono">r4_official_g10</span> Entity-Attention policy (quantized per-row INT8) directly in your browser with zero server inference. The Replay tab shows <span class="mono">G10+PUCT(128)</span> vs <span class="mono">MctsBot(1024)</span> on Deal #1,000,000. Unaffiliated research implementation.
           </div>
 
           <a class="btn btn-primary" href="/studios" style="width:100%;">Free feasibility check</a>
@@ -65,4 +74,21 @@ const off = splendor.official_space_cowboys_337_76;
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    const frame = document.getElementById('splendorFrame');
+    document.querySelectorAll('#splendorModeTabs button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#splendorModeTabs button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.tab === 'replay') {
+          frame.src = '/demos/splendor-replay.html';
+          frame.title = 'Splendor Interactive Replay Scrubber';
+        } else {
+          frame.src = '/splendor/splendor-play.html';
+          frame.title = 'Play 2P Splendor Live vs G10 INT8 AI';
+        }
+      });
+    });
+  </script>
 </BaseLayout>
