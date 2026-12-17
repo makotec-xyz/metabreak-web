@@ -82,6 +82,31 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
         </div>
       </div>
 
+      <div class="panel" id="mcp" style="margin-bottom:28px;">
+        <div class="panel-head">
+          <span>INSTALL AS AN MCP · STDIO JSON-RPC 2.0</span>
+          <span>6 TOOLS · 3-STATE REPLAY VERDICTS</span>
+        </div>
+        <div class="panel-body">
+          <pre class="code-block">{`{
+  "mcpServers": {
+    "metabreak": {
+      "command": "npx",
+      "args": ["-y", "github:makotec-xyz/metabreak", "mcp"]
+    }
+  }
+}
+
+// Exposed MCP tools:
+// - metabreak_demo
+// - metabreak_check
+// - metabreak_hunt
+// - metabreak_replay (fail-closed; returns REPRODUCED | RESOLVED | INCONCLUSIVE)
+// - metabreak_diff
+// - metabreak_parity`}</pre>
+        </div>
+      </div>
+
       <div class="panel">
         <div class="panel-head">
           <span>STUDIO INTAKE ENDPOINT · PUFFERLIB HEADLESS EVAL</span>

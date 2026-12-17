@@ -182,6 +182,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
+  <!-- INSTALL AS AN MCP -->
+  <section class="band alt" id="mcp">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">AGENT LOOP · LOCAL STDIO MCP SERVER</div>
+        <h2>Install as an MCP</h2>
+        <p class="sec-lead">
+          Drop Metabreak directly into Claude Code, Cursor, Codex, or Antigravity so your coding agent can hunt exploits, patch your real transition function, and verify fixes with 3-state replay verdicts.
+        </p>
+      </div>
+
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <span>MCP CONFIG (CLAUDE CODE · CURSOR · CODEX · ANTIGRAVITY)</span>
+            <button type="button" class="btn btn-mono" id="copyMcpBtn" style="padding:4px 10px;font-size:11px;">Copy JSON</button>
+          </div>
+          <div class="panel-body">
+            <pre class="code-block" id="mcpConfigCode">{`{
+  "mcpServers": {
+    "metabreak": {
+      "command": "npx",
+      "args": ["-y", "github:makotec-xyz/metabreak", "mcp"]
+    }
+  }
+}`}</pre>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>6 EXPOSED MCP TOOLS</span>
+            <span>ZERO-DEP STDIO JSON-RPC 2.0</span>
+          </div>
+          <div class="panel-body">
+            <div class="kv-list">
+              <div class="kv-row"><span class="mono ok">metabreak_demo</span><span class="muted">Run bundled deckbuilder demo</span></div>
+              <div class="kv-row"><span class="mono ok">metabreak_check</span><span class="muted">Rollouts, invariants &amp; shrinking</span></div>
+              <div class="kv-row"><span class="mono ok">metabreak_hunt</span><span class="muted">Find cycles, stalls &amp; fast wins</span></div>
+              <div class="kv-row"><span class="mono ok">metabreak_replay</span><span class="muted">3-state REPRODUCED / RESOLVED / INCONCLUSIVE</span></div>
+              <div class="kv-row"><span class="mono ok">metabreak_diff</span><span class="muted">Compare two check reports</span></div>
+              <div class="kv-row"><span class="mono ok">metabreak_parity</span><span class="muted">Cross-language differential parity</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PARITY & VERIFY-WORKER -->
   <section class="band">
     <div class="wrap">
@@ -216,6 +265,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       setTimeout(() => {
         btn.textContent = prev;
       }, 1600);
+    });
+
+    document.getElementById('copyMcpBtn')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      const txt = document.getElementById('mcpConfigCode')?.textContent ?? '';
+      navigator.clipboard?.writeText(txt)?.catch(() => {});
+      btn.textContent = 'Copied!';
+      setTimeout(() => {
+        btn.textContent = 'Copy JSON';
+      }, 1500);
     });
   </script>
 </BaseLayout>
