@@ -925,6 +925,7 @@ footer.site-footer a:hover {
   nav.site-nav > a:not(.nav-cta) { display: none; }
   .mobile-menu { display: block; }
   nav.site-nav a.nav-cta { padding: 7px 11px; font-size: var(--t-xs); }
+  .btn-mono { font-size: 12px; padding: 11px 14px; max-width: 100%; }
   .play-meta-strip { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 100px 1fr 82px; gap: 8px; }
   .seat-grid, .dead-strip { grid-template-columns: 1fr; }

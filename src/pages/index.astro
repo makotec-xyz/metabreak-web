@@ -38,7 +38,7 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn-primary btn-mono" id="copyCliBtn">
-            <span id="copyCliLabel">$ npx metabreak demo</span>
+            <span id="copyCliLabel">$ npx github:makotec-xyz/metabreak demo</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -205,11 +205,11 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
   <script is:inline>
     document.getElementById('copyCliBtn')?.addEventListener('click', () => {
       const lbl = document.getElementById('copyCliLabel');
-      navigator.clipboard?.writeText('npx metabreak demo')?.catch(() => {});
+      navigator.clipboard?.writeText('npx github:makotec-xyz/metabreak demo')?.catch(() => {});
       if (!lbl) return;
       lbl.textContent = 'Copied!';
       setTimeout(() => {
-        lbl.textContent = '$ npx metabreak demo';
+        lbl.textContent = '$ npx github:makotec-xyz/metabreak demo';
       }, 1500);
     });
   </script>

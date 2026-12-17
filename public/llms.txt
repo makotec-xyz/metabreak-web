@@ -16,8 +16,9 @@
 - ARCHIA Manifest: https://metabreak.dev/manifests/archia-claim-manifest.json
 - Splendor Manifest: https://metabreak.dev/manifests/splendor-claim-manifest.json
 
-## Free CLI (`metabreak` — https://github.com/makotec-xyz/metabreak)
-- Commands: `init`, `check`, `hunt`, `replay <trace> --adapter <file>`, `parity`, `verify-worker --cmd "..." --mode both --fixture <file>`, `diff`
+## Free CLI (`npx github:makotec-xyz/metabreak` — https://github.com/makotec-xyz/metabreak)
+- Zero-checkout demo: `npx github:makotec-xyz/metabreak demo`
+- Commands: `demo`, `init`, `check`, `hunt`, `replay <trace> --adapter <file>`, `parity`, `verify-worker --cmd "..." --mode both --fixture <file>`, `diff`
 - Certified workers: TS/JS (in-process), Python 3 (stdlib), C# .NET 8 (pure rules); experimental Godot 4 GDScript.
 
 ## Studio Intake API
