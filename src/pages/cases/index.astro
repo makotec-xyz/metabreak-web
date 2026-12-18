@@ -1,84 +1,75 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import archia from '../../data/manifests/archia-claim-manifest.json';
-import splendor from '../../data/manifests/splendor-claim-manifest.json';
-
-const league = archia.eval_regimes['2000g_3seed_league'];
-const v4FactionSpread = league.faction_balance_7_factions.pass_v4_spread_pp;
-const v3Seat = league.seat_order_fairness.pass_v3_0d08ae4.spread_pp;
-const v4Seat = league.seat_order_fairness.pass_v4.spread_pp;
-const exportKib = Math.round(archia.js_web_export.kib);
-const puct512Wr = splendor.official_space_cowboys_337_76?.holdout_g10?.puct128_vs_mcts512?.winrate;
-if (typeof puct512Wr !== 'number') {
-  throw new Error('Missing holdout_g10.puct128_vs_mcts512.winrate in splendor-claim-manifest.json');
-}
-const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
 ---
 
-<BaseLayout title="Cases — Published Adversarial Balance & Dogfood Studies | Metabreak" currentPath="/cases">
-  <section class="band" style="padding:56px 0 44px;">
+<BaseLayout title="Cases — Four Games, Four Stories | Metabreak" currentPath="/cases">
+  <section class="band" style="padding:56px 0 40px;">
     <div class="wrap">
-      <div class="kicker">PUBLISHED CASES · 4 GENRES · ZERO TOY MIRRORS</div>
-      <h1>Every number backed by a frozen manifest or live OSS replay.</h1>
+      <div class="kicker">PUBLISHED STORIES · 4 GENRES</div>
+      <h1>Four games we tested—and what the bots found.</h1>
       <p class="subhead">
-        Two multi-seed RL studio research builds (4P hex wargame &amp; 2P engine builder) plus two real-world open-source CLI/MCP dogfood runs (cloud tower defense &amp; incremental economy).
+        Plain-English stories up front, full technical proof and raw data tucked cleanly underneath every page.
       </p>
     </div>
   </section>
 
   <section class="band alt">
     <div class="wrap split-2">
-      <div class="card">
-        <div class="mono dim" style="font-size:12px;">4P ASYMMETRIC HEX WARGAME · 7 FACTIONS</div>
-        <div class="card-stat err">{v4FactionSpread} pp flagged</div>
-        <h3>ARCHIA Release-Gate &amp; 2×2 Study</h3>
-        <p class="muted" style="font-size:14px;">
-          8,000-game paired 2×2 cross-eval plus 2,000-game 3-seed League: seat spread improved {v3Seat} → {v4Seat} pp while champion substitution drove the {v4FactionSpread} pp faction spread, plus a {exportKib} KiB browser bot.
-        </p>
-        <div class="card-links">
-          <a class="link-action" href="/cases/archia">Open 2×2 &amp; oscilloscope →</a>
-          <a class="btn" style="padding:8px 14px;" href="/play/archia">Play {exportKib} KiB bot</a>
+      <a class="story-card" href="/cases/archia">
+        <div class="story-thumb">
+          <img src="/img/cases/archia/hero.webp" alt="ARCHIA 4-player hex wargame" />
         </div>
-      </div>
+        <div class="story-card-body">
+          <div class="kicker" style="margin-bottom:0;">4-PLAYER HEX WARGAME · OUR OWN GAME</div>
+          <h3>In our own wargame, one seat won a third of every match.</h3>
+          <p class="muted" style="font-size:14px;">
+            Our patch cut the seat gap nearly in half, exposed a building nobody buys, and caught a surprise faction swing before launch.
+          </p>
+          <span class="link-action" style="margin-top:auto;">Read story &amp; play bot →</span>
+        </div>
+      </a>
 
-      <div class="card">
-        <div class="mono dim" style="font-size:12px;">2P ENGINE BUILDER · UNAFFILIATED BASE RULES</div>
-        <div class="card-stat ok">{splendorMcts512Pct}% vs MCTS-512</div>
-        <h3>Splendor Neural Search &amp; Exploit Study</h3>
-        <p class="muted" style="font-size:14px;">
-          100% CPU-trained Expert Iteration over 2,396,885 positions: caught a 59.7% stalling exploit under naive sparse PPO, achieved 0.00% turn-cap rate across 3,584 G10 eval games, and ships live in-browser.
-        </p>
-        <div class="card-links">
-          <a class="link-action" href="/cases/splendor">Read full study →</a>
-          <a class="btn" style="padding:8px 14px;" href="/play/splendor">Play live AI</a>
+      <a class="story-card" href="/cases/splendor">
+        <div class="story-thumb">
+          <img src="/img/cases/splendor/hero.webp" alt="2-player gem engine builder" />
         </div>
-      </div>
+        <div class="story-card-body">
+          <div class="kicker" style="margin-bottom:0;">2-PLAYER ENGINE BUILDER · UNAFFILIATED</div>
+          <h3>We told a bot not to lose. It learned to never finish the game.</h3>
+          <p class="muted" style="font-size:14px;">
+            An early scoring loophole caused stalling in 6 of 10 games. Fixing it produced a strong bot you can challenge live in your browser.
+          </p>
+          <span class="link-action" style="margin-top:auto;">Read story &amp; play live →</span>
+        </div>
+      </a>
 
-      <div class="card">
-        <div class="mono dim" style="font-size:12px;">OSS DOGFOOD · CLOUD TOWER DEFENSE · ★6.5K MIT</div>
-        <div class="card-stat ok">60,050 frames/s</div>
-        <h3>Server Survival (<span class="mono">pshenok/server-survival</span>)</h3>
-        <p class="muted" style="font-size:14px;">
-          Random builds died 40/40 times (0%). In 6 seconds, <span class="mono">metabreak hunt</span> evolved a winning <span class="mono">WAF → CDN → NoSQL → ALB → Compute</span> build (8,178) and caught a 42-point cold-replay state leak.
-        </p>
-        <div class="card-links">
-          <a class="link-action" href="/cases/server-survival">Inspect topology &amp; drift →</a>
-          <a class="muted" style="font-size:13px;text-decoration:none;" href="https://github.com/pshenok/server-survival" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="story-card" href="/cases/server-survival">
+        <div class="story-thumb">
+          <img src="/img/cases/server-survival/hero.webp" alt="Server Survival cloud tower defense" />
         </div>
-      </div>
+        <div class="story-card-body">
+          <div class="kicker" style="margin-bottom:0;">CLOUD TOWER DEFENSE · OPEN SOURCE</div>
+          <h3>Random play lost 40 out of 40. Six seconds later, we had a build that wins.</h3>
+          <p class="muted" style="font-size:14px;">
+            We plugged in the real open-source game without touching its code, found a winning build order, and caught a 42-point restart drift.
+          </p>
+          <span class="link-action" style="margin-top:auto;">Read story →</span>
+        </div>
+      </a>
 
-      <div class="card">
-        <div class="mono dim" style="font-size:12px;">OSS DOGFOOD · INCREMENTAL ECONOMY · ★1.3K MPL-2.0</div>
-        <div class="card-stat ok">109.75 REPRODUCED</div>
-        <h3>Evolve (<span class="mono">pmotschmann/Evolve</span>)</h3>
-        <p class="muted" style="font-size:14px;">
-          Booted the real browser engine headlessly via a 117-LOC proxy shim despite 724 jQuery calls, hunted a 40-step <span class="mono">evo:organelles</span> compounding line (109.75), and verified bit-exact replay.
-        </p>
-        <div class="card-links">
-          <a class="link-action" href="/cases/evolve">Inspect progression &amp; shim →</a>
-          <a class="muted" style="font-size:13px;text-decoration:none;" href="https://github.com/pmotschmann/Evolve" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="story-card" href="/cases/evolve">
+        <div class="story-thumb">
+          <img src="/img/cases/evolve/hero.webp" alt="Evolve incremental browser game" />
         </div>
-      </div>
+        <div class="story-card-body">
+          <div class="kicker" style="margin-bottom:0;">INCREMENTAL BROWSER GAME · OPEN SOURCE</div>
+          <h3>This game was never built to be tested. We tested it anyway.</h3>
+          <p class="muted" style="font-size:14px;">
+            No balance bug found here—this case proves we can test a big, messy browser game at high speed without rewriting it.
+          </p>
+          <span class="link-action" style="margin-top:auto;">Read story →</span>
+        </div>
+      </a>
     </div>
   </section>
 </BaseLayout>

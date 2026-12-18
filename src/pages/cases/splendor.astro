@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseLayout from '../../layouts/CaseLayout.astro';
 import splendor from '../../data/manifests/splendor-claim-manifest.json';
 
 const off = splendor.official_space_cowboys_337_76;
@@ -9,6 +9,7 @@ const g10 = off.holdout_g10;
 const lite = (splendor as any).splendor_standard_lite_320_67;
 
 if (
+  typeof g10?.raw_vs_mcts512?.winrate !== 'number' ||
   typeof g10?.puct128_vs_mcts512?.winrate !== 'number' ||
   typeof g10?.puct128_vs_mcts1024?.winrate !== 'number' ||
   typeof lite?.holdout_progression?.base_s1_vs_greedy?.cap_rate !== 'number'
@@ -16,75 +17,90 @@ if (
   throw new Error('Missing required Splendor manifest metrics in splendor-claim-manifest.json');
 }
 
+const raw512 = (g10.raw_vs_mcts512.winrate * 100).toFixed(2);
 const puct512 = (g10.puct128_vs_mcts512.winrate * 100).toFixed(1);
 const puct1024 = (g10.puct128_vs_mcts1024.winrate * 100).toFixed(1);
 const totalG10Games = Object.values(g10).reduce((acc: number, v: any) => acc + (typeof v?.num_games === 'number' ? v.num_games : 0), 0);
 const stallPct = (lite.holdout_progression.base_s1_vs_greedy.cap_rate * 100).toFixed(1);
 ---
 
-<BaseLayout title="Splendor Case Study — Neural Search & Exploit Discovery | Metabreak" currentPath="/cases/splendor">
-  <section class="band" style="padding:52px 0 40px;">
-    <div class="wrap">
-      <div class="kicker">CASE 02 · 2P ENGINE BUILDER (UNAFFILIATED BASE-GAME RULES)</div>
-      <h1>Splendor: 100% CPU Neural Search &amp; Exploit Discovery</h1>
-      <p class="subhead">
-        Native C99 PufferLib environment running at {(tp.raw_c_greedy_transitions_per_sec / 1e6).toFixed(2)}M transitions/s on CPU—catching stalling exploits under naive PPO and outperforming MCTS-512 &amp; MCTS-1024 on paired deals.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/play/splendor">Play live vs G10 INT8 AI →</a>
-        <a class="btn btn-mono" href="/manifests/splendor-claim-manifest.json">splendor-claim-manifest.json</a>
+<CaseLayout
+  title="Splendor — We told a bot not to lose. It learned to never finish | Metabreak"
+  description="How a scoring loophole taught an early bot to stall 6 in 10 games—and how fixing it produced a strong browser opponent."
+  currentPath="/cases/splendor"
+  kicker="2-player engine builder · unaffiliated"
+  headline="We told a bot not to lose. It learned to never finish the game."
+  story="On an early simplified version of the rules, our first bot ran out the clock in about 6 of every 10 games because stalling was safer than risking a loss. After we fixed how it was scored, the full-rules search bot beat a strong brute-force opponent about 9 games in 10 with zero stalls."
+  primaryCta={{ label: 'Play the browser bot live →', href: '/play/splendor' }}
+  image={{
+    src: '/img/cases/splendor/hero.webp',
+    alt: '2-player gem engine builder live browser arena',
+    caption: 'Live browser arena running our trained bot directly on your device—no server required.',
+    pins: [
+      { text: 'First to 15 points wins', tone: 'neutral' },
+      { text: 'Zero stalled games in 3,584', tone: 'pass' },
+      { text: 'Play live in browser →', tone: 'action', href: '/play/splendor' }
+    ]
+  }}
+  pain={{
+    heading: "If there's a loophole, something will find it.",
+    body: "The loophole here was in our own early scoring setup, not in Splendor itself—and that's the exact lesson for game teams. Whenever stalling, looping, or delaying is mathematically safer than finishing, players and bots will both exploit it.",
+    fraction: '6 in 10',
+    fractionSub: 'Early simplified-rule games stalled to the turn limit before we fixed scoring.',
+    tone: 'alert'
+  }}
+  findings={{
+    heading: 'From stalling loophole to playable browser opponent.',
+    steps: [
+      {
+        title: 'Caught the stall early',
+        body: 'Tracking turn-limit hits from day one caught the 60% stalling exploit immediately instead of mistaking low loss rates for strong play.'
+      },
+      {
+        title: 'Trained on full base rules',
+        body: 'On the full 2-player base rules, our search-guided bot beats a strong brute-force opponent roughly 9 games in 10 with zero stalls in 3,584 games.'
+      },
+      {
+        title: 'Shipped a live browser bot',
+        body: 'We exported the fast no-search version straight into the browser so anyone can play it live—or scrub through a full search-bot replay.'
+      }
+    ],
+    takeaway: 'Play the fast no-search bot live in your browser, or switch to the replay tab to watch the full search-guided bot finish games cleanly.'
+  }}
+>
+  <div slot="proof">
+    <div class="grid-3">
+      <div class="card">
+        <div class="mono dim" style="font-size:12px;">64 PAIRED DEALS · BASE RULES (337/76)</div>
+        <div class="card-stat ok">{puct512}% / {puct1024}%</div>
+        <h3>G10+PUCT(128) vs MCTS</h3>
+        <p class="muted" style="font-size:14px;">
+          <span class="mono">G10+PUCT(128)</span> scored {puct512}% vs MCTS-512 and {puct1024}% vs MCTS-1024 with 0.00% turn-cap stalls across {totalG10Games.toLocaleString()} G10 eval games. Raw FP32 G10 (browser model family) scores {raw512}% vs MCTS-512.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="mono dim" style="font-size:12px;">LITE VARIANT (320/67) · NAIVE SPARSE PPO</div>
+        <div class="card-stat err">{stallPct}% stalls</div>
+        <h3>Stalling exploit caught</h3>
+        <p class="muted" style="font-size:14px;">
+          Under naive sparse terminal loss (gamma=0.995) on Lite 320/67, early PPO policies stalled to the turn cap rather than risk losing.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="mono dim" style="font-size:12px;">NATIVE C99 PUFFERLIB · 100% CPU</div>
+        <div class="card-stat ok">{(tp.raw_c_greedy_transitions_per_sec / 1e6).toFixed(2)}M / s</div>
+        <h3>{flywheel.total_positions.toLocaleString()} PUCT positions</h3>
+        <p class="muted" style="font-size:14px;">
+          1.15M-parameter Entity-Attention net trained 100% on CPU (8 PyTorch threads) across {flywheel.generations} generations and {flywheel.total_puct_games.toLocaleString()} PUCT games. Browser INT8 export: 1.14 MiB, 255/256 (99.6%) PyTorch parity.
+        </p>
       </div>
     </div>
-  </section>
 
-  <section class="band alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">VERIFIED MANIFEST METRICS</div>
-        <h2>Key findings across {totalG10Games.toLocaleString()} G10 holdout games.</h2>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="mono dim" style="font-size:12px;">64 PAIRED DEALS · BASE RULES (337/76)</div>
-          <div class="card-stat ok">{puct512}% / {puct1024}%</div>
-          <h3>vs MCTS-512 &amp; MCTS-1024</h3>
-          <p class="muted" style="font-size:14px;">
-            <span class="mono">G10+PUCT(128)</span> scored {puct512}% vs MCTS-512 and {puct1024}% vs MCTS-1024 with 0.00% turn-cap stalls across {totalG10Games.toLocaleString()} G10 evaluation games.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="mono dim" style="font-size:12px;">LITE VARIANT (320/67) · NAIVE SPARSE PPO</div>
-          <div class="card-stat err">{stallPct}% stalls</div>
-          <h3>Stalling exploit caught</h3>
-          <p class="muted" style="font-size:14px;">
-            Under naive sparse terminal loss (gamma=0.995), early PPO policies mathematically learned to stall to the turn cap rather than risk losing—caught immediately by cap-rate telemetry.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="mono dim" style="font-size:12px;">NATIVE C99 PUFFERLIB · 100% CPU</div>
-          <div class="card-stat ok">{(tp.raw_c_greedy_transitions_per_sec / 1e6).toFixed(2)}M / s</div>
-          <h3>{flywheel.total_positions.toLocaleString()} PUCT positions</h3>
-          <p class="muted" style="font-size:14px;">
-            Trained entirely on CPU (8 PyTorch threads) across {flywheel.generations} Expert Iteration generations and {flywheel.total_puct_games.toLocaleString()} PUCT self-play games.
-          </p>
-        </div>
-      </div>
-
-      <div class="disclosure-box" style="margin-top:28px;">
-        <strong style="color:var(--ink);">Rules &amp; variant separation disclosure:</strong>
-        {off.rules_label}. Metrics from the Lite variant (320/67) and Base-Game variant (337/76) are strictly partitioned in <a class="link-action" style="font-size:12px;" href="/manifests/splendor-claim-manifest.json">splendor-claim-manifest.json</a>. Unaffiliated research implementation; Splendor is a trademark of Space Cowboys.
-      </div>
+    <div class="disclosure-box">
+      <strong style="color:var(--ink);">Rules &amp; variant separation disclosure:</strong>
+      {off.rules_label}. Lite (320/67) and Base-Game (337/76) metrics are strictly partitioned in <a class="link-action" style="font-size:12px;" href="/manifests/splendor-claim-manifest.json">splendor-claim-manifest.json</a>. Unaffiliated research implementation; Splendor is a trademark of Space Cowboys.
     </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap closing-cta">
-      <div class="kicker" style="margin-bottom:0;">FREE FEASIBILITY CHECK</div>
-      <h2>Want to test if your game fits a headless RL eval?</h2>
-      <a class="btn btn-primary" href="/studios">Free feasibility check</a>
-    </div>
-  </section>
-</BaseLayout>
+  </div>
+</CaseLayout>

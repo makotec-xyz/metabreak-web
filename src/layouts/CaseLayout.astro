@@ -1,0 +1,184 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface Pin {
+  text: string;
+  tone?: 'alert' | 'pass' | 'action';
+  href?: string;
+}
+
+export interface StoryStep {
+  title: string;
+  body: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath: string;
+  kicker: string;
+  headline: string;
+  story: string;
+  primaryCta: { label: string; href: string; external?: boolean };
+  image: {
+    src: string;
+    alt: string;
+    caption: string;
+    pins: Pin[];
+  };
+  pain: {
+    heading: string;
+    body: string;
+    fraction: string;
+    fractionSub: string;
+    tone?: 'alert' | 'pass' | 'neutral';
+  };
+  findings: {
+    heading: string;
+    steps: StoryStep[];
+    takeaway: string;
+  };
+  proofSummary?: string;
+}
+
+const {
+  title,
+  description,
+  currentPath,
+  kicker,
+  headline,
+  story,
+  primaryCta,
+  image,
+  pain,
+  findings,
+  proofSummary = 'Under the hood: Technical Proof & Numbers'
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} currentPath={currentPath}>
+  <!-- SLOT 1: HERE'S THE GAME (HERO) -->
+  <section class="hero" style="padding:clamp(48px,6vw,84px) 0;">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">{kicker}</div>
+        <h1 style="font-size:clamp(32px,4.2vw,48px);">{headline}</h1>
+        <p class="subhead" style="margin-bottom:28px;">{story}</p>
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href={primaryCta.href}
+            target={primaryCta.external ? '_blank' : undefined}
+            rel={primaryCta.external ? 'noopener' : undefined}
+          >
+            {primaryCta.label}
+          </a>
+          <a class="btn" href="#proof">See the proof ↓</a>
+        </div>
+      </div>
+
+      <figure class="shot-card">
+        <div class="shot-media">
+          <img src={image.src} alt={image.alt} loading="eager" decoding="async" />
+        </div>
+        {image.pins.length > 0 && (
+          <div class="shot-pins">
+            {image.pins.map((p) =>
+              p.href ? (
+                <a class={`shot-pin ${p.tone ?? 'action'}`} href={p.href}>{p.text}</a>
+              ) : (
+                <span class={`shot-pin ${p.tone ?? 'neutral'}`}>{p.text}</span>
+              )
+            )}
+          </div>
+        )}
+        <figcaption class="shot-caption">{image.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SLOT 2: THE PAIN -->
+  <section class="band alt">
+    <div class="wrap pain-grid">
+      <div>
+        <div class="kicker">THE PROBLEM</div>
+        <h2 style="margin-bottom:14px;">{pain.heading}</h2>
+        <p class="muted" style="max-width:56ch;">{pain.body}</p>
+      </div>
+      <div class="pain-stat-box">
+        <div class={`pain-fraction ${pain.tone === 'pass' ? 'ok' : pain.tone === 'alert' ? 'err' : ''}`}>
+          {pain.fraction}
+        </div>
+        <div class="muted" style="font-size:14px;margin-top:8px;">{pain.fractionSub}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOT 3: WHAT WE DID & FOUND -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">WHAT WE DID &amp; FOUND</div>
+        <h2>{findings.heading}</h2>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:28px;">
+        {findings.steps.map((s, idx) => (
+          <div class="card">
+            <div class="step-num">0{idx + 1}</div>
+            <h3>{s.title}</h3>
+            <p class="muted" style="font-size:15px;">{s.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="takeaway-bar">
+        <p>{findings.takeaway}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOT 4: UNDER THE HOOD (COLLAPSIBLE TECHNICAL PROOF) -->
+  <section class="band alt" style="padding:clamp(40px,5vw,64px) 0;">
+    <div class="wrap">
+      <details id="proof" class="proof">
+        <summary>
+          <span>{proofSummary}</span>
+          <span class="proof-toggle-hint">Expand data, charts &amp; methodology ↓</span>
+        </summary>
+        <div class="proof-body">
+          <slot name="proof" />
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="band">
+    <div class="wrap closing-cta">
+      <div class="kicker" style="margin-bottom:0;">FREE FEASIBILITY CHECK</div>
+      <h2>Want to see what breaks in your game?</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <a class="btn btn-primary" href="/studios">Free feasibility check</a>
+        <a class="btn" href="/cases">All 4 game stories</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    function openProofIfTargeted() {
+      if (window.location.hash === '#proof') {
+        const el = document.getElementById('proof');
+        if (el) el.open = true;
+      }
+    }
+    openProofIfTargeted();
+    window.addEventListener('hashchange', openProofIfTargeted);
+    document.querySelectorAll('a[href="#proof"]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const el = document.getElementById('proof');
+        if (el) el.open = true;
+      });
+    });
+  </script>
+</BaseLayout>

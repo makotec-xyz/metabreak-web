@@ -1,189 +1,136 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseLayout from '../../layouts/CaseLayout.astro';
 ---
 
-<BaseLayout
-  title="Evolve Case Study — Headless Incremental Economy Hunt | Metabreak"
-  description="Real-world OSS dogfood run against pmotschmann/Evolve (1.3k stars, MPL-2.0): 117 LOC proxy shim, 1,566 macro-steps/s, bit-exact 109.75 replay."
+<CaseLayout
+  title="Evolve — Never built to be tested. We tested it anyway | Metabreak"
+  description="How we booted pmotschmann/Evolve headlessly without touching its code and verified a bit-exact 40-move opening."
   currentPath="/cases/evolve"
+  kicker="incremental browser game · open source (MPL-2.0)"
+  headline="This game was never built to be tested. We tested it anyway."
+  story="Evolve is an open-source browser game where you grow from a single cell into a civilization. Without touching its code, we ran it at high speed outside the browser and found a 40-move opening that gives the same result every time we replay it."
+  primaryCta={{ label: 'Try the free CLI & MCP →', href: '/cli/#mcp' }}
+  image={{
+    src: '/img/cases/evolve/hero.webp',
+    alt: 'Evolve early prehistoric evolution screen with RNA, DNA, Membrane, and Organelles',
+    caption: 'Evolve v1.4.10 by pmotschmann (MPL-2.0, 1.3k GitHub stars) — early prehistoric stage.',
+    pins: [
+      { text: 'Zero edits to game source', tone: 'pass' },
+      { text: '15 of 40 moves are waiting', tone: 'neutral' },
+      { text: 'pmotschmann/Evolve ↗', tone: 'action', href: 'https://github.com/pmotschmann/Evolve' }
+    ]
+  }}
+  pain={{
+    heading: "Your game wasn't built for this either.",
+    body: "We didn't find a balance problem here—this case proves the plumbing works on a big, messy browser codebase that mixes game logic directly with UI calls. Even when a game was never designed for automated testing, we can still run it cleanly without rewriting it.",
+    fraction: '0 rewrites',
+    fractionSub: 'Changes made to Evolve’s 4.4 MB codebase to run it at high speed.',
+    tone: 'pass'
+  }}
+  findings={{
+    heading: 'What our integration test proved.',
+    steps: [
+      {
+        title: 'Wrapped the real browser code',
+        body: 'Instead of building a simplified copy, we put a thin wrapper around the browser globals and ran the actual game loop directly.'
+      },
+      {
+        title: 'Found a compounding opening',
+        body: 'In 8 seconds of search, our tool found a 40-move opening where 15 moves are simply waiting, unlocking passive RNA generation on move 24.'
+      },
+      {
+        title: 'Verified bit-exact replay',
+        body: 'Replaying those 40 moves from scratch reproduced the exact same final state and score every single time.'
+      }
+    ],
+    takeaway: 'No balance bug found—this proves we can plug into a large, browser-coupled game without rewriting its rules or losing repeatability.'
+  }}
 >
-  <section class="band" style="padding:52px 0 40px;">
-    <div class="wrap">
-      <div class="kicker">CASE 04 · REAL-WORLD OSS DOGFOOD · INCREMENTAL CIVILIZATION ECONOMY</div>
-      <h1>Evolve: Real Engine Headless Hunt Despite 724 jQuery Calls</h1>
-      <p class="subhead">
-        Zero edits to <span class="mono">pmotschmann/Evolve</span> (4.4 MB browser codebase). A 117-LOC proxy shim booted <span class="mono">actions.evolution</span> + <span class="mono">execGameLoops()</span> in Node at <span class="mono">1,566</span> macro-steps/s, hunted <span class="mono">max_score = 109.75</span>, and verified bit-exact <span class="mono ok">REPRODUCED</span>.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/cli/#mcp">Run Metabreak CLI / MCP →</a>
-        <a class="btn" href="https://github.com/pmotschmann/Evolve" target="_blank" rel="noopener">pmotschmann/Evolve (★1.3k · MPL-2.0) ↗</a>
+  <div slot="proof">
+    <!-- Verified 40-Step Action Breakdown (NO fake illustrative curve!) -->
+    <div class="panel">
+      <div class="panel-head">
+        <span>VERIFIED 40-STEP ACTION BREAKDOWN (SEED=118 · 512 EPISODES · 32 GENS)</span>
+        <span class="status-badge pass">REPRODUCED (109.75 BIT-EXACT)</span>
+      </div>
+      <div class="panel-body">
+        {[
+          { name: 'wait_10ticks', cnt: 15, pct: 37.5, cls: 'neutral' },
+          { name: 'evo:rna', cnt: 11, pct: 27.5, cls: '' },
+          { name: 'evo:dna', cnt: 7, pct: 17.5, cls: '' },
+          { name: 'evo:membrane', cnt: 6, pct: 15.0, cls: '' },
+          { name: 'evo:organelles', cnt: 1, pct: 2.5, cls: 'alert' }
+        ].map((a) => (
+          <div class="bar-row" style="grid-template-columns:136px 1fr 84px;">
+            <div class="mono" style="font-size:12.5px;">{a.name}</div>
+            <div class="bar-track">
+              <div class={`bar-fill ${a.cls}`} style={`width:${Math.max(4, (a.cnt / 15) * 100)}%`}></div>
+            </div>
+            <div class="bar-num">{a.cnt}× ({a.pct.toFixed(1)}%)</div>
+          </div>
+        ))}
+        <div class="disclosure-box" style="margin-top:14px;">
+          <strong style="color:var(--ink);">Score definition &amp; replay receipt:</strong>
+          Evolution score = weighted RNA + DNA + Membrane + Organelles progression (<span class="mono ok">109.75</span> on <span class="mono">seed=118</span>, unlocking <span class="mono">evo:organelles</span> at step #24 for passive <span class="mono">midLoop</span> RNA). Cold replay verified <span class="mono ok">REPRODUCED</span> bit-exact from <span class="mono">t=0|sp=protoplasm|rna=0/100|dna=0/100</span>.
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- BESPOKE VISUAL #1: 40-STEP EVOLUTION PROGRESSION SVG + ACTION BREAKDOWN -->
-  <section class="band alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">VISUAL 01 · 8-SECOND HUNT (512 EPISODES · 32 GENERATIONS · SEED=118)</div>
-        <h2>40-Step Evolution Progression &amp; Action Breakdown</h2>
-        <p class="sec-lead">
-          On <span class="mono">seed=118</span>, <span class="mono">metabreak hunt</span> discovered a compounding opening that unlocked <span class="mono">evo:organelles</span> at step <span class="mono">#24</span> (enabling passive <span class="mono">midLoop</span> RNA generation) while stacking <span class="mono">6× evo:membrane</span> capacity upgrades.
-        </p>
+    <!-- Headless Extraction Diagram -->
+    <div class="panel">
+      <div class="panel-head">
+        <span>HEADLESS EXTRACTION PIPELINE · NODE 26</span>
+        <span class="ok">10/10 DETERMINISM PASS · 0 CRASHES</span>
       </div>
+      <div class="panel-body">
+        <svg viewBox="0 0 920 180" width="100%" style="display:block;background:#080b0f;border:1px solid var(--border);border-radius:10px;margin-bottom:18px;" role="img" aria-label="Headless extraction pipeline diagram">
+          <defs>
+            <marker id="e-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3cd495" />
+            </marker>
+          </defs>
+          <rect x="20" y="34" width="250" height="112" rx="8" fill="#12161e" stroke="#f26457" stroke-width="1.5" />
+          <text x="145" y="60" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">REAL BROWSER CODEBASE</text>
+          <text x="145" y="84" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="16" font-weight="700">pmotschmann/Evolve</text>
+          <text x="145" y="106" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">724 jQuery $() calls</text>
+          <text x="145" y="124" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">76 Vue / DOM refs · 4.4 MB</text>
 
-      <div class="panel">
-        <div class="panel-head">
-          <span>EVOLVE-EARLY-EVOLUTION · MAX_SCORE TRACE (SEED=118 · 40 STEPS)</span>
-          <span class="status-badge pass">REPRODUCED (109.75 BIT-EXACT)</span>
-        </div>
-        <div class="panel-body">
-          <div class="split-2" style="align-items:center;">
-            <!-- SVG Progression Chart -->
-            <div>
-              <svg viewBox="0 0 500 240" width="100%" style="display:block;background:#080b0f;border:1px solid var(--border);border-radius:10px;" role="img" aria-label="40-step evolution progression chart reaching 109.75">
-                <g stroke="#1a2230" stroke-width="1">
-                  <line x1="48" y1="36" x2="472" y2="36" />
-                  <line x1="48" y1="88" x2="472" y2="88" />
-                  <line x1="48" y1="140" x2="472" y2="140" />
-                  <line x1="48" y1="192" x2="472" y2="192" />
-                </g>
-                <!-- Axes labels -->
-                <g fill="#8492a8" font-family="IBM Plex Mono,monospace" font-size="10">
-                  <text x="10" y="40">110</text>
-                  <text x="16" y="92">75</text>
-                  <text x="16" y="144">40</text>
-                  <text x="22" y="196">0</text>
-                  <text x="48" y="216">Step 0</text>
-                  <text x="284" y="216" fill="#f0b44c">Step #24</text>
-                  <text x="424" y="216">Step 40</text>
-                </g>
+          <path d="M 270 90 L 326 90" stroke="#3cd495" stroke-width="2" marker-end="url(#e-arr)" />
 
-                <!-- Step #24 Organelles milestone vertical line -->
-                <line x1="302" y1="24" x2="302" y2="192" stroke="#f0b44c" stroke-width="1.5" stroke-dasharray="4 3" />
-                <rect x="150" y="26" width="144" height="24" rx="4" fill="#171c26" stroke="#f0b44c" stroke-width="1" />
-                <text x="222" y="42" text-anchor="middle" fill="#f0b44c" font-family="IBM Plex Mono,monospace" font-size="9.5">evo:organelles unlocked</text>
+          <rect x="330" y="34" width="256" height="112" rx="8" fill="#171c26" stroke="#f0b44c" stroke-width="1.5" />
+          <text x="458" y="60" text-anchor="middle" fill="#f0b44c" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">MINIMAL NODE SHIM</text>
+          <text x="458" y="84" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="16" font-weight="700">117 LOC Proxy Shim</text>
+          <text x="458" y="106" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">Chainable $() + VueShim</text>
+          <text x="458" y="124" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">Mulberry32 RNG + JSON reset</text>
 
-                <!-- Compounding curve (illustrative trajectory to verified 109.75 endpoint) -->
-                <path d="M 48 192 C 130 185, 220 156, 302 122 C 365 94, 420 60, 472 36" fill="none" stroke="#3cd495" stroke-width="2.5" />
-                <circle cx="302" cy="122" r="4.5" fill="#f0b44c" />
-                <circle cx="472" cy="36" r="5" fill="#3cd495" />
+          <path d="M 586 90 L 642 90" stroke="#3cd495" stroke-width="2" marker-end="url(#e-arr)" />
 
-                <rect x="360" y="14" width="110" height="22" rx="4" fill="#12161e" stroke="#3cd495" stroke-width="1" />
-                <text x="415" y="29" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">109.75 score</text>
-              </svg>
-            </div>
+          <rect x="646" y="34" width="254" height="112" rx="8" fill="#12161e" stroke="#3cd495" stroke-width="1.5" />
+          <text x="773" y="60" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">HEADLESS VERIFICATION</text>
+          <text x="773" y="84" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="16" font-weight="700">1,566 macro-steps/s</text>
+          <text x="773" y="106" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="11">10/10 determinism PASS</text>
+          <text x="773" y="124" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">131 LOC CoreAdapter (38 acts)</text>
+        </svg>
 
-            <!-- Verified 40-Step Action Breakdown Bars -->
-            <div>
-              <div class="col-label"><span>VERIFIED 40-STEP ACTION BREAKDOWN</span><span class="mono">40 TOTAL</span></div>
-              {[
-                { name: 'wait_10ticks', cnt: 15, pct: 37.5, cls: 'neutral' },
-                { name: 'evo:rna', cnt: 11, pct: 27.5, cls: '' },
-                { name: 'evo:dna', cnt: 7, pct: 17.5, cls: '' },
-                { name: 'evo:membrane', cnt: 6, pct: 15.0, cls: '' },
-                { name: 'evo:organelles', cnt: 1, pct: 2.5, cls: 'alert' }
-              ].map((a) => (
-                <div class="bar-row" style="grid-template-columns:136px 1fr 74px;">
-                  <div class="mono" style="font-size:12.5px;">{a.name}</div>
-                  <div class="bar-track">
-                    <div class={`bar-fill ${a.cls}`} style={`width:${Math.max(4, (a.cnt / 15) * 100)}%`}></div>
-                  </div>
-                  <div class="bar-num">{a.cnt}× ({a.pct.toFixed(0)}%)</div>
-                </div>
-              ))}
-              <div class="disclosure-box" style="margin-top:14px;">
-                <strong style="color:var(--ink);">Replay receipt:</strong>
-                <span class="mono ok">REPRODUCED</span> — <span class="mono">scores=[109.75]</span> in 40 steps from <span class="mono">t=0|sp=protoplasm|rna=0/100|dna=0/100</span>.
-              </div>
-            </div>
+        <div class="play-meta-strip" style="margin-bottom:0;">
+          <div class="play-meta-cell">
+            <div class="mono dim" style="font-size:11px;">TOTAL ADAPTER</div>
+            <div class="mono" style="font-size:18px;font-weight:600;">248 LOC</div>
+          </div>
+          <div class="play-meta-cell">
+            <div class="mono dim" style="font-size:11px;">CHECK THROUGHPUT</div>
+            <div class="mono ok" style="font-size:18px;font-weight:600;">1,566 steps/s</div>
+          </div>
+          <div class="play-meta-cell">
+            <div class="mono dim" style="font-size:11px;">DETERMINISM</div>
+            <div class="mono ok" style="font-size:18px;font-weight:600;">10/10 PASS</div>
+          </div>
+          <div class="play-meta-cell">
+            <div class="mono dim" style="font-size:11px;">SOURCE REPO</div>
+            <a class="link-action" style="font-size:13px;" href="https://github.com/pmotschmann/Evolve" target="_blank" rel="noopener">pmotschmann/Evolve ↗</a>
           </div>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- BESPOKE VISUAL #2: "ZERO TOY MIRROR" HEADLESS EXTRACTION DIAGRAM -->
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">VISUAL 02 · ARCHITECTURE PROOF · ZERO SOURCE EDITS</div>
-        <h2>"Zero Toy Mirror" Headless Extraction Pipeline</h2>
-        <p class="sec-lead">
-          Rather than rewriting Evolve's economy by hand, we wrapped the real shipping <span class="mono">src/main.js</span> + <span class="mono">actions.evolution</span> (38 actions) behind a 117-LOC browser-global proxy shim.
-        </p>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <span>HEADLESS BROWSER EXTRACTION · NODE 26</span>
-          <span class="ok">10/10 DETERMINISM PASS · 0 CRASHES</span>
-        </div>
-        <div class="panel-body">
-          <svg viewBox="0 0 920 180" width="100%" style="display:block;background:#080b0f;border:1px solid var(--border);border-radius:10px;margin-bottom:18px;" role="img" aria-label="Zero Toy Mirror headless extraction diagram">
-            <defs>
-              <marker id="e-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3cd495" />
-              </marker>
-            </defs>
-
-            <!-- Box 1: Browser-Coupled Codebase -->
-            <rect x="20" y="34" width="250" height="112" rx="8" fill="#12161e" stroke="#f26457" stroke-width="1.5" />
-            <text x="145" y="60" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">REAL BROWSER CODEBASE</text>
-            <text x="145" y="84" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="16" font-weight="700">pmotschmann/Evolve</text>
-            <text x="145" y="106" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">724 jQuery $() calls</text>
-            <text x="145" y="124" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">76 Vue / DOM refs · 4.4 MB</text>
-
-            <path d="M 270 90 L 326 90" stroke="#3cd495" stroke-width="2" marker-end="url(#e-arr)" />
-
-            <!-- Box 2: 117 LOC Proxy Shim -->
-            <rect x="330" y="34" width="256" height="112" rx="8" fill="#171c26" stroke="#f0b44c" stroke-width="1.5" />
-            <text x="458" y="60" text-anchor="middle" fill="#f0b44c" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">MINIMAL NODE SHIM</text>
-            <text x="458" y="84" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="16" font-weight="700">117 LOC Proxy Shim</text>
-            <text x="458" y="106" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">Chainable $() + VueShim</text>
-            <text x="458" y="124" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">Mulberry32 RNG + JSON reset</text>
-
-            <path d="M 586 90 L 642 90" stroke="#3cd495" stroke-width="2" marker-end="url(#e-arr)" />
-
-            <!-- Box 3: Metabreak Engine -->
-            <rect x="646" y="34" width="254" height="112" rx="8" fill="#12161e" stroke="#3cd495" stroke-width="1.5" />
-            <text x="773" y="60" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">HEADLESS VERIFICATION</text>
-            <text x="773" y="84" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="16" font-weight="700">1,566 macro-steps/s</text>
-            <text x="773" y="106" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="11">10/10 determinism PASS</text>
-            <text x="773" y="124" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="11">131 LOC CoreAdapter (38 acts)</text>
-          </svg>
-
-          <div class="play-meta-strip" style="margin-bottom:0;">
-            <div class="play-meta-cell">
-              <div class="mono dim" style="font-size:11px;">TOTAL ADAPTER</div>
-              <div class="mono" style="font-size:18px;font-weight:600;">248 LOC</div>
-            </div>
-            <div class="play-meta-cell">
-              <div class="mono dim" style="font-size:11px;">CHECK THROUGHPUT</div>
-              <div class="mono ok" style="font-size:18px;font-weight:600;">1,566 steps/s</div>
-            </div>
-            <div class="play-meta-cell">
-              <div class="mono dim" style="font-size:11px;">DETERMINISM</div>
-              <div class="mono ok" style="font-size:18px;font-weight:600;">10/10 PASS</div>
-            </div>
-            <div class="play-meta-cell">
-              <div class="mono dim" style="font-size:11px;">HUNT VERDICT</div>
-              <div class="mono ok" style="font-size:18px;font-weight:600;">109.75 REPRO</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap closing-cta">
-      <div class="kicker" style="margin-bottom:0;">FREE CLI &amp; MCP</div>
-      <h2>Wrap your real browser or Node game loop in minutes.</h2>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-        <a class="btn btn-primary" href="/cli/#mcp">Install Metabreak MCP →</a>
-        <a class="btn" href="/cases">All 4 published cases</a>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+  </div>
+</CaseLayout>

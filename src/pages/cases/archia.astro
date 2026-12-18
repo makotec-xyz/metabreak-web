@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseLayout from '../../layouts/CaseLayout.astro';
 import archia from '../../data/manifests/archia-claim-manifest.json';
 
 const league = archia.eval_regimes['2000g_3seed_league'];
@@ -42,7 +42,7 @@ const seatsData = {
 };
 
 const cabalV4 = (league.faction_balance_7_factions.factions as Record<string, any>)['Cabal'].v4_wr_pct;
-const seedC = league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct;
+const seatC = league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct;
 
 const ce = (archia as any).matched_2x2_crosseval;
 if (!ce?.cells?.v3_rules__v3_policy || !ce?.cells?.v4_rules__v4_policy) {
@@ -56,40 +56,66 @@ const ceCells = [
 ];
 ---
 
-<BaseLayout title="ARCHIA Case Study — Example Release-Gate Oscilloscope | Metabreak" currentPath="/cases/archia">
-  <section class="band" style="padding:52px 0 40px;">
-    <div class="wrap">
-      <div class="kicker">CASE 01 · INTERNAL 4P ASYMMETRIC HEX RESEARCH BUILD</div>
-      <h1>ARCHIA: Pass v3 ↔ Pass v4 Release Gate</h1>
-      <p class="subhead">
-        Two separate evaluation regimes: an 8,000-game paired 2×2 cross-eval separating rule effects from frozen-champion substitution, plus the 2,000-game 3-seed League Oscilloscope.
+<CaseLayout
+  title="ARCHIA — One seat won a third of every match | Metabreak"
+  description="How automated playtesting caught seat skew, dead buildings, and bot-driven faction swings in our 4-player hex wargame."
+  currentPath="/cases/archia"
+  kicker="4-player hex wargame · our own game"
+  headline="In our own wargame, one seat won a third of every match."
+  story="ARCHIA is a 4-player hex wargame we spent three years building. Bots played thousands of matches and showed one seat winning 33% instead of a fair 25%; our patch cut that gap nearly in half."
+  primaryCta={{ label: 'Play against the bot →', href: '/play/archia' }}
+  image={{
+    src: '/img/cases/archia/hero.webp',
+    alt: 'ARCHIA 4-player hex wargame board',
+    caption: 'ARCHIA board: 4 players competing across 37 hexes with 7 asymmetric factions.',
+    pins: [
+      { text: 'One seat won 1 in 3 games', tone: 'alert' },
+      { text: 'Bastion: built 4 in 100 games', tone: 'alert' },
+      { text: 'Play the bot live →', tone: 'action', href: '/play/archia' }
+    ]
+  }}
+  pain={{
+    heading: "You can't playtest your way to this.",
+    body: "With 4 players, 7 asymmetric factions, and secret combat bids, a single weekend of human playtesting only scratches the surface. You might notice a loud faction, but a silent turn-order advantage or a useless building hides until hundreds of matches pile up.",
+    fraction: '1 in 3',
+    fractionSub: 'Matches won by one seat before our patch (fair is 1 in 4).',
+    tone: 'alert'
+  }}
+  findings={{
+    heading: 'Three things thousands of matches revealed.',
+    steps: [
+      {
+        title: 'Fixed the seat gap',
+        body: 'Our balance patch pulled the four seats from a wide 21%–33% skew down to 22%–29%, and the improvement held across both bots we tested.'
+      },
+      {
+        title: 'Found dead content',
+        body: 'Bots built the Bastion fortress in only 4% of games (winning just 13% when they did) and used the Sacrifice combat bid only 1.4% of the time.'
+      },
+      {
+        title: "Didn't cry wolf on factions",
+        body: 'Bohemia won 45% with one bot and 11% with another. Switching bots widened the faction gap, so we flagged the patch for review instead of blaming the rules.'
+      }
+    ],
+    takeaway: 'The patch fixed turn order with both tested bots, while the wider faction gap came from switching bots—so we flagged it for design review instead of shipping blind.'
+  }}
+>
+  <div slot="proof">
+    <!-- REGIME A: 8,000-GAME MATCHED 2x2 CROSS-EVAL -->
+    <div>
+      <div class="kicker">REGIME A · {ce.protocol.total_games.toLocaleString()}-GAME MATCHED 2×2 MIRROR CROSS-EVAL</div>
+      <h3 style="margin-bottom:8px;">Patch or champion?</h3>
+      <p class="muted" style="font-size:14px;margin-bottom:16px;">
+        Across two frozen champions (v3 Seed 101 67.4M steps vs v4 Seed 401 47.2M steps), switching v3→v4 rules cut seat spread by <strong class="ok mono">-9.85 / -7.22 pp</strong>, while switching champions widened 7-faction spread by <strong class="err mono">+13.09 / +14.97 pp</strong>.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/play/archia">Play the {Math.round(exp.kib)} KiB INT8 bot →</a>
-        <a class="btn btn-mono" href="/manifests/archia-claim-manifest.json">archia-claim-manifest.json</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- REGIME A: 8,000-GAME MATCHED 2x2 CROSS-EVAL ("PATCH OR CHAMPION?") -->
-  <section class="band alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">REGIME A · {ce.protocol.total_games.toLocaleString()}-GAME MATCHED 2×2 MIRROR CROSS-EVAL</div>
-        <h2>Patch or champion?</h2>
-        <p class="sec-lead">
-          The v3→v4 patch fixed seats (<strong class="ok mono">-9.85 / -7.22 pp</strong>). The faction blow-up (<strong class="err mono">+13.1 / +15.0 pp</strong>) came from substituting the frozen champion, not the rules.
-        </p>
-      </div>
-
-      <div class="crosseval-grid" style="margin-bottom:20px;">
+      <div class="crosseval-grid" style="margin-bottom:16px;">
         {ceCells.map((cell) => (
           <div class="ce-cell">
             <div class="mono dim" style="font-size:12px;margin-bottom:10px;">{cell.label}</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
               <div>
                 <div class="mono dim" style="font-size:11px;">SEAT SPREAD</div>
-                <div class={`mono ${cell.d.seat_spread_pp < 12 ? 'ok' : 'err'}`} style="font-size:24px;font-weight:700;">
+                <div class={`mono ${cell.d.seat_spread_pp < 12 ? 'ok' : 'err'}`} style="font-size:22px;font-weight:700;">
                   {cell.d.seat_spread_pp.toFixed(2)} pp
                 </div>
                 <div class="mono muted" style="font-size:11px;">
@@ -98,7 +124,7 @@ const ceCells = [
               </div>
               <div>
                 <div class="mono dim" style="font-size:11px;">7-FACTION SPREAD</div>
-                <div class={`mono ${cell.d.faction_spread_pp < 22 ? 'ok' : 'err'}`} style="font-size:24px;font-weight:700;">
+                <div class={`mono ${cell.d.faction_spread_pp < 22 ? 'ok' : 'err'}`} style="font-size:22px;font-weight:700;">
                   {cell.d.faction_spread_pp.toFixed(2)} pp
                 </div>
                 <div class="mono muted" style="font-size:11px;">
@@ -112,20 +138,14 @@ const ceCells = [
           </div>
         ))}
       </div>
-
       <div class="disclosure-box">
         <strong style="color:var(--ink);">Frozen-champion scope caveat:</strong> {ce.protocol.caveat}
       </div>
     </div>
-  </section>
 
-  <!-- REGIME B: INTERACTIVE ARCHIA 2,000-GAME LEAGUE OSCILLOSCOPE -->
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">REGIME B · 2,000-GAME 3-SEED LEAGUE OSCILLOSCOPE (SEPARATE REGIME)</div>
-        <h2>Inspect Pass v3 ↔ Pass v4 faction, seat &amp; dead-content telemetry.</h2>
-      </div>
+    <!-- REGIME B: 2,000-GAME LEAGUE OSCILLOSCOPE -->
+    <div>
+      <div class="kicker">REGIME B · 2,000-GAME 3-SEED LEAGUE OSCILLOSCOPE (SEPARATE REGIME)</div>
       <div class="scope">
         <div class="scope-bar">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -187,24 +207,16 @@ const ceCells = [
             </div>
 
             <div class="disclosure-box">
-              <strong style="color:var(--ink);">Methodology &amp; compute disclosure:</strong>
-              Per-seed columns reflect both seed variance and a 5.7× compute disparity (Seed 401 ran 47.2M steps vs 8.3M/8.4M for Seeds 402/403). Legacy ARCHIA markdown CIs are Wald 95% intervals; <span class="mono">vs_3x_random</span> uses exact 95% Wilson [98.1%, 100.0%]. Full provenance in <a class="link-action" style="font-size:12px;" href="/manifests/archia-claim-manifest.json">archia-claim-manifest.json</a>.
+              <strong style="color:var(--ink);">Compute &amp; export disclosure:</strong>
+              Seed 401 ran 47.2M steps vs 8.3M/8.4M for Seeds 402/403 (5.7× disparity). Legacy markdown CIs are Wald 95%; <span class="mono">vs_3x_random</span> uses approximate 95% Wilson [98.1%, 100.0%]. Exported JS INT8 weights: <span class="mono">{Math.round(exp.kib)} KiB</span> (<span class="mono">{exp.timing_ms_per_move.node_ms} ms</span> Node forward pass). <a class="link-action" style="font-size:12px;" href="/manifests/archia-claim-manifest.json">archia-claim-manifest.json</a>.
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="band">
-    <div class="wrap closing-cta">
-      <div class="kicker" style="margin-bottom:0;">WANT THIS FOR YOUR GAME?</div>
-      <h2>Send your rules link for a free 20-minute feasibility check.</h2>
-      <a class="btn btn-primary" href="/studios">Free feasibility check</a>
-    </div>
-  </section>
-
-  <script is:inline define:vars={{ factionsData, seatsData, v3SeatSpread, v4SeatSpread, v3FactionSpread, v4FactionSpread, cabalV4, seedC }}>
+  <script is:inline define:vars={{ factionsData, seatsData, v3SeatSpread, v4SeatSpread, v3FactionSpread, v4FactionSpread, cabalV4, seatC }}>
     let state = { patch: 'v4', seed: 'combined' };
 
     function renderScope() {
@@ -214,6 +226,7 @@ const ceCells = [
       const copy = document.getElementById('gateCopy');
       const fSpread = document.getElementById('factionSpreadLabel');
       const sSpread = document.getElementById('seatSpreadLabel');
+      if (!barsEl || !seatEl) return;
 
       const key = state.patch === 'v3' ? 'v3' : (state.seed === 'combined' ? 'v4' : state.seed);
       const vals = factionsData.map((f) => f[key]);
@@ -263,10 +276,10 @@ const ceCells = [
 
       if (state.patch === 'v3') {
         pill.textContent = 'PASS v3 · SEAT SKEW ALERT';
-        copy.innerHTML = `7-faction spread is <strong class="mono">${v3FactionSpread} pp</strong>, but Seat C spikes to <strong class="mono">${seedC}%</strong> (<strong class="mono">${v3SeatSpread} pp</strong> seat spread).`;
+        copy.innerHTML = `7-faction spread is <strong class="mono">${v3FactionSpread} pp</strong>, but Seat C spikes to <strong class="mono">${seatC}%</strong> (<strong class="mono">${v3SeatSpread} pp</strong> seat spread).`;
       } else if (state.seed !== 'combined' && bohemiaObj) {
         pill.textContent = `POPULATION SENSITIVITY · ${state.seed.toUpperCase()}`;
-        copy.innerHTML = `Isolating <strong class="mono">${state.seed.toUpperCase()}</strong>: Bohemia reads <strong class="mono">${bohemiaObj[state.seed].toFixed(1)}%</strong> vs combined <strong class="mono">${bohemiaObj.v4.toFixed(1)}%</strong>. Always evaluate across multiple seeds and equal budgets.`;
+        copy.innerHTML = `Isolating <strong class="mono">${state.seed.toUpperCase()}</strong>: Bohemia reads <strong class="mono">${bohemiaObj[state.seed].toFixed(1)}%</strong> vs combined <strong class="mono">${bohemiaObj.v4.toFixed(1)}%</strong>.`;
       } else {
         pill.textContent = 'FLAGGED FOR DESIGN REVIEW';
         copy.innerHTML = `Pass v4 cut seat spread <strong class="mono">${v3SeatSpread} → ${v4SeatSpread} pp</strong>, but 7-faction spread regressed <strong class="mono">${v3FactionSpread} → ${v4FactionSpread} pp</strong> and Cabal fell to <strong class="mono">${cabalV4}%</strong>.`;
@@ -297,4 +310,4 @@ const ceCells = [
 
     renderScope();
   </script>
-</BaseLayout>
+</CaseLayout>

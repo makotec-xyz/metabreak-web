@@ -4,201 +4,194 @@ import archia from '../data/manifests/archia-claim-manifest.json';
 import splendor from '../data/manifests/splendor-claim-manifest.json';
 
 const league = archia.eval_regimes['2000g_3seed_league'];
-const v3SeatSpread = league.seat_order_fairness.pass_v3_0d08ae4.spread_pp;
-const v4SeatSpread = league.seat_order_fairness.pass_v4.spread_pp;
-const v4FactionSpread = league.faction_balance_7_factions.pass_v4_spread_pp;
-const factionsByName = league.faction_balance_7_factions.factions as Record<string, any>;
-const bohemia = factionsByName['Bohemia'];
-const cabal = factionsByName['Cabal'];
 const bastion = league.building_telemetry_pass_v4.Bastion;
-const exportKib = Math.round(archia.js_web_export.kib);
-
-const heroBars = Object.entries(factionsByName).map(([name, f]: [string, any]) => ({
-  name,
-  wr: f.v4_wr_pct as number,
-  cls: f.v4_wr_pct >= 32 || f.v4_wr_pct <= 18 ? 'alert' : f.v4_wr_pct >= 23 && f.v4_wr_pct <= 27 ? '' : 'neutral'
-}));
-
 const puct512Wr = splendor.official_space_cowboys_337_76?.holdout_g10?.puct128_vs_mcts512?.winrate;
 if (typeof puct512Wr !== 'number') {
   throw new Error('Missing holdout_g10.puct128_vs_mcts512.winrate in splendor-claim-manifest.json');
 }
-const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
 ---
 
-<BaseLayout title="Metabreak — Catch balance regressions before your players do." currentPath="/">
-  <!-- SECTION 1: HERO -->
+<BaseLayout
+  title="Metabreak — Your game is unbalanced. We'll show you exactly where."
+  description="We turn bots loose on your game for thousands of matches. They come back with a list: what wins too much, what nobody uses, and what breaks it."
+  currentPath="/"
+>
+  <!-- SECTION 1: HERO (REAL GAME BOARD + 3 PLAIN-ENGLISH PINS) -->
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="kicker">ADVERSARIAL PLAYTESTING FOR SYSTEMS-HEAVY GAMES</div>
-        <h1>Catch balance regressions before your players do.</h1>
+        <div class="kicker">AUTOMATED PLAYTESTING FOR STRATEGY &amp; SYSTEMS GAMES</div>
+        <h1>Your game is unbalanced. We'll show you exactly where.</h1>
         <p class="subhead">
-          RL agents play your game thousands of times and report what's overpowered, dead, or exploitable. Free CLI for turn-based games today; studio evals for anything that runs headless.
+          We turn bots loose on your game for thousands of matches. They come back with a list: what wins too much, what nobody uses, and what breaks it.
         </p>
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary btn-mono" id="copyCliBtn">
-            <span id="copyCliLabel">$ npx github:makotec-xyz/metabreak demo</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-          </button>
-          <a class="link-action" href="/cli" style="padding:0 6px;">Docs →</a>
-          <a class="btn" href="/studios">Free feasibility check</a>
+          <a class="btn btn-primary" href="/studios">Free feasibility check</a>
+          <a class="btn" href="/cases">Read the 4 game stories →</a>
         </div>
       </div>
 
-      <!-- Hero ARCHIA Regression Card: 7 Mini Faction Bars + 15.2 pp Dominant -->
-      <div class="hero-card">
-        <div class="hero-card-top">
-          <span class="mono dim" style="font-size:12px;">ARCHIA · PASS v4</span>
-          <span class="status-badge">FLAGGED</span>
+      <figure class="shot-card">
+        <div class="shot-media">
+          <img
+            src="/img/cases/archia/hero.webp"
+            alt="ARCHIA 4-player hex strategy wargame board"
+            loading="eager"
+            decoding="async"
+          />
         </div>
-
-        <div class="hero-spread-row">
-          <span class="muted" style="font-size:14px;">7-faction spread</span>
-          <span class="hero-spread-num">{v4FactionSpread} pp</span>
+        <div class="shot-pins">
+          <span class="shot-pin alert">One seat won 1 in 3 games</span>
+          <span class="shot-pin alert">Bastion: built {Math.round(bastion.pick_rate_pct)}% of the time</span>
+          <a class="shot-pin action" href="/play/archia">Play against the bot →</a>
         </div>
-
-        <div class="hero-mini-bars" aria-label="ARCHIA Pass v4 7-faction win rates">
-          {heroBars.map((b) => (
-            <div class="mini-bar-row">
-              <span class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{b.name}</span>
-              <div class="mini-bar-track">
-                <div class="parity-line"></div>
-                <div class={`mini-bar-fill ${b.cls}`} style={`width:${Math.min(100, (b.wr / 50) * 100)}%`}></div>
-              </div>
-              <span class="mono" style="text-align:right;color:var(--ink-muted);">{b.wr.toFixed(1)}%</span>
-            </div>
-          ))}
-        </div>
-
-        <div class="hero-secondary-row">
-          <span>Bohemia <strong class="err">{bohemia.v4_wr_pct}%</strong></span>
-          <span>Cabal <strong class="err">{cabal.v4_wr_pct}%</strong></span>
-        </div>
-
-        <a class="link-action" href="/cases/archia">Read the case →</a>
-      </div>
+        <figcaption class="shot-caption">
+          ARCHIA — our own 4-player hex wargame, tested before launch.
+        </figcaption>
+      </figure>
     </div>
   </div>
 
-  <!-- SECTION 2: TWO WAYS IN -->
+  <!-- SECTION 2: WHAT WE CATCH -->
   <section class="band alt">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">TWO WAYS IN</div>
-        <h2>Start free on your laptop, or scale to a studio league.</h2>
-      </div>
-
-      <div class="split-2">
-        <div class="card">
-          <div class="mono dim" style="font-size:12px;">FREE · MIT · LOCAL CLI &amp; MCP</div>
-          <h3>Free CLI &amp; MCP</h3>
-          <p class="muted">
-            Turn-based, 1–N players: card, board, deckbuilder, tactics. CLI &amp; MCP for Claude Code, Cursor, Codex &amp; Antigravity—write a 6-method adapter in TS/JS, Python, or C# .NET and get reproducible exploit traces in minutes.
-          </p>
-          <div class="card-links">
-            <a class="link-action" href="/cli">CLI quickstart →</a>
-            <a class="link-action" href="/cli#mcp">Install MCP →</a>
-            <a class="muted" style="font-size:14px;text-decoration:none;" href="https://github.com/makotec-xyz/metabreak" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="mono dim" style="font-size:12px;">FROM $1,500 · HEADLESS RL</div>
-          <h3>Studio eval</h3>
-          <p class="muted">
-            Auto-battlers, tactical and RTS micro, action roguelikes, tower defense, deckbuilders. If your rules step headless and deterministic from a seed, we can train against them.
-          </p>
-          <div class="card-links">
-            <a class="link-action" href="/studios">Studio evals &amp; pricing →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: WHAT YOU GET BACK -->
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">WHAT YOU GET BACK</div>
-        <h2>Actionable balance evidence, not vague playtest notes.</h2>
+        <div class="kicker">WHAT WE CATCH</div>
+        <h2>The bugs human playtests only notice after launch.</h2>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <div class="card-stat ok">{v3SeatSpread} → {v4SeatSpread} pp</div>
-          <h3>Overpowered &amp; seat-skewed</h3>
+          <div class="pain-fraction err" style="font-size:32px;">1 in 3</div>
+          <h3>Unfair seats &amp; factions</h3>
           <p class="muted">
-            Measure faction and turn-order spread across patches so you catch regressions before launch day.
+            In a fair 4-player game, every seat wins 1 in 4 matches. Our bots caught one seat winning 1 in 3 before players ever saw the board.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-stat err">{bastion.pick_rate_pct}% pick</div>
-          <h3>Dead content</h3>
+          <div class="pain-fraction err" style="font-size:32px;">4 in 100</div>
+          <h3>Dead content nobody buys</h3>
           <p class="muted">
-            Surface cards, buildings, and bids strong agents ignore—like ARCHIA's Bastion ({bastion.wr_when_built_pct}% WR when built).
+            Strong bots reveal which buildings, cards, or upgrades are traps—like a fortress built in only 4% of games that loses 87% of the time.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-stat err">1 reset bug</div>
-          <h3>Exploits &amp; determinism</h3>
+          <div class="pain-fraction err" style="font-size:32px;">6 in 10</div>
+          <h3>Loopholes &amp; stalling</h3>
           <p class="muted">
-            We found a stale <span class="mono">pending_bld</span> reset bug in a C99 engine trained for 63.9M steps. <a class="link-action" style="font-size:14px;" href="/cli">See receipt →</a>
+            If stalling, looping, or exploiting a rule beats playing fair, bots find it fast and hand you the exact replay step by step.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 4: CASES -->
+  <!-- SECTION 3: FOUR GAMES, FOUR STORIES -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FOUR GAMES, FOUR STORIES</div>
+        <h2>Real games we tested—from wargames to tower defense.</h2>
+      </div>
+
+      <div class="split-2">
+        <a class="story-card" href="/cases/archia">
+          <div class="story-thumb">
+            <img src="/img/cases/archia/hero.webp" alt="ARCHIA hex wargame" loading="lazy" />
+          </div>
+          <div class="story-card-body">
+            <div class="kicker" style="margin-bottom:0;">4-PLAYER HEX WARGAME · OUR OWN GAME</div>
+            <h3>In our own wargame, one seat won a third of every match.</h3>
+            <p class="muted" style="font-size:14px;">
+              Our patch fixed the turn-order skew, exposed a dead building, and stopped us from shipping a balance regression blind.
+            </p>
+            <span class="link-action" style="margin-top:auto;">Read story &amp; play bot →</span>
+          </div>
+        </a>
+
+        <a class="story-card" href="/cases/splendor">
+          <div class="story-thumb">
+            <img src="/img/cases/splendor/hero.webp" alt="2-player gem engine builder" loading="lazy" />
+          </div>
+          <div class="story-card-body">
+            <div class="kicker" style="margin-bottom:0;">2-PLAYER ENGINE BUILDER · UNAFFILIATED</div>
+            <h3>We told a bot not to lose. It learned to never finish the game.</h3>
+            <p class="muted" style="font-size:14px;">
+              An early scoring loophole taught our bot to stall 6 in 10 games. Fixing it produced a bot you can play live in your browser.
+            </p>
+            <span class="link-action" style="margin-top:auto;">Read story &amp; play live →</span>
+          </div>
+        </a>
+
+        <a class="story-card" href="/cases/server-survival">
+          <div class="story-thumb">
+            <img src="/img/cases/server-survival/hero.webp" alt="Server Survival cloud tower defense" loading="lazy" />
+          </div>
+          <div class="story-card-body">
+            <div class="kicker" style="margin-bottom:0;">CLOUD TOWER DEFENSE · OPEN SOURCE</div>
+            <h3>Random play lost 40 out of 40. Six seconds later, we had a build that wins.</h3>
+            <p class="muted" style="font-size:14px;">
+              We plugged in the real game without editing its code, found a winning build order, and caught a 42-point score drift on fresh restarts.
+            </p>
+            <span class="link-action" style="margin-top:auto;">Read story →</span>
+          </div>
+        </a>
+
+        <a class="story-card" href="/cases/evolve">
+          <div class="story-thumb">
+            <img src="/img/cases/evolve/hero.webp" alt="Evolve incremental browser game" loading="lazy" />
+          </div>
+          <div class="story-card-body">
+            <div class="kicker" style="margin-bottom:0;">INCREMENTAL BROWSER GAME · OPEN SOURCE</div>
+            <h3>This game was never built to be tested. We tested it anyway.</h3>
+            <p class="muted" style="font-size:14px;">
+              No balance bug found here—this case proves we can run a big, messy browser codebase at high speed without rewriting it.
+            </p>
+            <span class="link-action" style="margin-top:auto;">Read story →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TWO WAYS IN -->
   <section class="band alt">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">PUBLISHED CASES</div>
-        <h2>Inspect the data—or play the exported bot.</h2>
+        <div class="kicker">TWO WAYS IN</div>
+        <h2>Start free on your laptop, or have us run the full league.</h2>
       </div>
 
       <div class="split-2">
         <div class="card">
-          <div class="mono dim" style="font-size:12px;">4P ASYMMETRIC HEX WARGAME</div>
-          <div class="card-stat ok">8,000 games · 2×2</div>
-          <h3>ARCHIA</h3>
+          <div class="kicker" style="margin-bottom:0;">FREE · OPEN SOURCE · TURN-BASED</div>
+          <h3>Free local tool</h3>
           <p class="muted">
-            The v3→v4 patch fixed seats (-9.85 / -7.22 pp); the faction blow-up came from frozen-champion substitution, not the rules.
+            Built for turn-based card, board, deckbuilder, and tactics games—runs right on your laptop or inside your coding agent to hunt crashes, loops, and fast wins.
           </p>
           <div class="card-links">
-            <a class="link-action" href="/cases/archia">Read case →</a>
-            <a class="btn" style="padding:8px 14px;" href="/play/archia">Play {exportKib} KiB bot</a>
+            <a class="link-action" href="/cli">Try the free tool →</a>
+            <a class="link-action" href="/cli#mcp">Install in Claude / Cursor →</a>
           </div>
         </div>
 
         <div class="card">
-          <div class="mono dim" style="font-size:12px;">2P ENGINE BUILDER (UNAFFILIATED)</div>
-          <div class="card-stat ok">{splendorMcts512Pct}%</div>
-          <h3>Splendor</h3>
+          <div class="kicker" style="margin-bottom:0;">FROM $1,500 · DONE-FOR-YOU</div>
+          <h3>Studio balance eval</h3>
           <p class="muted">
-            CPU-trained neural search beating MCTS-512 across 64 paired deals on 2P base-game rules—plus live browser play vs G10 INT8.
+            For auto-battlers, tactical and RTS micro, action roguelikes, tower defense, and deckbuilders. We run thousands of adversarial matches and hand you a clear fix list.
           </p>
           <div class="card-links">
-            <a class="link-action" href="/cases/splendor">Read case →</a>
-            <a class="btn" style="padding:8px 14px;" href="/play/splendor">Play live AI</a>
+            <a class="link-action" href="/studios">See studio pricing →</a>
           </div>
         </div>
       </div>
-
-      <p class="muted" style="margin-top:20px;font-size:14px;">
-        Plus 2 live OSS CLI/MCP dogfood cases: <a class="link-action" href="/cases/server-survival">Server Survival (★6.5k)</a> &amp; <a class="link-action" href="/cases/evolve">Evolve (★1.3k)</a> · <a class="link-action" href="/cases">All 4 cases →</a>
-      </p>
     </div>
   </section>
 
-  <!-- SECTION 5: CLOSING CTA BAND -->
+  <!-- SECTION 5: CLOSING CTA -->
   <section class="band">
     <div class="wrap closing-cta">
       <div class="kicker" style="margin-bottom:0;">FREE FEASIBILITY CHECK</div>
@@ -206,16 +199,4 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
       <a class="btn btn-primary" href="/studios">Free feasibility check</a>
     </div>
   </section>
-
-  <script is:inline>
-    document.getElementById('copyCliBtn')?.addEventListener('click', () => {
-      const lbl = document.getElementById('copyCliLabel');
-      navigator.clipboard?.writeText('npx github:makotec-xyz/metabreak demo')?.catch(() => {});
-      if (!lbl) return;
-      lbl.textContent = 'Copied!';
-      setTimeout(() => {
-        lbl.textContent = '$ npx github:makotec-xyz/metabreak demo';
-      }, 1500);
-    });
-  </script>
 </BaseLayout>
