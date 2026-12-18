@@ -1130,4 +1130,113 @@ details.proof[open] .proof-toggle-hint {
   .bar-row { grid-template-columns: 100px 1fr 82px; gap: 8px; }
   .seat-grid, .dead-strip { grid-template-columns: 1fr; }
   .form-two-col { grid-template-columns: 1fr !important; }
+  .mcp-callout { flex-direction: column; align-items: stretch; }
+}
+
+/* ============================================================================
+   MCP CALLOUT & COPYABLE SNIPPET
+   ============================================================================ */
+.split-2 > *, .mcp-snippet, .mcp-callout { min-width: 0; }
+
+.mcp-snippet {
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mcp-snippet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.mcp-snippet pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.mcp-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 194, 73, 0.38);
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mcp-copy-btn:hover {
+  background: var(--amber);
+  color: #0b0e13;
+  border-color: var(--amber);
+}
+
+.mcp-copy-btn.copied {
+  background: var(--emerald-bg);
+  border-color: rgba(62, 207, 142, 0.45);
+  color: var(--emerald);
+}
+
+.mcp-prompt-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.mcp-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.mcp-callout-cmd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mcp-callout-cmd code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: nowrap;
 }

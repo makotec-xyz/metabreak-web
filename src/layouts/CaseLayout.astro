@@ -153,6 +153,31 @@ const {
     </div>
   </section>
 
+  <!-- COMPACT MCP AGENT CALLOUT -->
+  <section class="band" style="padding:clamp(32px,4vw,48px) 0 0;">
+    <div class="wrap">
+      <div class="mcp-callout">
+        <div style="min-width:0;">
+          <div class="kicker" style="margin-bottom:4px;">RUN IT WITH YOUR CODING AGENT</div>
+          <h3 style="margin:0 0 6px;font-size:18px;">Try this on your own game with your coding agent</h3>
+          <p class="muted" style="margin:0;font-size:14px;">
+            Connect Metabreak via MCP in Claude Code, Cursor, Codex, or Antigravity. <a class="link-action" href="/cli#mcp">Full MCP setup →</a>
+          </p>
+        </div>
+        <div class="mcp-callout-cmd">
+          <code>npx -y github:makotec-xyz/metabreak mcp</code>
+          <button
+            type="button"
+            class="mcp-copy-btn"
+            data-copy-cmd="npx -y github:makotec-xyz/metabreak mcp"
+          >
+            Copy MCP
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CLOSING CTA -->
   <section class="band">
     <div class="wrap closing-cta">
@@ -178,6 +203,30 @@ const {
       a.addEventListener('click', () => {
         const el = document.getElementById('proof');
         if (el) el.open = true;
+      });
+    });
+    document.querySelectorAll('[data-copy-cmd]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy-cmd') || '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 2000);
       });
     });
   </script>

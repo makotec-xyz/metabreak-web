@@ -166,14 +166,37 @@ if (typeof puct512Wr !== 'number') {
 
       <div class="split-2">
         <div class="card">
-          <div class="kicker" style="margin-bottom:0;">FREE · OPEN SOURCE · TURN-BASED</div>
-          <h3>Free local tool</h3>
+          <div class="kicker" style="margin-bottom:0;">FREE · OPEN SOURCE · CLI &amp; MCP</div>
+          <h3>Free local tool &amp; MCP server</h3>
           <p class="muted">
             Built for turn-based card, board, deckbuilder, and tactics games—runs right on your laptop or inside your coding agent to hunt crashes, loops, and fast wins.
           </p>
+          <div class="mcp-snippet">
+            <div class="mcp-snippet-head">
+              <span>MCP CONFIG · CLAUDE CODE / CURSOR / CODEX / ANTIGRAVITY</span>
+              <button
+                type="button"
+                class="mcp-copy-btn"
+                data-copy-mcp='{"mcpServers":{"metabreak":{"command":"npx","args":["-y","github:makotec-xyz/metabreak","mcp"]}}}'
+              >
+                Copy MCP
+              </button>
+            </div>
+            <pre><code>{`{
+  "mcpServers": {
+    "metabreak": {
+      "command": "npx",
+      "args": ["-y", "github:makotec-xyz/metabreak", "mcp"]
+    }
+  }
+}`}</code></pre>
+          </div>
+          <p class="mcp-prompt-hint">
+            Paste into Claude Code, Cursor, Codex, or Antigravity — then tell your agent: <em>"Use Metabreak to find what's broken or unbalanced in my game."</em>
+          </p>
           <div class="card-links">
-            <a class="link-action" href="/cli">Try the free tool →</a>
-            <a class="link-action" href="/cli#mcp">Install in Claude / Cursor →</a>
+            <a class="link-action" href="/cli#mcp">Full MCP setup docs →</a>
+            <a class="link-action" href="/cli">CLI reference →</a>
           </div>
         </div>
 
@@ -199,4 +222,31 @@ if (typeof puct512Wr !== 'number') {
       <a class="btn btn-primary" href="/studios">Free feasibility check</a>
     </div>
   </section>
+
+  <script is:inline>
+    document.querySelectorAll('[data-copy-mcp]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const pretty = JSON.stringify(JSON.parse(btn.getAttribute('data-copy-mcp') || '{}'), null, 2);
+        try {
+          await navigator.clipboard.writeText(pretty);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = pretty;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    });
+  </script>
 </BaseLayout>
