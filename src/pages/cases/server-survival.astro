@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Server Survival Case Study — Cloud Tower Defense Hunt & Drift Catch | Metabreak"
+  description="Real-world OSS dogfood run against pshenok/server-survival (6.5k stars, MIT) at 60,050 physics frames/sec."
+  currentPath="/cases/server-survival"
+>
+  <section class="band" style="padding:52px 0 40px;">
+    <div class="wrap">
+      <div class="kicker">CASE 03 · REAL-WORLD OSS DOGFOOD · CLOUD ARCHITECTURE TOWER DEFENSE</div>
+      <h1>Server Survival: 0/40 Random → Winning Build in 6 Seconds</h1>
+      <p class="subhead">
+        Zero toy mirrors: we imported <span class="mono">pshenok/server-survival</span>'s real simulation engine headlessly at <span class="mono">60,050</span> physics frames/sec, evolved a winning <span class="mono">WAF → CDN → NoSQL → ALB → Compute</span> build, and caught a 42-point cross-episode reset drift.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/cli/#mcp">Run Metabreak CLI / MCP →</a>
+        <a class="btn" href="https://github.com/pshenok/server-survival" target="_blank" rel="noopener">pshenok/server-survival (★6.5k · MIT) ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESPOKE VISUAL #1: INTERACTIVE CLOUD TOPOLOGY & BUILD-ORDER SCHEMATIC -->
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">VISUAL 01 · EMERGENT ARCHITECTURE (EVOLVED IN 6s / 784 RUNS)</div>
+        <h2>Interactive Cloud Topology &amp; Build-Order Schematic</h2>
+        <p class="sec-lead">
+          Under ramping survival traffic (<span class="mono">2.5 → 16.9 req/s</span> over 120s, <span class="mono">$500</span> budget), <span class="mono">metabreak hunt</span> discovered WAF + CDN first—blocking <span class="mono err">-5 Rep</span> malicious packets and offloading static load before scaling ALB → Compute → NoSQL.
+        </p>
+      </div>
+
+      <div class="scope">
+        <div class="scope-bar">
+          <span class="mono dim" style="font-size:12px;">INSPECT EVOLVED OPENING:</span>
+          <div class="toggle-group" id="topoSteps">
+            <button type="button" class="toggle-btn" data-step="1">1. WAF</button>
+            <button type="button" class="toggle-btn" data-step="2">2. CDN</button>
+            <button type="button" class="toggle-btn" data-step="3">3. NoSQL</button>
+            <button type="button" class="toggle-btn" data-step="4">4. ALB</button>
+            <button type="button" class="toggle-btn active" data-step="5">5. Compute (Full Flow)</button>
+          </div>
+        </div>
+
+        <div class="panel-body" style="padding:24px;">
+          <svg viewBox="0 0 920 310" width="100%" style="display:block;max-height:330px;background:#080b0f;border:1px solid var(--border);border-radius:10px;" role="img" aria-label="Server Survival evolved cloud topology diagram">
+            <defs>
+              <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f26457" />
+              </marker>
+              <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3cd495" />
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0b44c" />
+              </marker>
+            </defs>
+
+            <!-- Subtle Grid -->
+            <g stroke="#141a24" stroke-width="1">
+              <line x1="0" y1="80" x2="920" y2="80" />
+              <line x1="0" y1="155" x2="920" y2="155" />
+              <line x1="0" y1="230" x2="920" y2="230" />
+            </g>
+
+            <!-- Traffic Source -->
+            <rect x="24" y="110" width="132" height="90" rx="8" fill="#12161e" stroke="#242e40" stroke-width="1.5" />
+            <text x="90" y="138" text-anchor="middle" fill="#eef2f7" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700">INGRESS WAVE</text>
+            <text x="90" y="158" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10.5">2.5 → 16.9 req/s</text>
+            <text x="90" y="176" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono,monospace" font-size="10">Malicious (-5 Rep)</text>
+            <text x="90" y="191" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10">Static + Dynamic</text>
+
+            <!-- Flow Lines -->
+            <g id="flow-waf" stroke="#f26457" stroke-width="2" fill="none">
+              <path d="M 156 155 L 222 155" marker-end="url(#arr-coral)" />
+              <path d="M 288 114 L 288 54" stroke-dasharray="4 3" marker-end="url(#arr-coral)" />
+              <text x="300" y="74" fill="#f26457" stroke="none" font-family="IBM Plex Mono,monospace" font-size="10">Blocked (-5 Rep neutralized)</text>
+            </g>
+
+            <g id="flow-cdn" stroke="#3cd495" stroke-width="2" fill="none">
+              <path d="M 346 132 C 385 132, 385 82, 430 82" marker-end="url(#arr-emerald)" />
+              <path d="M 556 82 L 620 82" stroke-dasharray="4 3" marker-end="url(#arr-emerald)" />
+              <text x="630" y="86" fill="#3cd495" stroke="none" font-family="IBM Plex Mono,monospace" font-size="10">Static offloaded (200 OK)</text>
+            </g>
+
+            <g id="flow-alb" stroke="#f0b44c" stroke-width="2" fill="none">
+              <path d="M 346 176 C 385 176, 385 215, 430 215" marker-end="url(#arr-amber)" />
+            </g>
+
+            <g id="flow-compute" stroke="#f0b44c" stroke-width="2" fill="none">
+              <path d="M 556 215 L 614 215" marker-end="url(#arr-amber)" />
+            </g>
+
+            <g id="flow-nosql" stroke="#3cd495" stroke-width="2" fill="none">
+              <path d="M 744 215 L 786 215" marker-end="url(#arr-emerald)" />
+            </g>
+
+            <!-- Node 1: WAF -->
+            <g id="node-waf">
+              <rect x="226" y="114" width="120" height="82" rx="8" fill="#171c26" stroke="#f26457" stroke-width="2" />
+              <text x="286" y="138" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">STEP 1</text>
+              <text x="286" y="159" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">WAF</text>
+              <text x="286" y="179" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:waf</text>
+            </g>
+
+            <!-- Node 2: CDN -->
+            <g id="node-cdn">
+              <rect x="434" y="46" width="122" height="72" rx="8" fill="#171c26" stroke="#3cd495" stroke-width="2" />
+              <text x="495" y="68" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">STEP 2</text>
+              <text x="495" y="88" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">CDN</text>
+              <text x="495" y="106" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:cdn</text>
+            </g>
+
+            <!-- Node 4: ALB -->
+            <g id="node-alb">
+              <rect x="434" y="179" width="122" height="72" rx="8" fill="#171c26" stroke="#f0b44c" stroke-width="2" />
+              <text x="495" y="201" text-anchor="middle" fill="#f0b44c" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">STEP 4</text>
+              <text x="495" y="221" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">ALB</text>
+              <text x="495" y="239" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:alb</text>
+            </g>
+
+            <!-- Node 5: Compute -->
+            <g id="node-compute">
+              <rect x="618" y="179" width="126" height="72" rx="8" fill="#171c26" stroke="#f0b44c" stroke-width="2" />
+              <text x="681" y="201" text-anchor="middle" fill="#f0b44c" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">STEP 5</text>
+              <text x="681" y="221" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">Compute</text>
+              <text x="681" y="239" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:compute</text>
+            </g>
+
+            <!-- Node 3: NoSQL -->
+            <g id="node-nosql">
+              <rect x="790" y="179" width="108" height="72" rx="8" fill="#171c26" stroke="#3cd495" stroke-width="2" />
+              <text x="844" y="201" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">STEP 3</text>
+              <text x="844" y="221" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">NoSQL</text>
+              <text x="844" y="239" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:nosql</text>
+            </g>
+          </svg>
+
+          <div id="topoCaption" class="disclosure-box" style="margin-top:16px;">
+            <strong style="color:var(--ink);">Full 5-step opening (seed=5, max_score = 8,178):</strong>
+            <span class="mono">place:waf → place:cdn → place:nosql → place:alb → place:compute</span>, followed by DB, Serverless, and Auto-Repair across 25 macro-steps (120s survival).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESPOKE VISUAL #2: RANDOM VS EVOLVED + COLD-REPLAY DRIFT RECEIPT -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">VISUAL 02 · RANDOM VS EVOLVED &amp; DETERMINISM DRIFT</div>
+        <h2>0% random survival vs. 8,178 evolved—plus a real state leak.</h2>
+      </div>
+
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <span>RANDOM CHECK VS GENERATIONAL HUNT</span>
+            <span class="ok">60,050 FRAMES / SEC</span>
+          </div>
+          <div class="panel-body">
+            <div style="margin-bottom:20px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+                <span class="muted">Uniform-random play (<span class="mono">check</span>, 40 games)</span>
+                <span class="mono err">0 / 40 wins (0.0%)</span>
+              </div>
+              <div class="bar-track" style="height:22px;">
+                <div class="bar-fill alert" style="width:2%;"></div>
+              </div>
+              <div class="mono dim" style="font-size:11px;margin-top:5px;">95% Wilson CI [0.0%, 8.8%] · 0 crashes/NaNs · 17/17 catalog actions reached</div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+                <span class="muted">Evolved <span class="mono">fastest_win</span> (6s hunt, seed=5)</span>
+                <span class="mono ok">WIN · 7,402 score</span>
+              </div>
+              <div class="bar-track" style="height:22px;">
+                <div class="bar-fill" style="width:90%;"></div>
+              </div>
+              <div class="mono dim" style="font-size:11px;margin-top:5px;">25 macro-steps (120s full survival) · 784 runs across 49 generations</div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+                <span class="muted">Evolved <span class="mono">max_score</span> (6s hunt, seed=5)</span>
+                <span class="mono ok">WIN · 8,178 score</span>
+              </div>
+              <div class="bar-track" style="height:22px;">
+                <div class="bar-fill" style="width:100%;"></div>
+              </div>
+              <div class="mono dim" style="font-size:11px;margin-top:5px;">236 LOC adapter · 1,201 macro-steps/s (50 × 0.1s physics frames/step)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="border-color:rgba(242,100,87,0.45);">
+          <div class="panel-head">
+            <span>COLD-REPLAY RECEIPT · CROSS-EPISODE STATE DRIFT</span>
+            <span class="status-badge">INCONCLUSIVE · DRIFT</span>
+          </div>
+          <div class="panel-body">
+            <div style="font-family:var(--display);font-size:24px;font-weight:700;color:var(--ink-bright);margin-bottom:10px;">
+              Warm hunt <span class="mono ok">8,178</span> → Cold replay <span class="mono err">8,136</span> (<span class="mono err">-42 pts</span>)
+            </div>
+            <p class="muted" style="font-size:14px;margin-bottom:16px;">
+              Replaying the <span class="mono">max_score</span> trace in a fresh cold-start process still won in 25 steps, but drifted by 42 points. <span class="mono">resetWorld()</span> clears <span class="mono">STATE</span> fields while module-level ID/frame counters accumulate across 784 warm episodes.
+            </p>
+            <div class="kv-list">
+              <div class="kv-row"><span class="muted">Adapter LOC</span><span class="mono">236 LOC (zero edits to game src)</span></div>
+              <div class="kv-row"><span class="muted">Real Engine Imported</span><span class="mono">state.js, topology.js, actions.js, economy.js</span></div>
+              <div class="kv-row"><span class="muted">Crash / NaN Count</span><span class="mono ok">0 across 824 total runs</span></div>
+              <div class="kv-row"><span class="muted">Replay Verdict</span><span class="mono err">INCONCLUSIVE (score drift detected)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap closing-cta">
+      <div class="kicker" style="margin-bottom:0;">FREE CLI &amp; MCP</div>
+      <h2>Point Metabreak at your own real simulation loop.</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <a class="btn btn-primary" href="/cli/#mcp">Install Metabreak MCP →</a>
+        <a class="btn" href="/cases">All 4 published cases</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const captions = {
+      1: '<strong style="color:var(--ink);">Step 1 — WAF first:</strong> Immediately neutralizes malicious -5 Rep packets before wave density ramps.',
+      2: '<strong style="color:var(--ink);">Step 2 — CDN second:</strong> Offloads static asset traffic at the edge so compute stays free for dynamic requests.',
+      3: '<strong style="color:var(--ink);">Step 3 — NoSQL third:</strong> Prepares fast backend persistence before opening dynamic ingress.',
+      4: '<strong style="color:var(--ink);">Step 4 — ALB fourth:</strong> Distributes dynamic traffic cleanly across downstream compute nodes.',
+      5: '<strong style="color:var(--ink);">Full 5-step opening (seed=5, max_score = 8,178):</strong> <span class="mono">place:waf → place:cdn → place:nosql → place:alb → place:compute</span>, followed by DB, Serverless, and Auto-Repair across 25 macro-steps (120s survival).'
+    };
+    const order = [
+      { id: 'waf', step: 1 },
+      { id: 'cdn', step: 2 },
+      { id: 'nosql', step: 3 },
+      { id: 'alb', step: 4 },
+      { id: 'compute', step: 5 }
+    ];
+    document.querySelectorAll('#topoSteps button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#topoSteps button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const activeStep = Number(btn.dataset.step);
+        order.forEach(({ id, step }) => {
+          const op = step <= activeStep ? '1' : '0.2';
+          const n = document.getElementById(`node-${id}`);
+          const f = document.getElementById(`flow-${id}`);
+          if (n) n.style.opacity = op;
+          if (f) f.style.opacity = op;
+        });
+        const cap = document.getElementById('topoCaption');
+        if (cap) cap.innerHTML = captions[activeStep];
+      });
+    });
+  </script>
+</BaseLayout>

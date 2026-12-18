@@ -15,13 +15,13 @@ if (typeof puct512Wr !== 'number') {
 const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
 ---
 
-<BaseLayout title="Cases — Published Adversarial Balance Studies | Metabreak" currentPath="/cases">
+<BaseLayout title="Cases — Published Adversarial Balance & Dogfood Studies | Metabreak" currentPath="/cases">
   <section class="band" style="padding:56px 0 44px;">
     <div class="wrap">
-      <div class="kicker">PUBLISHED RESEARCH CASES</div>
-      <h1>Every number backed by a frozen manifest.</h1>
+      <div class="kicker">PUBLISHED CASES · 4 GENRES · ZERO TOY MIRRORS</div>
+      <h1>Every number backed by a frozen manifest or live OSS replay.</h1>
       <p class="subhead">
-        Two completed internal research builds showing release-gate regressions, dead-content discovery, multi-seed sensitivity, and shippable offline AI exports.
+        Two multi-seed RL studio research builds (4P hex wargame &amp; 2P engine builder) plus two real-world open-source CLI/MCP dogfood runs (cloud tower defense &amp; incremental economy).
       </p>
     </div>
   </section>
@@ -31,12 +31,12 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
       <div class="card">
         <div class="mono dim" style="font-size:12px;">4P ASYMMETRIC HEX WARGAME · 7 FACTIONS</div>
         <div class="card-stat err">{v4FactionSpread} pp flagged</div>
-        <h3>ARCHIA Release-Gate Study</h3>
+        <h3>ARCHIA Release-Gate &amp; 2×2 Study</h3>
         <p class="muted" style="font-size:14px;">
-          2,000-game 3-seed League Self-Play comparing Pass v3 vs Pass v4: seat spread improved {v3Seat} → {v4Seat} pp while 7-faction spread regressed to {v4FactionSpread} pp, plus dead-content telemetry and a {exportKib} KiB browser bot.
+          8,000-game paired 2×2 cross-eval plus 2,000-game 3-seed League: seat spread improved {v3Seat} → {v4Seat} pp while champion substitution drove the {v4FactionSpread} pp faction spread, plus a {exportKib} KiB browser bot.
         </p>
         <div class="card-links">
-          <a class="link-action" href="/cases/archia">Open interactive oscilloscope →</a>
+          <a class="link-action" href="/cases/archia">Open 2×2 &amp; oscilloscope →</a>
           <a class="btn" style="padding:8px 14px;" href="/play/archia">Play {exportKib} KiB bot</a>
         </div>
       </div>
@@ -46,11 +46,37 @@ const splendorMcts512Pct = Number((puct512Wr * 100).toFixed(1));
         <div class="card-stat ok">{splendorMcts512Pct}% vs MCTS-512</div>
         <h3>Splendor Neural Search &amp; Exploit Study</h3>
         <p class="muted" style="font-size:14px;">
-          100% CPU-trained Expert Iteration over 2,396,885 positions: caught a 59.7% stalling exploit under naive sparse PPO, overturned heuristic Noble meta, and achieved 0.00% turn-cap rate across 3,584 G10 eval games.
+          100% CPU-trained Expert Iteration over 2,396,885 positions: caught a 59.7% stalling exploit under naive sparse PPO, achieved 0.00% turn-cap rate across 3,584 G10 eval games, and ships live in-browser.
         </p>
         <div class="card-links">
           <a class="link-action" href="/cases/splendor">Read full study →</a>
-          <a class="btn" style="padding:8px 14px;" href="/play/splendor">Scrub replay</a>
+          <a class="btn" style="padding:8px 14px;" href="/play/splendor">Play live AI</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mono dim" style="font-size:12px;">OSS DOGFOOD · CLOUD TOWER DEFENSE · ★6.5K MIT</div>
+        <div class="card-stat ok">60,050 frames/s</div>
+        <h3>Server Survival (<span class="mono">pshenok/server-survival</span>)</h3>
+        <p class="muted" style="font-size:14px;">
+          Random builds died 40/40 times (0%). In 6 seconds, <span class="mono">metabreak hunt</span> evolved a winning <span class="mono">WAF → CDN → NoSQL → ALB → Compute</span> build (8,178) and caught a 42-point cold-replay state leak.
+        </p>
+        <div class="card-links">
+          <a class="link-action" href="/cases/server-survival">Inspect topology &amp; drift →</a>
+          <a class="muted" style="font-size:13px;text-decoration:none;" href="https://github.com/pshenok/server-survival" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mono dim" style="font-size:12px;">OSS DOGFOOD · INCREMENTAL ECONOMY · ★1.3K MPL-2.0</div>
+        <div class="card-stat ok">109.75 REPRODUCED</div>
+        <h3>Evolve (<span class="mono">pmotschmann/Evolve</span>)</h3>
+        <p class="muted" style="font-size:14px;">
+          Booted the real browser engine headlessly via a 117-LOC proxy shim despite 724 jQuery calls, hunted a 40-step <span class="mono">evo:organelles</span> compounding line (109.75), and verified bit-exact replay.
+        </p>
+        <div class="card-links">
+          <a class="link-action" href="/cases/evolve">Inspect progression &amp; shim →</a>
+          <a class="muted" style="font-size:13px;text-decoration:none;" href="https://github.com/pmotschmann/Evolve" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
     </div>

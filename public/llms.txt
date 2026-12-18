@@ -8,6 +8,8 @@
 - Published Cases Index: https://metabreak.dev/cases
 - ARCHIA Release-Gate Case Study: https://metabreak.dev/cases/archia
 - Splendor Neural Search Case Study: https://metabreak.dev/cases/splendor
+- Server Survival OSS Dogfood Case Study (Cloud Tower Defense): https://metabreak.dev/cases/server-survival
+- Evolve OSS Dogfood Case Study (Incremental Economy): https://metabreak.dev/cases/evolve
 - Live Playable 268 KiB INT8 Browser Bot (ARCHIA): https://metabreak.dev/play/archia
 - Interactive Splendor Replay (G10+PUCT vs MCTS-1024): https://metabreak.dev/play/splendor
 - Machine-Readable Specs & Adapter Contract: https://metabreak.dev/agents
