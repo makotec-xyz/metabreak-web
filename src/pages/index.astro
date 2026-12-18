@@ -25,9 +25,16 @@ if (typeof puct512Wr !== 'number') {
         <p class="subhead">
           We turn bots loose on your game for thousands of matches. They come back with a list: what wins too much, what nobody uses, and what breaks it.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/studios">Free feasibility check</a>
-          <a class="btn" href="/cases">Read the 4 game stories →</a>
+        <div class="hero-actions" style="align-items:center;">
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-copy-mcp='{"mcpServers":{"metabreak":{"command":"npx","args":["-y","github:makotec-xyz/metabreak","mcp"]}}}'
+          >
+            Copy MCP for Claude / Cursor
+          </button>
+          <a class="btn" href="/play/archia">Play the bots</a>
+          <a class="link-action" href="/cli#mcp" style="font-size:14px;">Docs →</a>
         </div>
       </div>
 
@@ -52,8 +59,50 @@ if (typeof puct512Wr !== 'number') {
     </div>
   </div>
 
-  <!-- SECTION 2: WHAT WE CATCH -->
-  <section class="band alt">
+  <!-- SECTION 2: DROP INTO YOUR CODING AGENT (5-SECOND MCP STRIP) -->
+  <section class="band alt" style="padding:clamp(32px,4vw,48px) 0;">
+    <div class="wrap">
+      <div class="card" style="padding:clamp(20px,3vw,28px);">
+        <div class="split-2" style="align-items:center;gap:28px;">
+          <div>
+            <div class="kicker" style="margin-bottom:6px;">FREE · OPEN SOURCE · MCP SERVER</div>
+            <h2 style="font-size:clamp(22px,2.8vw,30px);margin:0 0 10px;">Drop into your coding agent</h2>
+            <p class="mcp-prompt-hint" style="margin:0 0 14px;font-size:15px;">
+              Paste into Claude Code, Cursor, Codex, or Antigravity — then tell your agent: <em>"Use Metabreak to find what's broken or unbalanced in my game."</em>
+            </p>
+            <div class="card-links" style="margin-top:0;">
+              <a class="link-action" href="/cli#mcp">Full MCP setup docs →</a>
+              <a class="link-action" href="/cli">CLI reference →</a>
+            </div>
+          </div>
+
+          <div class="mcp-snippet" style="margin-top:0;">
+            <div class="mcp-snippet-head">
+              <span>MCP CONFIG</span>
+              <button
+                type="button"
+                class="mcp-copy-btn"
+                data-copy-mcp='{"mcpServers":{"metabreak":{"command":"npx","args":["-y","github:makotec-xyz/metabreak","mcp"]}}}'
+              >
+                Copy MCP
+              </button>
+            </div>
+            <pre><code>{`{
+  "mcpServers": {
+    "metabreak": {
+      "command": "npx",
+      "args": ["-y", "github:makotec-xyz/metabreak", "mcp"]
+    }
+  }
+}`}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WHAT WE CATCH -->
+  <section class="band">
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">WHAT WE CATCH</div>
@@ -88,8 +137,8 @@ if (typeof puct512Wr !== 'number') {
     </div>
   </section>
 
-  <!-- SECTION 3: FOUR GAMES, FOUR STORIES -->
-  <section class="band">
+  <!-- SECTION 4: FOUR GAMES, FOUR STORIES -->
+  <section class="band alt">
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">FOUR GAMES, FOUR STORIES</div>
@@ -156,8 +205,8 @@ if (typeof puct512Wr !== 'number') {
     </div>
   </section>
 
-  <!-- SECTION 4: TWO WAYS IN -->
-  <section class="band alt">
+  <!-- SECTION 5: TWO WAYS IN -->
+  <section class="band">
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker">TWO WAYS IN</div>
@@ -170,29 +219,6 @@ if (typeof puct512Wr !== 'number') {
           <h3>Free local tool &amp; MCP server</h3>
           <p class="muted">
             Built for turn-based card, board, deckbuilder, and tactics games—runs right on your laptop or inside your coding agent to hunt crashes, loops, and fast wins.
-          </p>
-          <div class="mcp-snippet">
-            <div class="mcp-snippet-head">
-              <span>MCP CONFIG · CLAUDE CODE / CURSOR / CODEX / ANTIGRAVITY</span>
-              <button
-                type="button"
-                class="mcp-copy-btn"
-                data-copy-mcp='{"mcpServers":{"metabreak":{"command":"npx","args":["-y","github:makotec-xyz/metabreak","mcp"]}}}'
-              >
-                Copy MCP
-              </button>
-            </div>
-            <pre><code>{`{
-  "mcpServers": {
-    "metabreak": {
-      "command": "npx",
-      "args": ["-y", "github:makotec-xyz/metabreak", "mcp"]
-    }
-  }
-}`}</code></pre>
-          </div>
-          <p class="mcp-prompt-hint">
-            Paste into Claude Code, Cursor, Codex, or Antigravity — then tell your agent: <em>"Use Metabreak to find what's broken or unbalanced in my game."</em>
           </p>
           <div class="card-links">
             <a class="link-action" href="/cli#mcp">Full MCP setup docs →</a>
@@ -214,8 +240,8 @@ if (typeof puct512Wr !== 'number') {
     </div>
   </section>
 
-  <!-- SECTION 5: CLOSING CTA -->
-  <section class="band">
+  <!-- SECTION 6: CLOSING CTA -->
+  <section class="band alt">
     <div class="wrap closing-cta">
       <div class="kicker" style="margin-bottom:0;">FREE FEASIBILITY CHECK</div>
       <h2>Not sure which track fits? Send a link, get a verdict in 20 minutes.</h2>
