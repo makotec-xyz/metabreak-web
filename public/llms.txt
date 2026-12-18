@@ -23,6 +23,10 @@
 - Commands: `demo`, `init`, `check`, `hunt`, `replay <trace> --adapter <file>`, `parity`, `verify-worker --cmd "..." --mode both --fixture <file>`, `diff`, `mcp`
 - Certified workers: TS/JS (in-process), Python 3 (stdlib), C# .NET 8 (pure rules); experimental Godot 4 GDScript.
 
+## Wrapping Browser / DOM Games (Agent Rule)
+- Never write a duplicate toy mirror of game rules. Import the real transition/tick loop, stub minimal DOM globals (`window`, `document`, `localStorage`, `requestAnimationFrame`), and seed `Math.random()` inside `reset(seed)`.
+- Verified OSS dogfood runs: `pshenok/server-survival` (60,050 physics frames/s, hunted winning build `8,178`, caught `resetWorld()` drift `8,178 -> 8,136`) and `pmotschmann/Evolve` (booted real `execGameLoops()` headlessly despite 724 jQuery calls, hunted `max_score = 109.75`, bit-exact `REPRODUCED`).
+
 ## Studio Intake API
 - `POST /api/assess` — JSON `{ kind: "feasibility" | "bot_waitlist", email, gameUrl?, genre?, players?, notes?, wantOfflineBot? }`
 - Genres: `deckbuilder | wargame | autobattler | tactical-rts | tower-defense | action-roguelike | tabletop | tcg`

@@ -69,6 +69,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
+  <!-- REAL-WORLD OSS DOGFOOD RUNS -->
+  <section class="band alt" id="dogfood">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">REAL-WORLD OSS DOGFOOD RUNS · NON-BOARD GAMES</div>
+        <h2>Tested on real open-source tower defense &amp; incremental engines.</h2>
+        <p class="sec-lead">
+          Zero toy mirrors—both runs wrapped the real shipping simulation loop headlessly in Node.js with minimal DOM/PRNG shims.
+        </p>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">PSHENOK/SERVER-SURVIVAL · ★6.5K · MIT · CLOUD TOWER DEFENSE</div>
+          <div class="card-stat ok">60,050 frames/s</div>
+          <h3>Evolved winning build + caught state drift</h3>
+          <p class="muted" style="font-size:14px;">
+            Random play went <span class="mono">0/40</span>. In 6 seconds, <span class="mono">metabreak hunt</span> evolved a winning <span class="mono">WAF → CDN → NoSQL → ALB → Compute</span> build (<span class="mono">8,178</span>) and caught a cold-replay <span class="mono">resetWorld()</span> state drift (<span class="mono err">8,178 → 8,136</span>).
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mono dim" style="font-size:12px;">PMOTSCHMANN/EVOLVE · ★1.3K · MPL-2.0 · INCREMENTAL ECONOMY</div>
+          <div class="card-stat ok">109.75 max score</div>
+          <h3>Headless real-loop hunt despite 724 jQuery calls</h3>
+          <p class="muted" style="font-size:14px;">
+            Booted the real <span class="mono">actions.evolution</span> + <span class="mono">execGameLoops()</span> engine headlessly in Node, hunted <span class="mono">max_score = 109.75</span>, and verified bit-exact <span class="mono ok">REPRODUCED</span> on cold replay.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SUPPORTED RUNTIMES -->
   <section class="band">
     <div class="wrap">

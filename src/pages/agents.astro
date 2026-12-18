@@ -107,6 +107,22 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
         </div>
       </div>
 
+      <div class="panel" style="margin-bottom:28px;">
+        <div class="panel-head">
+          <span>WRAPPING BROWSER / DOM GAMES · AGENT GUIDELINE</span>
+          <span>REAL ENGINE ONLY · ZERO TOY MIRRORS</span>
+        </div>
+        <div class="panel-body">
+          <p class="muted" style="font-size:14px;margin-bottom:14px;">
+            Never write a duplicate toy mirror of a game's rules. Always import the real transition / simulation loop directly, stub minimal DOM globals (<span class="mono">window</span>, <span class="mono">document</span>, <span class="mono">localStorage</span>, <span class="mono">requestAnimationFrame</span>) if needed, and inject a deterministic PRNG into <span class="mono">Math.random()</span> inside <span class="mono">reset(seed)</span>. For real-time wave or tower-defense games, step fixed physics ticks between upgrade/economy decisions.
+          </p>
+          <div class="kv-list">
+            <div class="kv-row"><span class="mono">pshenok/server-survival (MIT)</span><span class="muted">60,050 physics frames/s · hunted winning build (8,178) + caught resetWorld() drift (8,178 → 8,136)</span></div>
+            <div class="kv-row"><span class="mono">pmotschmann/Evolve (MPL-2.0)</span><span class="muted">Real execGameLoops() headlessly despite 724 jQuery calls · max_score 109.75 bit-exact REPRODUCED</span></div>
+          </div>
+        </div>
+      </div>
+
       <div class="panel">
         <div class="panel-head">
           <span>STUDIO INTAKE ENDPOINT · PUFFERLIB HEADLESS EVAL</span>
