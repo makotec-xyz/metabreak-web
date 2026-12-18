@@ -5,10 +5,21 @@ import splendor from '../data/manifests/splendor-claim-manifest.json';
 
 const league = archia.eval_regimes['2000g_3seed_league'];
 const bastion = league.building_telemetry_pass_v4.Bastion;
+const seatC = league.seat_order_fairness.pass_v3_0d08ae4.seat_c_pct;
+const leagueGames = league.seat_order_fairness.games;
+const stallRate = splendor.splendor_standard_lite_320_67?.holdout_progression?.base_s1_vs_greedy?.cap_rate;
 const puct512Wr = splendor.official_space_cowboys_337_76?.holdout_g10?.puct128_vs_mcts512?.winrate;
-if (typeof puct512Wr !== 'number') {
-  throw new Error('Missing holdout_g10.puct128_vs_mcts512.winrate in splendor-claim-manifest.json');
+for (const [name, v] of Object.entries({ bastionPick: bastion?.pick_rate_pct, bastionWr: bastion?.wr_when_built_pct, seatC, leagueGames, stallRate, puct512Wr })) {
+  if (typeof v !== 'number') throw new Error(`Missing manifest value for ${name}`);
 }
+
+const seatOneIn = Math.round(100 / seatC);              // 33.3% -> "1 in 3"
+const bastionPick = Math.round(bastion.pick_rate_pct);  // 4.1 -> 4
+const bastionLoss = Math.round(100 - bastion.wr_when_built_pct); // 12.9% won -> loses 87%
+const stallPct = Math.round(stallRate * 1000) / 10;     // 0.59668 -> 59.7
+const stallIn10 = Math.round(stallRate * 10);           // -> 6
+
+const MCP = '{"mcpServers":{"metabreak":{"command":"npx","args":["-y","github:makotec-xyz/metabreak","mcp"]}}}';
 ---
 
 <BaseLayout
@@ -16,263 +27,260 @@ if (typeof puct512Wr !== 'number') {
   description="We turn bots loose on your game for thousands of matches. They come back with a list: what wins too much, what nobody uses, and what breaks it."
   currentPath="/"
 >
-  <!-- SECTION 1: HERO (REAL GAME BOARD + 3 PLAIN-ENGLISH PINS) -->
-  <div class="hero">
+  <!-- 01 · HERO -->
+  <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="kicker">AUTOMATED PLAYTESTING FOR STRATEGY &amp; SYSTEMS GAMES</div>
-        <h1>Your game is unbalanced. We'll show you exactly where.</h1>
+        <div class="section-tag">
+          <span class="label"><b>01</b> / Automated playtesting</span>
+          <span class="rule"></span>
+          <span class="label">Strategy &amp; systems games</span>
+        </div>
+        <div class="stamps">
+          <span class="stamp">Free</span><span class="stamp">OSS · MIT</span><span class="stamp">CLI + MCP</span>
+          <span class="stamp o">n = {leagueGames.toLocaleString('en-US')} games</span>
+        </div>
+        <h1>Your game is unbalanced. We'll show you exactly where<span class="pip" aria-hidden="true"></span></h1>
         <p class="subhead">
           We turn bots loose on your game for thousands of matches. They come back with a list: what wins too much, what nobody uses, and what breaks it.
         </p>
-        <div class="hero-actions" style="align-items:center;">
-          <button
-            type="button"
-            class="btn btn-primary"
-            data-copy-mcp='{"mcpServers":{"metabreak":{"command":"npx","args":["-y","github:makotec-xyz/metabreak","mcp"]}}}'
-          >
-            Copy MCP for Claude / Cursor
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-copy-mcp={MCP} data-label="Copy MCP for Claude / Cursor">
+            <span class="lbl">Copy MCP for Claude / Cursor</span>
           </button>
-          <a class="btn" href="/play/archia">Play the bots</a>
-          <a class="link-action" href="/cli#mcp" style="font-size:14px;">Docs →</a>
+          <a class="btn" href="/play/archia">Play the bots <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="spec-row" aria-label="Key facts">
+          <div><div class="label">License</div><div class="v">Free · MIT</div></div>
+          <div><div class="label">Runs in</div><div class="v">Your agent</div></div>
+          <div><div class="label">Studio eval</div><div class="v">from $1,500</div></div>
         </div>
       </div>
 
-      <figure class="shot-card">
-        <div class="shot-media">
-          <img
-            src="/img/cases/archia/hero.webp"
-            alt="ARCHIA 4-player hex strategy wargame board"
-            loading="eager"
-            decoding="async"
-          />
+      <figure class="plate">
+        <div class="plate-head">
+          <span>Fig. 01 — ARCHIA · 4-player hex wargame</span>
+          <span class="screws" aria-hidden="true"><i></i><i></i></span>
         </div>
-        <div class="shot-pins">
-          <span class="shot-pin alert">One seat won 1 in 3 games</span>
-          <span class="shot-pin alert">Bastion: built {Math.round(bastion.pick_rate_pct)}% of the time</span>
-          <a class="shot-pin action" href="/play/archia">Play against the bot →</a>
+        <div class="media">
+          <img src="/img/cases/archia/hero.webp" alt="ARCHIA 4-player hex strategy wargame board" width="874" height="891" loading="eager" decoding="async" />
+          <a class="pin p1" href="#r1" style="left:52.5%;top:46.5%" aria-label="Finding 1">1</a>
+          <span class="tag left" style="right:calc(47.5% + 16px);top:46.5%;--len:96px"><span class="line"></span><span class="box">01 · One seat: 1 in {seatOneIn}</span></span>
+          <a class="pin p2" href="#r2" style="left:46%;top:33.5%" aria-label="Finding 2">2</a>
+          <span class="tag" style="left:calc(46% + 16px);top:33.5%;--len:56px"><span class="line"></span><span class="box">02 · Bastion: {bastionPick}% built</span></span>
+          <a class="pin p3" href="/play/archia" style="left:44.5%;top:85%" aria-label="Play against the bot">3</a>
+          <span class="tag" style="left:calc(44.5% + 16px);top:85%;--len:84px"><span class="line"></span><span class="box">03 · Play this bot →</span></span>
         </div>
-        <figcaption class="shot-caption">
-          ARCHIA — our own 4-player hex wargame, tested before launch.
-        </figcaption>
+        <ol class="readout">
+          <li id="r1"><span class="n">1</span><span class="t">One seat won 1 in {seatOneIn} games</span><span class="m">Fair = 1 in 4</span></li>
+          <li id="r2"><span class="n">2</span><span class="t">Bastion: built {bastionPick}% of the time</span><span class="m">Dead building</span></li>
+          <li><span class="n">3</span><a href="/play/archia"><span class="t">Play against the bot →</span></a><span class="m">In browser</span></li>
+        </ol>
+        <figcaption class="plate-foot"><span>Our own game, tested before launch</span><span class="hide-sm">{leagueGames.toLocaleString('en-US')}-game league</span></figcaption>
       </figure>
     </div>
-  </div>
-
-  <!-- SECTION 2: DROP INTO YOUR CODING AGENT (5-SECOND MCP STRIP) -->
-  <section class="band alt" style="padding:clamp(32px,4vw,48px) 0;">
-    <div class="wrap">
-      <div class="card" style="padding:clamp(20px,3vw,28px);">
-        <div class="split-2" style="align-items:center;gap:28px;">
-          <div>
-            <div class="kicker" style="margin-bottom:6px;">FREE · OPEN SOURCE · MCP SERVER</div>
-            <h2 style="font-size:clamp(22px,2.8vw,30px);margin:0 0 10px;">Drop into your coding agent</h2>
-            <p class="mcp-prompt-hint" style="margin:0 0 14px;font-size:15px;">
-              Paste into Claude Code, Cursor, Codex, or Antigravity — then tell your agent: <em>"Use Metabreak to find what's broken or unbalanced in my game."</em>
-            </p>
-            <div class="card-links" style="margin-top:0;">
-              <a class="link-action" href="/cli#mcp">Full MCP setup docs →</a>
-              <a class="link-action" href="/cli">CLI reference →</a>
-            </div>
-          </div>
-
-          <div class="mcp-snippet" style="margin-top:0;">
-            <div class="mcp-snippet-head">
-              <span>MCP CONFIG</span>
-              <button
-                type="button"
-                class="mcp-copy-btn"
-                data-copy-mcp='{"mcpServers":{"metabreak":{"command":"npx","args":["-y","github:makotec-xyz/metabreak","mcp"]}}}'
-              >
-                Copy MCP
-              </button>
-            </div>
-            <pre><code>{`{
-  "mcpServers": {
-    "metabreak": {
-      "command": "npx",
-      "args": ["-y", "github:makotec-xyz/metabreak", "mcp"]
-    }
-  }
-}`}</code></pre>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 
-  <!-- SECTION 3: WHAT WE CATCH -->
-  <section class="band">
+  <!-- 02 · DROP INTO YOUR CODING AGENT -->
+  <section style="padding:0 0 clamp(48px,6vw,80px);" id="mcp">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">WHAT WE CATCH</div>
-        <h2>The bugs human playtests only notice after launch.</h2>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="pain-fraction err" style="font-size:32px;">1 in 3</div>
-          <h3>Unfair seats &amp; factions</h3>
-          <p class="muted">
-            In a fair 4-player game, every seat wins 1 in 4 matches. Our bots caught one seat winning 1 in 3 before players ever saw the board.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="pain-fraction err" style="font-size:32px;">4 in 100</div>
-          <h3>Dead content nobody buys</h3>
-          <p class="muted">
-            Strong bots reveal which buildings, cards, or upgrades are traps—like a fortress built in only 4% of games that loses 87% of the time.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="pain-fraction err" style="font-size:32px;">6 in 10</div>
-          <h3>Loopholes &amp; stalling</h3>
-          <p class="muted">
-            If stalling, looping, or exploiting a rule beats playing fair, bots find it fast and hand you the exact replay step by step.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: FOUR GAMES, FOUR STORIES -->
-  <section class="band alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">FOUR GAMES, FOUR STORIES</div>
-        <h2>Real games we tested—from wargames to tower defense.</h2>
-      </div>
-
-      <div class="split-2">
-        <a class="story-card" href="/cases/archia">
-          <div class="story-thumb">
-            <img src="/img/cases/archia/hero.webp" alt="ARCHIA hex wargame" loading="lazy" />
-          </div>
-          <div class="story-card-body">
-            <div class="kicker" style="margin-bottom:0;">4-PLAYER HEX WARGAME · OUR OWN GAME</div>
-            <h3>In our own wargame, one seat won a third of every match.</h3>
-            <p class="muted" style="font-size:14px;">
-              Our patch fixed the turn-order skew, exposed a dead building, and stopped us from shipping a balance regression blind.
-            </p>
-            <span class="link-action" style="margin-top:auto;">Read story &amp; play bot →</span>
-          </div>
-        </a>
-
-        <a class="story-card" href="/cases/splendor">
-          <div class="story-thumb">
-            <img src="/img/cases/splendor/hero.webp" alt="2-player gem engine builder" loading="lazy" />
-          </div>
-          <div class="story-card-body">
-            <div class="kicker" style="margin-bottom:0;">2-PLAYER ENGINE BUILDER · UNAFFILIATED</div>
-            <h3>We told a bot not to lose. It learned to never finish the game.</h3>
-            <p class="muted" style="font-size:14px;">
-              An early scoring loophole taught our bot to stall 6 in 10 games. Fixing it produced a bot you can play live in your browser.
-            </p>
-            <span class="link-action" style="margin-top:auto;">Read story &amp; play live →</span>
-          </div>
-        </a>
-
-        <a class="story-card" href="/cases/server-survival">
-          <div class="story-thumb">
-            <img src="/img/cases/server-survival/hero.webp" alt="Server Survival cloud tower defense" loading="lazy" />
-          </div>
-          <div class="story-card-body">
-            <div class="kicker" style="margin-bottom:0;">CLOUD TOWER DEFENSE · OPEN SOURCE</div>
-            <h3>Random play lost 40 out of 40. Six seconds later, we had a build that wins.</h3>
-            <p class="muted" style="font-size:14px;">
-              We plugged in the real game without editing its code, found a winning build order, and caught a 42-point score drift on fresh restarts.
-            </p>
-            <span class="link-action" style="margin-top:auto;">Read story →</span>
-          </div>
-        </a>
-
-        <a class="story-card" href="/cases/evolve">
-          <div class="story-thumb">
-            <img src="/img/cases/evolve/hero.webp" alt="Evolve incremental browser game" loading="lazy" />
-          </div>
-          <div class="story-card-body">
-            <div class="kicker" style="margin-bottom:0;">INCREMENTAL BROWSER GAME · OPEN SOURCE</div>
-            <h3>This game was never built to be tested. We tested it anyway.</h3>
-            <p class="muted" style="font-size:14px;">
-              No balance bug found here—this case proves we can run a big, messy browser codebase at high speed without rewriting it.
-            </p>
-            <span class="link-action" style="margin-top:auto;">Read story →</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: TWO WAYS IN -->
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">TWO WAYS IN</div>
-        <h2>Start free on your laptop, or have us run the full league.</h2>
-      </div>
-
-      <div class="split-2">
-        <div class="card">
-          <div class="kicker" style="margin-bottom:0;">FREE · OPEN SOURCE · CLI &amp; MCP</div>
-          <h3>Free local tool &amp; MCP server</h3>
-          <p class="muted">
-            Built for turn-based card, board, deckbuilder, and tactics games—runs right on your laptop or inside your coding agent to hunt crashes, loops, and fast wins.
-          </p>
-          <div class="card-links">
-            <a class="link-action" href="/cli#mcp">Full MCP setup docs →</a>
+      <div class="module">
+        <div class="module-l">
+          <span class="label"><b>02</b> / Free · open source · MCP server</span>
+          <h2>Drop into your coding agent</h2>
+          <p>Paste this into Claude Code, Cursor, Codex, or Antigravity. Then just ask:</p>
+          <div class="prompt"><span class="label">Say to your agent</span>"Use Metabreak to find what's broken or unbalanced in my game."</div>
+          <div class="module-links">
+            <a class="link-action" href="/cli#mcp">Full MCP setup →</a>
             <a class="link-action" href="/cli">CLI reference →</a>
           </div>
         </div>
+        <div class="display">
+          <div class="display-head">
+            <span><b>mcp.json</b> · 5 lines</span>
+            <button type="button" class="mcp-copy-btn" data-copy-mcp={MCP} data-label="Copy MCP"><span class="lbl">Copy MCP</span></button>
+          </div>
+          <pre aria-label="MCP config"><code><span class="ln"><span class="p">{'{'}</span><span class="k">"mcpServers"</span><span class="p">: {'{'}</span></span><span class="ln">  <span class="k">"metabreak"</span><span class="p">: {'{'}</span></span><span class="ln">    <span class="k">"command"</span><span class="p">:</span> "npx"<span class="p">,</span></span><span class="ln">    <span class="k">"args"</span><span class="p">: [</span>"-y"<span class="p">,</span> "github:makotec-xyz/metabreak"<span class="p">,</span> "mcp"<span class="p">]</span></span><span class="ln"><span class="p">{'}}}'}</span></span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="card">
-          <div class="kicker" style="margin-bottom:0;">FROM $1,500 · DONE-FOR-YOU</div>
-          <h3>Studio balance eval</h3>
-          <p class="muted">
-            For auto-battlers, tactical and RTS micro, action roguelikes, tower defense, and deckbuilders. We run thousands of adversarial matches and hand you a clear fix list.
-          </p>
-          <div class="card-links">
-            <a class="link-action" href="/studios">See studio pricing →</a>
+  <!-- 03 · WHAT WE CATCH -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head split">
+        <span class="kicker"><b>03</b> / What we catch</span>
+        <h2>The problems human playtests only notice after launch.</h2>
+      </div>
+      <div class="gauges">
+        <div class="gauge">
+          <span class="chip hot">CH-A · Seats</span>
+          <div class="big">1 in {seatOneIn}</div>
+          <div class="scale" aria-hidden="true"><span class="par l" style="left:25%"><span>FAIR 25%</span></span><span class="ndl" style={`left:${seatC}%`}></span></div>
+          <div class="scale-axis" aria-hidden="true"><span>0</span><span>50</span><span>100% WINS</span></div>
+          <h3>Unfair seats &amp; factions</h3>
+          <p>In a fair 4-player game, every seat wins 1 in 4. Our bots caught one seat winning 1 in {seatOneIn} before players ever saw the board.</p>
+        </div>
+        <div class="gauge">
+          <span class="chip hot">CH-B · Content</span>
+          <div class="big">{bastionPick} in 100</div>
+          <div class="scale" aria-hidden="true"><span class="ndl" style={`left:${bastion.pick_rate_pct}%`}></span></div>
+          <div class="scale-axis" aria-hidden="true"><span>0</span><span>50</span><span>100% BUILT</span></div>
+          <h3>Dead content nobody builds</h3>
+          <p>Strong bots reveal which buildings, cards, or upgrades are traps — like a fortress built in only {bastionPick}% of games that loses {bastionLoss}% of the time.</p>
+        </div>
+        <div class="gauge">
+          <span class="chip hot">CH-C · Loopholes</span>
+          <div class="big">{stallIn10} in 10</div>
+          <div class="scale" aria-hidden="true"><span class="par" style="left:0%"><span>TARGET 0%</span></span><span class="ndl" style={`left:${stallPct}%`}></span></div>
+          <div class="scale-axis" aria-hidden="true"><span>0</span><span>50</span><span>100% STALLED</span></div>
+          <h3>Loopholes &amp; stalling</h3>
+          <p>If stalling, looping, or exploiting a rule beats playing fair, bots find it fast and hand you the exact replay, step by step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · FOUR GAMES, FOUR STORIES -->
+  <section class="band" id="stories">
+    <div class="wrap">
+      <div class="sec-head split">
+        <span class="kicker"><b>04</b> / Four games, four stories</span>
+        <h2>Real games we tested — from wargames to tower defense.</h2>
+      </div>
+      <div class="stories">
+        <a class="story" href="/cases/archia">
+          <div class="plate-head"><span>Fig. 02 — ARCHIA</span><span class="chip hot">Imbalance found</span></div>
+          <div class="media crop"><img src="/img/cases/archia/hero.webp" alt="ARCHIA hex wargame" loading="lazy" style="object-position:center 30%" /></div>
+          <div class="body">
+            <span class="label">4-player hex wargame · our own game</span>
+            <h3>In our own wargame, one seat won a third of every match.</h3>
+            <p>Our patch fixed the turn-order skew, exposed a dead building, and stopped us from shipping a balance regression blind.</p>
+            <span class="go">Read story &amp; play bot →</span>
+          </div>
+        </a>
+        <a class="story" href="/cases/splendor">
+          <div class="plate-head"><span>Fig. 03 — Gem engine builder</span><span class="chip hot">Loophole found</span></div>
+          <div class="media crop bezel"><img src="/img/cases/splendor/hero.webp" alt="2-player gem engine builder" loading="lazy" /></div>
+          <div class="body">
+            <span class="label">2-player engine builder · unaffiliated</span>
+            <h3>We told a bot not to lose. It learned to never finish the game.</h3>
+            <p>An early scoring loophole taught our bot to stall {stallIn10} in 10 games. Fixing it produced a bot you can play live in your browser.</p>
+            <span class="go">Read story &amp; play live →</span>
+          </div>
+        </a>
+        <a class="story" href="/cases/server-survival">
+          <div class="plate-head"><span>Fig. 04 — Server Survival</span><span class="chip hot">Score drift found</span></div>
+          <div class="media crop bezel"><img src="/img/cases/server-survival/hero.webp" alt="Server Survival cloud tower defense" loading="lazy" /></div>
+          <div class="body">
+            <span class="label">Cloud tower defense · open source</span>
+            <h3>Random play lost 40 out of 40. Six seconds later, we had a build that wins.</h3>
+            <p>We plugged in the real game without editing its code, found a winning build order, and caught a 42-point score drift on fresh restarts.</p>
+            <span class="go">Read story →</span>
+          </div>
+        </a>
+        <a class="story" href="/cases/evolve">
+          <div class="plate-head"><span>Fig. 05 — Evolve</span><span class="chip ok">Clean run</span></div>
+          <div class="media crop bezel"><img src="/img/cases/evolve/hero.webp" alt="Evolve incremental browser game" loading="lazy" /></div>
+          <div class="body">
+            <span class="label">Incremental browser game · open source</span>
+            <h3>This game was never built to be tested. We tested it anyway.</h3>
+            <p>No balance bug found here — this case proves we can run a big, messy browser codebase at high speed without rewriting it.</p>
+            <span class="go">Read story →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · TWO WAYS IN -->
+  <section class="band" id="ways">
+    <div class="wrap">
+      <div class="sec-head split">
+        <span class="kicker"><b>05</b> / Two ways in</span>
+        <h2>Start free on your laptop, or have us run the full league.</h2>
+      </div>
+      <div class="ways">
+        <div class="way">
+          <div class="way-top">
+            <div><span class="label"><b>Mode A</b> · CLI &amp; MCP</span><h3>Free local tool &amp; MCP server</h3></div>
+            <div class="price"><small>Price</small>$0</div>
+          </div>
+          <table class="spec">
+            <tr><th>Runs on</th><td>Your laptop, or inside your coding agent</td></tr>
+            <tr><th>Best for</th><td>Turn-based card, board, deckbuilder &amp; tactics games</td></tr>
+            <tr><th>Finds</th><td>Crashes, loops, and fast wins</td></tr>
+            <tr><th>License</th><td>Open source, MIT</td></tr>
+          </table>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-copy-mcp={MCP} data-label="Copy MCP config"><span class="lbl">Copy MCP config</span></button>
+            <a class="link-action" href="/cli">CLI reference →</a>
+          </div>
+        </div>
+        <div class="way">
+          <div class="way-top">
+            <div><span class="label"><b>Mode B</b> · Done for you</span><h3>Studio balance eval</h3></div>
+            <div class="price"><small>From</small>$1,500</div>
+          </div>
+          <table class="spec">
+            <tr><th>We run</th><td>Thousands of adversarial matches on your build</td></tr>
+            <tr><th>Best for</th><td>Auto-battlers, tactics &amp; RTS micro, action roguelikes, tower defense, deckbuilders</td></tr>
+            <tr><th>You get</th><td>A clear fix list</td></tr>
+          </table>
+          <div class="hero-actions">
+            <a class="btn" href="/studios">See studio pricing →</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 6: CLOSING CTA -->
-  <section class="band alt">
-    <div class="wrap closing-cta">
-      <div class="kicker" style="margin-bottom:0;">FREE FEASIBILITY CHECK</div>
-      <h2>Not sure which track fits? Send a link, get a verdict in 20 minutes.</h2>
-      <a class="btn btn-primary" href="/studios">Free feasibility check</a>
+  <!-- 06 · CLOSING CTA -->
+  <section class="band">
+    <div class="wrap closing-grid">
+      <div>
+        <span class="kicker"><b>06</b> / <span class="o">Free feasibility check</span></span>
+        <h2 style="font-size:clamp(34px,4.4vw,64px);line-height:.98;letter-spacing:-.045em;max-width:20ch;margin-top:14px;">Not sure which track fits? Send a link, get a verdict in 20 minutes.</h2>
+      </div>
+      <div class="side">
+        <p>Send a link to your game. You get a straight answer on whether the free tool covers it or a studio eval makes sense.</p>
+        <a class="btn btn-primary" href="/studios">Free feasibility check →</a>
+      </div>
     </div>
   </section>
 
+  <div class="toast" role="status" aria-live="polite"></div>
+
   <script is:inline>
-    document.querySelectorAll('[data-copy-mcp]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const pretty = JSON.stringify(JSON.parse(btn.getAttribute('data-copy-mcp') || '{}'), null, 2);
-        try {
-          await navigator.clipboard.writeText(pretty);
-        } catch {
+    (() => {
+      const toast = document.querySelector('.toast');
+      async function copyText(t) {
+        try { await navigator.clipboard.writeText(t); return true; }
+        catch {
           const ta = document.createElement('textarea');
-          ta.value = pretty;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
+          ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          let ok = false; try { ok = document.execCommand('copy'); } catch {}
+          ta.remove(); return ok;
         }
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.classList.remove('copied');
-        }, 2000);
+      }
+      document.querySelectorAll('[data-copy-mcp]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const pretty = JSON.stringify(JSON.parse(btn.getAttribute('data-copy-mcp') || '{}'), null, 2);
+          await copyText(pretty);
+          const lbl = btn.querySelector('.lbl') || btn;
+          lbl.textContent = 'Copied ✓';
+          btn.classList.add('copied');
+          if (toast) { toast.textContent = 'mcpServers.metabreak copied — paste into your agent config'; toast.classList.add('show'); }
+          clearTimeout(btn._t);
+          btn._t = setTimeout(() => {
+            lbl.textContent = btn.dataset.label;
+            btn.classList.remove('copied');
+            if (toast) toast.classList.remove('show');
+          }, 2000);
+        });
       });
-    });
+    })();
   </script>
 </BaseLayout>

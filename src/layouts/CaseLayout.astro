@@ -61,7 +61,7 @@ const {
   <section class="hero" style="padding:clamp(48px,6vw,84px) 0;">
     <div class="wrap hero-grid">
       <div>
-        <div class="kicker">{kicker}</div>
+        <div class="kicker"><b>01</b> / {kicker}</div>
         <h1 style="font-size:clamp(32px,4.2vw,48px);">{headline}</h1>
         <p class="subhead" style="margin-bottom:28px;">{story}</p>
         <div class="hero-actions">
@@ -78,6 +78,7 @@ const {
       </div>
 
       <figure class="shot-card">
+        <div class="plate-head"><span>Fig. 01 — {kicker}</span><span class="screws" aria-hidden="true"><i></i><i></i></span></div>
         <div class="shot-media">
           <img src={image.src} alt={image.alt} loading="eager" decoding="async" />
         </div>
@@ -101,7 +102,7 @@ const {
   <section class="band alt">
     <div class="wrap pain-grid">
       <div>
-        <div class="kicker">THE PROBLEM</div>
+        <div class="kicker"><b>02</b> / The problem</div>
         <h2 style="margin-bottom:14px;">{pain.heading}</h2>
         <p class="muted" style="max-width:56ch;">{pain.body}</p>
       </div>
@@ -118,7 +119,7 @@ const {
   <section class="band">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">WHAT WE DID &amp; FOUND</div>
+        <div class="kicker"><b>03</b> / What we did &amp; found</div>
         <h2>{findings.heading}</h2>
       </div>
 
@@ -154,11 +155,11 @@ const {
   </section>
 
   <!-- COMPACT MCP AGENT CALLOUT -->
-  <section class="band" style="padding:clamp(32px,4vw,48px) 0 0;">
+  <section class="band flush" style="padding:clamp(32px,4vw,48px) 0 0;">
     <div class="wrap">
       <div class="mcp-callout">
         <div style="min-width:0;">
-          <div class="kicker" style="margin-bottom:4px;">RUN IT WITH YOUR CODING AGENT</div>
+          <div class="kicker" style="margin-bottom:4px;"><b>05</b> / Run it with your coding agent</div>
           <h3 style="margin:0 0 6px;font-size:18px;">Try this on your own game with your coding agent</h3>
           <p class="muted" style="margin:0;font-size:14px;">
             Connect Metabreak via MCP in Claude Code, Cursor, Codex, or Antigravity. <a class="link-action" href="/cli#mcp">Full MCP setup →</a>
@@ -181,14 +182,17 @@ const {
   <!-- CLOSING CTA -->
   <section class="band">
     <div class="wrap closing-cta">
-      <div class="kicker" style="margin-bottom:0;">FREE FEASIBILITY CHECK</div>
+      <div class="kicker" style="margin-bottom:0;"><b>06</b> / <span class="o">Free feasibility check</span></div>
       <h2>Want to see what breaks in your game?</h2>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a class="btn btn-primary" href="/studios">Free feasibility check</a>
         <a class="btn" href="/cases">All 4 game stories</a>
       </div>
     </div>
   </section>
+
+  <!-- default slot: page-level inline scripts (oscilloscope, topology stepper) -->
+  <slot />
 
   <script is:inline>
     function openProofIfTargeted() {

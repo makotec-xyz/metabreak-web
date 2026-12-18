@@ -61,80 +61,80 @@ import CaseLayout from '../../layouts/CaseLayout.astro';
       </div>
 
       <div class="panel-body">
-        <svg viewBox="0 0 920 310" width="100%" style="display:block;max-height:320px;background:#080b0f;border:1px solid var(--border);border-radius:10px;" role="img" aria-label="Server Survival evolved cloud topology diagram">
+        <svg viewBox="0 0 920 310" width="100%" style="display:block;max-height:320px;background:#FAF8F3;border:1px solid var(--border);border-radius:0;" role="img" aria-label="Server Survival evolved cloud topology diagram">
           <defs>
             <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f26457" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83300" />
             </marker>
             <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3cd495" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6B45" />
             </marker>
             <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0b44c" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E0E0C" />
             </marker>
           </defs>
 
-          <rect x="24" y="110" width="132" height="90" rx="8" fill="#12161e" stroke="#242e40" stroke-width="1.5" />
-          <text x="90" y="138" text-anchor="middle" fill="#eef2f7" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700">INGRESS WAVE</text>
-          <text x="90" y="158" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10.5">2.5 → 16.9 req/s</text>
-          <text x="90" y="176" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono,monospace" font-size="10">Malicious (-5 Rep)</text>
-          <text x="90" y="191" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10">Static + Dynamic</text>
+          <rect x="24" y="110" width="132" height="90" rx="0" fill="#FFFFFF" stroke="#0E0E0C" stroke-width="1.5" />
+          <text x="90" y="138" text-anchor="middle" fill="#0E0E0C" font-family="Archivo,sans-serif" font-size="13" font-weight="700">INGRESS WAVE</text>
+          <text x="90" y="158" text-anchor="middle" fill="#6E6A60" font-family="Martian Mono,monospace" font-size="10.5">2.5 → 16.9 req/s</text>
+          <text x="90" y="176" text-anchor="middle" fill="#B83300" font-family="Martian Mono,monospace" font-size="10">Malicious (-5 Rep)</text>
+          <text x="90" y="191" text-anchor="middle" fill="#1F6B45" font-family="Martian Mono,monospace" font-size="10">Static + Dynamic</text>
 
-          <g id="flow-waf" stroke="#f26457" stroke-width="2" fill="none">
+          <g id="flow-waf" stroke="#B83300" stroke-width="2" fill="none">
             <path d="M 156 155 L 222 155" marker-end="url(#arr-coral)" />
             <path d="M 286 114 L 286 58" stroke-dasharray="4 3" marker-end="url(#arr-coral)" />
-            <text x="286" y="42" text-anchor="middle" fill="#f26457" stroke="none" font-family="IBM Plex Mono,monospace" font-size="10">Blocked (-5 Rep neutralized)</text>
+            <text x="286" y="42" text-anchor="middle" fill="#B83300" stroke="none" font-family="Martian Mono,monospace" font-size="10">Blocked (-5 Rep neutralized)</text>
           </g>
 
-          <g id="flow-cdn" stroke="#3cd495" stroke-width="2" fill="none">
+          <g id="flow-cdn" stroke="#1F6B45" stroke-width="2" fill="none">
             <path d="M 346 132 C 385 132, 385 82, 430 82" marker-end="url(#arr-emerald)" />
             <path d="M 556 82 L 620 82" stroke-dasharray="4 3" marker-end="url(#arr-emerald)" />
-            <text x="630" y="86" fill="#3cd495" stroke="none" font-family="IBM Plex Mono,monospace" font-size="10">Static offloaded (200 OK)</text>
+            <text x="630" y="86" fill="#1F6B45" stroke="none" font-family="Martian Mono,monospace" font-size="10">Static offloaded (200 OK)</text>
           </g>
 
-          <g id="flow-alb" stroke="#f0b44c" stroke-width="2" fill="none">
+          <g id="flow-alb" stroke="#0E0E0C" stroke-width="2" fill="none">
             <path d="M 346 176 C 385 176, 385 215, 430 215" marker-end="url(#arr-amber)" />
           </g>
-          <g id="flow-compute" stroke="#f0b44c" stroke-width="2" fill="none">
+          <g id="flow-compute" stroke="#0E0E0C" stroke-width="2" fill="none">
             <path d="M 556 215 L 614 215" marker-end="url(#arr-amber)" />
           </g>
-          <g id="flow-nosql" stroke="#3cd495" stroke-width="2" fill="none">
+          <g id="flow-nosql" stroke="#1F6B45" stroke-width="2" fill="none">
             <path d="M 744 215 L 786 215" marker-end="url(#arr-emerald)" />
           </g>
 
           <g id="node-waf">
-            <rect x="226" y="114" width="120" height="82" rx="8" fill="#171c26" stroke="#f26457" stroke-width="2" />
-            <text x="286" y="138" text-anchor="middle" fill="#f26457" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">BUILD #1</text>
-            <text x="286" y="159" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">WAF</text>
-            <text x="286" y="179" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:waf</text>
+            <rect x="226" y="114" width="120" height="82" rx="0" fill="#F1EEE6" stroke="#B83300" stroke-width="2" />
+            <text x="286" y="138" text-anchor="middle" fill="#B83300" font-family="Martian Mono,monospace" font-size="10" font-weight="600">BUILD #1</text>
+            <text x="286" y="159" text-anchor="middle" fill="#0E0E0C" font-family="Archivo,sans-serif" font-size="15" font-weight="700">WAF</text>
+            <text x="286" y="179" text-anchor="middle" fill="#6E6A60" font-family="Martian Mono,monospace" font-size="10">place:waf</text>
           </g>
 
           <g id="node-cdn">
-            <rect x="434" y="46" width="122" height="72" rx="8" fill="#171c26" stroke="#3cd495" stroke-width="2" />
-            <text x="495" y="68" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">BUILD #2</text>
-            <text x="495" y="88" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">CDN</text>
-            <text x="495" y="106" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:cdn</text>
+            <rect x="434" y="46" width="122" height="72" rx="0" fill="#F1EEE6" stroke="#1F6B45" stroke-width="2" />
+            <text x="495" y="68" text-anchor="middle" fill="#1F6B45" font-family="Martian Mono,monospace" font-size="10" font-weight="600">BUILD #2</text>
+            <text x="495" y="88" text-anchor="middle" fill="#0E0E0C" font-family="Archivo,sans-serif" font-size="15" font-weight="700">CDN</text>
+            <text x="495" y="106" text-anchor="middle" fill="#6E6A60" font-family="Martian Mono,monospace" font-size="10">place:cdn</text>
           </g>
 
           <g id="node-alb">
-            <rect x="434" y="179" width="122" height="72" rx="8" fill="#171c26" stroke="#f0b44c" stroke-width="2" />
-            <text x="495" y="201" text-anchor="middle" fill="#f0b44c" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">BUILD #4</text>
-            <text x="495" y="221" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">ALB</text>
-            <text x="495" y="239" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:alb</text>
+            <rect x="434" y="179" width="122" height="72" rx="0" fill="#F1EEE6" stroke="#0E0E0C" stroke-width="2" />
+            <text x="495" y="201" text-anchor="middle" fill="#0E0E0C" font-family="Martian Mono,monospace" font-size="10" font-weight="600">BUILD #4</text>
+            <text x="495" y="221" text-anchor="middle" fill="#0E0E0C" font-family="Archivo,sans-serif" font-size="15" font-weight="700">ALB</text>
+            <text x="495" y="239" text-anchor="middle" fill="#6E6A60" font-family="Martian Mono,monospace" font-size="10">place:alb</text>
           </g>
 
           <g id="node-compute">
-            <rect x="618" y="179" width="126" height="72" rx="8" fill="#171c26" stroke="#f0b44c" stroke-width="2" />
-            <text x="681" y="201" text-anchor="middle" fill="#f0b44c" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">BUILD #5</text>
-            <text x="681" y="221" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">Compute</text>
-            <text x="681" y="239" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:compute</text>
+            <rect x="618" y="179" width="126" height="72" rx="0" fill="#F1EEE6" stroke="#0E0E0C" stroke-width="2" />
+            <text x="681" y="201" text-anchor="middle" fill="#0E0E0C" font-family="Martian Mono,monospace" font-size="10" font-weight="600">BUILD #5</text>
+            <text x="681" y="221" text-anchor="middle" fill="#0E0E0C" font-family="Archivo,sans-serif" font-size="15" font-weight="700">Compute</text>
+            <text x="681" y="239" text-anchor="middle" fill="#6E6A60" font-family="Martian Mono,monospace" font-size="10">place:compute</text>
           </g>
 
           <g id="node-nosql">
-            <rect x="790" y="179" width="108" height="72" rx="8" fill="#171c26" stroke="#3cd495" stroke-width="2" />
-            <text x="844" y="201" text-anchor="middle" fill="#3cd495" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600">BUILD #3</text>
-            <text x="844" y="221" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">NoSQL</text>
-            <text x="844" y="239" text-anchor="middle" fill="#a4b0c3" font-family="IBM Plex Mono,monospace" font-size="10">place:nosql</text>
+            <rect x="790" y="179" width="108" height="72" rx="0" fill="#F1EEE6" stroke="#1F6B45" stroke-width="2" />
+            <text x="844" y="201" text-anchor="middle" fill="#1F6B45" font-family="Martian Mono,monospace" font-size="10" font-weight="600">BUILD #3</text>
+            <text x="844" y="221" text-anchor="middle" fill="#0E0E0C" font-family="Archivo,sans-serif" font-size="15" font-weight="700">NoSQL</text>
+            <text x="844" y="239" text-anchor="middle" fill="#6E6A60" font-family="Martian Mono,monospace" font-size="10">place:nosql</text>
           </g>
         </svg>
 
@@ -160,7 +160,7 @@ import CaseLayout from '../../layouts/CaseLayout.astro';
         </div>
       </div>
 
-      <div class="panel" style="border-color:rgba(242,100,87,0.45);">
+      <div class="panel" style="border-color:var(--orange);">
         <div class="panel-head"><span>COLD-REPLAY DRIFT</span><span class="status-badge">INCONCLUSIVE</span></div>
         <div class="panel-body">
           <p class="muted" style="font-size:14px;margin-bottom:14px;">
