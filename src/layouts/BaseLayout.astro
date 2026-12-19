@@ -21,6 +21,14 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F1EEE6" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('mb-theme') === 'night') {
+          document.documentElement.dataset.theme = 'night';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#181816');
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,7 +60,12 @@ const {
               <a href="/play/splendor">Play Splendor</a>
             </div>
           </details>
-          <a href="/studios" class="nav-cta">Free feasibility check</a>
+          <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Night mode" data-theme-switch>
+            <span class="lg day" aria-hidden="true">Day</span>
+            <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+            <span class="lg night" aria-hidden="true">Night</span>
+          </button>
+          <a href="/studios" class="nav-cta" aria-label="Free feasibility check"><span class="cta-long">Free feasibility check</span><span class="cta-short">Free check</span></a>
         </nav>
       </div>
     </header>
@@ -73,5 +86,22 @@ const {
         </div>
       </div>
     </footer>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const sw = document.querySelector('[data-theme-switch]');
+        if (!sw) return;
+        const sync = () => sw.setAttribute('aria-checked', String(root.dataset.theme === 'night'));
+        sync();
+        sw.addEventListener('click', () => {
+          const night = root.dataset.theme !== 'night';
+          if (night) root.dataset.theme = 'night'; else delete root.dataset.theme;
+          meta?.setAttribute('content', night ? '#181816' : '#F1EEE6');
+          try { localStorage.setItem('mb-theme', night ? 'night' : 'day'); } catch {}
+          sync();
+        });
+      })();
+    </script>
   </body>
 </html>
