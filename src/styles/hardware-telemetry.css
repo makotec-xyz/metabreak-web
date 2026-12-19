@@ -693,6 +693,35 @@ footer.site-footer a:hover { color: var(--jet); text-decoration: underline; text
   details.proof summary { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
 
+/* ---------- Arena Lab teaser strip ---------- */
+.arena-strip {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 14px 18px; text-decoration: none; color: var(--jet);
+  background: var(--plate); border: 1.5px solid var(--line); box-shadow: var(--lift);
+  transition: background 0.15s, transform 0.12s;
+}
+.arena-strip:hover { background: var(--hover); transform: translate(-1px, -1px); }
+.arena-live { width: 30px; height: 20px; background: #0E0E0C; border: 1.5px solid var(--jet); position: relative; overflow: hidden; }
+.arena-live i { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px rgba(255,79,0,.25); animation: mb-arena 1.6s ease-in-out infinite alternate; }
+@keyframes mb-arena { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .arena-live i { animation: none; } }
+.arena-copy { font-family: var(--display); font-stretch: 112%; font-variation-settings: "wdth" 112; font-weight: 700; font-size: clamp(16px, 1.6vw, 20px); letter-spacing: -0.02em; line-height: 1.2; }
+.arena-go { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1.5px solid var(--orange); padding-bottom: 2px; white-space: nowrap; }
+@media (max-width: 720px) {
+  .arena-strip { grid-template-columns: auto minmax(0, 1fr); row-gap: 8px; }
+  .arena-copy { grid-column: 1 / -1; }
+  .arena-go { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* ---------- PufferLib credit ---------- */
+.puffer-credit {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 20px; align-items: center;
+  margin-top: 24px; padding: 16px 18px; border: 1px dashed var(--line); background: transparent;
+}
+.puffer-credit p { color: var(--ink-2); font-size: 15px; }
+.puffer-credit p a, .puffer-link { color: var(--jet); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--orange); }
+@media (max-width: 980px) { .puffer-credit { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+
 /* ---------- SVG diagrams: map baked light hexes onto theme tokens ---------- */
 svg.diagram [fill="#0E0E0C" i] { fill: var(--jet); }
 svg.diagram [stroke="#0E0E0C" i] { stroke: var(--jet); }

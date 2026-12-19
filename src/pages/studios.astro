@@ -58,6 +58,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
 
+      <div class="panel" style="margin-top:24px;" id="pufferlib">
+        <div class="panel-head">
+          <span>WHY PUFFERLIB</span>
+          <a class="link-action" href="https://github.com/PufferAI/PufferLib" target="_blank" rel="noopener">GITHUB ↗</a>
+        </div>
+        <div class="panel-body">
+          <div class="grid-3">
+            <div><div class="step-num">01</div><h3>Native C environments</h3><p class="muted" style="font-size:14px;">We port your rules into a PufferLib Ocean-style C environment, so the game steps millions of times without Python overhead.</p></div>
+            <div><div class="step-num">02</div><h3>Vectorized PPO on CPUs</h3><p class="muted" style="font-size:14px;">PufferLib's trainer runs thousands of games in parallel on ordinary CPUs. Multi-seed self-play leagues take hours, not GPU budgets.</p></div>
+            <div><div class="step-num">03</div><h3>Open source, credited</h3><p class="muted" style="font-size:14px;">PufferLib is built by PufferAI and the open-source community. Every studio eval we run stands on it.</p></div>
+          </div>
+        </div>
+      </div>
+
       <div class="disclosure-box" style="margin-top:24px;">
         <strong style="color:var(--ink);">Genre &amp; engine fit honesty:</strong>
         Published cases so far: a 4-player hex wargame (<a class="link-action" style="font-size:12px;" href="/cases/archia">ARCHIA</a>) and a 2-player engine-builder (<a class="link-action" style="font-size:12px;" href="/cases/splendor">Splendor</a>). Fixed-tick and real-time titles (auto-battlers, tactical/RTS micro, action roguelikes, tower defense) are scoped per game in the free feasibility check.

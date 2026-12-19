@@ -12,6 +12,7 @@
 - Evolve OSS Dogfood Case Study (Incremental Economy): https://metabreak.dev/cases/evolve
 - Live Playable 268 KiB INT8 Browser Bot (ARCHIA): https://metabreak.dev/play/archia
 - Interactive Splendor Replay (G10+PUCT vs MCTS-1024): https://metabreak.dev/play/splendor
+- Arena Lab (2,000-run in-browser league on a survivors-style action game; live CIs, win-probability model, deterministic replays): https://metabreak.dev/play/arena/
 - Machine-Readable Specs & Adapter Contract: https://metabreak.dev/agents
 
 ## Frozen Claim Manifests (JSON)
@@ -32,3 +33,6 @@
 ## Studio Intake API
 - `POST /api/assess` — JSON `{ kind: "feasibility" | "bot_waitlist", email, gameUrl?, genre?, players?, notes?, wantOfflineBot? }`
 - Genres: `deckbuilder | wargame | autobattler | tactical-rts | tower-defense | action-roguelike | tabletop | tcg`
+
+## Credits
+- Studio RL agents train on PufferLib (PufferAI), an open-source RL library with native C environments and a vectorized PPO trainer: https://github.com/PufferAI/PufferLib

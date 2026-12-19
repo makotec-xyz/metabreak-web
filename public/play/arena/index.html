@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metabreak Arena Lab: 2,000 bots break an action game, live in your browser</title>
+<meta name="description" content="A survivors-style action game, played 2,000 times across your CPU cores. Metabreak finds the overtuned build, the trap pick and the difficulty wall, trains a win-probability model, and replays the key runs with live odds.">
+<meta name="theme-color" content="#181816">
+<meta property="og:title" content="Watch 2,000 bots break an action game, live in your browser">
+<meta property="og:description" content="Metabreak Arena Lab: a survivors-style game played 2,000 times on your CPU. It finds the overtuned build, the trap pick and the difficulty wall, then replays the key runs with live win odds.">
+<meta property="og:url" content="https://metabreak.dev/play/arena/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23181816'/%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%23ECE8DD' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23FF4F00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk:#181816; --plate:#201F1C; --surface-2:#262522; --recess:#0F0F0D;
+  --jet:#ECE8DD; --ink-2:#C9C4B8; --muted:#A8A397; --dim:#969185;
+  --hair:#3A3935; --line:#8C877B; --orange:#FF4F00; --orange-ink:#FF8A4C; --green:#6FCF97;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif; --mono:"Martian Mono",ui-monospace,Menlo,monospace;
+  --lift:6px 6px 0 #000;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--chalk);color:var(--jet);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background-image:linear-gradient(to right,rgba(236,232,221,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(236,232,221,.04) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+h1,h2,h3,.disp{font-family:var(--display);font-stretch:112%;font-variation-settings:"wdth" 112;letter-spacing:-.035em}
+.label{font:500 10.5px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.label b{color:var(--jet);font-weight:700}
+.label .o{color:var(--orange-ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border:1.5px solid var(--line);border-radius:2px;color:var(--ink-2)}
+.chip.hot{border-color:var(--orange);color:var(--orange-ink)}
+.chip.ok{border-color:var(--green);color:var(--green)}
+
+/* header */
+.bar{position:sticky;top:0;z-index:20;background:rgba(24,24,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:54px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mk{width:22px;height:22px;border:2px solid var(--jet);position:relative}
+.brand .mk::after{content:"";position:absolute;inset:4px;background:var(--orange)}
+.brand .w{font:700 17px/1 var(--display);font-stretch:112%;letter-spacing:-.02em}
+.brand .m{font:500 10px/1 var(--mono);letter-spacing:.12em;color:var(--dim);padding:4px 6px;border:1px solid var(--hair)}
+.bar .sp{flex:1}
+.bar nav{display:flex;gap:20px}
+.bar nav a{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-2)}
+.bar nav a:hover{color:var(--jet)}
+.key{appearance:none;display:inline-flex;align-items:center;gap:10px;justify-content:center;border:1.5px solid var(--jet);border-radius:3px;background:var(--plate);color:var(--jet);font:600 14px/1.1 var(--body);padding:12px 16px 11px;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--jet);transition:transform .08s,box-shadow .08s,background .15s}
+.key:hover{background:#2A2925}
+.key:active{transform:translateY(3px);box-shadow:0 0 0 var(--jet)}
+.key.pri{background:var(--jet);color:var(--chalk);box-shadow:0 3px 0 var(--orange)}
+.key.pri::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(255,79,0,.22)}
+.key.pri:hover{background:#fff}
+.key.sm{font-size:12px;padding:8px 11px 7px}
+
+/* hero */
+.hero{padding:clamp(28px,4vw,52px) 0 clamp(36px,4vw,56px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.tag{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.tag .rule{flex:1;height:1px;background:var(--line)}
+h1{font-weight:700;font-size:clamp(38px,4.6vw,66px);line-height:.96;margin-bottom:20px;text-wrap:balance}
+h1 .pip{display:inline-block;width:.2em;height:.2em;background:var(--orange);margin-left:.04em}
+.sub{font-size:clamp(16px,1.3vw,18.5px);color:var(--ink-2);max-width:36em;margin-bottom:26px}
+.sub b{color:var(--jet);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--line);background:var(--plate);box-shadow:var(--lift)}
+.stats>div{padding:14px 14px 12px;min-width:0}
+.stats>div+div{border-left:1px solid var(--hair)}
+.stats .v{font:500 clamp(20px,2.2vw,30px)/1.05 var(--mono);letter-spacing:-.05em;margin-top:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats .v small{font-size:.5em;letter-spacing:0;color:var(--dim)}
+.prog{grid-column:1/-1;border-top:1px solid var(--hair);padding:10px 14px;display:flex;align-items:center;gap:12px}
+.prog .track{flex:1;height:8px;border:1px solid var(--line);background:var(--recess);position:relative}
+.prog .track i{position:absolute;inset:0 auto 0 0;background:var(--orange);width:0}
+.prog .label{white-space:nowrap}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--line);background:#000;box-shadow:var(--lift)}
+.lanes-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--plate);border-bottom:1px solid var(--line)}
+.lane{position:relative;aspect-ratio:16/10;border-right:1px solid #1d1c1a;border-bottom:1px solid #1d1c1a}
+.lane:nth-child(3n+1){border-right:0}
+.lane canvas{width:100%;height:100%;display:block}
+.lane-lab{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:6px;padding:5px 7px;font:500 9px/1 var(--mono);letter-spacing:.06em;color:var(--ink-2);background:linear-gradient(to top,rgba(0,0,0,.85),transparent)}
+.lane-lab .hot{color:var(--orange-ink)}
+
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 12px;background:var(--plate);border-top:1px solid var(--line);font:500 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px}
+.lg-bat{background:#C9C4B8;transform:rotate(45deg) scale(.75)}
+.lg-run{width:0!important;height:0!important;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid var(--orange)}
+.lg-brute{background:#8C877B}
+.lg-boss{background:#2A2925;border:2px solid var(--orange);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.lg-orb{background:var(--orange);border-radius:50%;box-shadow:0 0 0 3px rgba(255,79,0,.25)}
+.lg-nova{border:2px solid var(--green);border-radius:50%}
+.lg-gem{background:var(--green);transform:scale(.6)}
+.lg-ray{height:2px!important;width:14px!important;background:var(--orange)}
+
+/* sections */
+.sec{padding:clamp(48px,6vw,88px) 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:baseline;margin-bottom:clamp(24px,3vw,40px)}
+.sh h2{font-weight:700;font-size:clamp(28px,3.2vw,46px);line-height:1.02;max-width:22em;text-wrap:balance}
+.sh p{grid-column:2;color:var(--muted);max-width:60ch;margin-top:-10px}
+
+/* findings */
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);background:var(--plate);box-shadow:var(--lift)}
+.find{padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.find+.find{border-left:1px solid var(--line)}
+.find .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.find .nm{font:700 22px/1.1 var(--display);font-stretch:112%;letter-spacing:-.02em}
+.find .big{font:500 clamp(38px,3.8vw,54px)/1 var(--mono);letter-spacing:-.06em;white-space:nowrap}
+.find .big.hot{color:var(--orange-ink)}
+.find p{color:var(--ink-2);font-size:15px}
+.find p b{color:var(--jet)}
+.find .ci{font:400 10px/1.4 var(--mono);color:var(--dim);letter-spacing:.04em}
+.scale{position:relative;height:30px;margin:6px 0 2px;border-bottom:1.5px solid var(--jet);background:repeating-linear-gradient(to right,var(--jet) 0 1px,transparent 1px 10%) bottom/100% 8px no-repeat,repeating-linear-gradient(to right,var(--hair) 0 1px,transparent 1px 2%) bottom/100% 4px no-repeat}
+.scale .par{position:absolute;bottom:0;height:24px;border-left:1.5px dashed var(--dim)}
+.scale .ndl{position:absolute;bottom:-1.5px;width:3px;height:30px;background:var(--orange);transform:translateX(-1.5px);box-shadow:0 0 8px rgba(255,79,0,.45);transition:left .25s}
+.scale .ndl::before{content:"";position:absolute;top:-6px;left:-4px;border:5.5px solid transparent;border-top:7px solid var(--orange)}
+.axis{display:flex;justify-content:space-between;font:400 9px/1 var(--mono);color:var(--dim)}
+.hist{width:100%;height:84px;display:block}
+.find .wr-row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);padding-top:10px;margin-top:auto}
+
+/* theatre */
+.theatre{border:1.5px solid var(--line);background:var(--plate);box-shadow:var(--lift)}
+.th-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rp-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.rp-tab{appearance:none;background:transparent;border:0;color:var(--ink-2);text-align:left;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--hair);box-shadow:inset 0 -3px 0 transparent}
+.rp-tab:last-child{border-right:0}
+.rp-tab b{font:700 15px/1.2 var(--display);font-stretch:112%;letter-spacing:-.02em;color:var(--jet)}
+.rp-tab span{font:500 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.rp-tab:hover{background:#2A2925}
+.rp-tab.on{background:var(--recess);box-shadow:inset 0 -3px 0 var(--orange)}
+.stage{display:grid;grid-template-columns:64px minmax(0,1fr) 300px;min-height:0}
+.evbar{border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:8px;background:var(--recess)}
+.evbar .label{font-size:9px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.evtrack{flex:1;width:22px;border:1.5px solid var(--jet);position:relative;background:#000}
+.evtrack::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;border-top:1.5px dashed var(--dim)}
+#ev-fill{position:absolute;left:0;right:0;bottom:0;background:var(--jet);transition:height .12s linear}
+#ev-num{font:500 15px/1 var(--mono);letter-spacing:-.04em;color:var(--jet)}
+.screen{position:relative;background:#000;padding:8px;min-width:0}
+.screen canvas{width:100%;aspect-ratio:16/9;display:block}
+.hud{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--jet)}
+.hud .l{display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.55);padding:7px 9px;border:1px solid #2b2a27}
+.hud .t{font-size:16px;letter-spacing:-.02em}
+.hpbar{width:110px;height:7px;border:1px solid var(--jet);position:relative}
+.hpbar i{position:absolute;inset:0 auto 0 0;background:var(--orange)}
+.hud .r{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:50%}
+.chipb{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.6);border:1px solid #3a3935;padding:4px 5px;font-size:9.5px}
+.chipb i{font-style:normal;color:var(--dim)}
+.chipb.hot{border-color:var(--orange);color:var(--orange-ink)}
+.hud-end{position:absolute;left:0;right:0;top:44%;text-align:center;font:800 clamp(28px,4vw,52px)/1 var(--display);font-stretch:125%;letter-spacing:.04em;color:var(--jet);text-shadow:0 2px 0 #000;pointer-events:none}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.side-blk{padding:14px;border-bottom:1px solid var(--hair)}
+.side-blk h3{font-size:19px;font-weight:700;line-height:1.1;margin:6px 0}
+.side-blk p{color:var(--ink-2);font-size:14px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2)}
+.mono.bad{color:var(--orange-ink)}
+.swings{list-style:none}
+.swings li button{appearance:none;width:100%;background:transparent;border:0;border-top:1px solid var(--hair);color:var(--jet);display:grid;grid-template-columns:40px 48px 1fr;gap:8px;align-items:center;padding:9px 14px;text-align:left;cursor:pointer;font:400 13px/1.3 var(--body)}
+.swings li:first-child button{border-top:0}
+.swings li button:hover{background:#2A2925}
+.swings .t{font:500 11px/1 var(--mono);color:var(--dim)}
+.swings .d{font:600 12px/1 var(--mono)}
+.swings .d.neg{color:var(--orange-ink)}
+.swings .d.pos{color:var(--green)}
+.swings .none{padding:10px 14px;color:var(--dim);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.seg{display:inline-flex;border:1.5px solid var(--line)}
+.seg button{appearance:none;background:transparent;border:0;color:var(--ink-2);font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--hair)}
+.seg button.on{background:var(--jet);color:var(--chalk)}
+.sparkwrap{border-top:1px solid var(--line);padding:10px 14px 12px;background:var(--recess)}
+#rp-spark{width:100%;height:92px;display:block;cursor:pointer}
+.spark-head{display:flex;justify-content:space-between;margin-bottom:6px}
+
+/* under the hood */
+.hood{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
+.panel{border:1.5px solid var(--line);background:var(--plate);box-shadow:var(--lift);min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.pb{padding:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-top:1px solid var(--hair);text-align:left;vertical-align:middle}
+thead th{font:500 9.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-top:0}
+tbody th{font-weight:600}
+td.num{font:500 12px/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+td.pos{color:var(--green)} td.neg{color:var(--orange-ink)}
+td.ci{width:28%}
+.ci-track{position:relative;height:12px}
+.ci-track .zero{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px dashed var(--dim)}
+.ci-track .bar{position:absolute;top:4px;height:4px;background:var(--line)}
+.ci-track .dot{position:absolute;top:1px;width:10px;height:10px;margin-left:-5px;background:var(--jet);border-radius:50%}
+.v{font:600 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.v.hot{color:var(--orange-ink)} .v.trap{color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 14px;font:500 11.5px/1.3 var(--mono)}
+.kv span{color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.kv b{font-weight:500;text-align:right}
+#m-cal{width:100%;aspect-ratio:1/1;max-height:220px;display:block;border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);margin:12px 0 4px}
+.wrow{display:grid;grid-template-columns:82px 1fr 52px;gap:8px;align-items:center;font:500 10.5px/1 var(--mono);padding:4px 0}
+.wrow span{color:var(--dim)}
+.wrow b{font-weight:500;text-align:right}
+.wtrack{position:relative;height:8px;border-left:0}
+.wtrack::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--line)}
+.wtrack i{position:absolute;top:0;bottom:0}
+.wtrack i.p{background:var(--green)} .wtrack i.n{background:var(--orange)}
+.method{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--line);background:var(--plate)}
+.method>div{padding:16px;min-width:0}
+.method>div+div{border-left:1px solid var(--hair)}
+.method h3{font-size:16px;margin:8px 0 6px}
+.method p{color:var(--ink-2);font-size:13.5px}
+
+/* cta */
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.cta h2{font-weight:700;font-size:clamp(32px,4vw,58px);line-height:.98;margin-top:12px}
+.cta p{color:var(--ink-2);font-size:16px;margin-bottom:16px}
+footer{border-top:1px solid var(--line);padding:20px 0 28px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{text-decoration:none}
+
+body:not(.league-done) .needs-model{opacity:.35;pointer-events:none}
+body:not(.league-done) .theatre .stage{filter:saturate(.5)}
+
+@media (max-width:1100px){
+  .stage{grid-template-columns:52px minmax(0,1fr)}
+  .side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+  .hood{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .hero-grid,.cta{grid-template-columns:minmax(0,1fr)}
+  .finds{grid-template-columns:minmax(0,1fr)}
+  .find+.find{border-left:0;border-top:1px solid var(--line)}
+  .sh{grid-template-columns:minmax(0,1fr);gap:10px}
+  .sh p{grid-column:1;margin-top:0}
+  .method{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .method>div:nth-child(3){border-left:0}
+  .method>div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .bar nav{display:none}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats>div:nth-child(3){border-left:0}
+  .stats>div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .lanes{grid-template-columns:repeat(2,1fr)}
+  .lane:nth-child(n+6){display:none}
+  .lane:nth-child(3n+1){border-right:1px solid #1d1c1a}
+  .lane:nth-child(2n+1){border-right:0}
+  .rp-pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rp-tab:nth-child(2){border-right:0}
+  .rp-tab:nth-child(n+3){border-top:1px solid var(--hair)}
+  .stage{grid-template-columns:40px minmax(0,1fr)}
+  .evtrack{width:16px}
+  .hud{left:12px;right:12px;top:12px}
+  .hud .r{display:none}
+  .hud .l{gap:8px;font-size:9px;padding:5px 7px}
+  .hud .t{font-size:13px}
+  .hud .hide-sm{display:none}
+  .hpbar{width:64px}
+  td.ci,thead th:nth-child(6){display:none}
+  table{font-size:13px}
+  .method{grid-template-columns:minmax(0,1fr)}
+  .method>div+div{border-left:0;border-top:1px solid var(--hair)}
+  .key{width:100%}
+  .brand .m{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mk" aria-hidden="true"></span><span class="w">metabreak</span><span class="m">ARENA LAB</span></a>
+    <span class="sp"></span>
+    <nav aria-label="Sections"><a href="#findings">Findings</a><a href="#replay">Replay</a><a href="#hood">Under the hood</a></nav>
+    <a class="key pri sm" href="/studios">Test your game</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag"><span class="label"><b>01</b> / Live in your browser</span><span class="rule"></span><span class="label">No server · real sim</span></div>
+      <h1>Watch <span id="hero-n">2,000</span> bots break an action game<span class="pip" aria-hidden="true"></span></h1>
+      <p class="sub"><b>Arena</b> is a survivors-style game we wrote for this demo. Right now your CPU is playing it <b id="hero-n2">2,000</b> times. Metabreak finds the <b>overtuned build</b>, the <b>trap pick</b> and the <b>difficulty wall</b>, then trains a win-probability model and replays the key runs with live odds.</p>
+      <div class="stats" aria-live="polite">
+        <div><div class="label">Runs of <span id="st-total">2,000</span></div><div class="v"><span id="st-runs">0</span></div></div>
+        <div><div class="label">Gameplay simulated</div><div class="v"><span id="st-hours">0.0</span><small> h</small></div></div>
+        <div><div class="label">Faster than real time</div><div class="v" id="st-speed">—</div></div>
+        <div><div class="label">Runs / sec · <span id="st-workers">–</span> cores</div><div class="v" id="st-rate">—</div></div>
+        <div class="prog"><div class="track"><i id="st-bar"></i></div><span class="label" id="st-phase">starting…</span></div>
+      </div>
+      <div class="acts">
+        <a class="key pri" href="#replay">Jump to replay</a>
+        <button type="button" class="key" data-copy-mcp><span class="lbl">Copy MCP for Claude / Cursor</span></button>
+      </div>
+    </div>
+    <div class="lanes" data-view="lanes">
+      <div class="lanes-head"><span class="label"><b>Live lanes</b> · 6 of the bots, 4× speed</span><span class="chip hot">Real sims</span></div>
+      <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
+      <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
+      <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
+      <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
+      <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
+      <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
+      <div class="legend">
+        <span><i class="lg-bat"></i>Bat</span><span><i class="lg-run"></i>Runner</span><span><i class="lg-brute"></i>Brute</span><span><i class="lg-boss"></i>Boss</span>
+        <span><i class="lg-orb"></i>Orbit</span><span><i class="lg-nova"></i>Nova</span><span><i class="lg-gem"></i>XP</span><span><i class="lg-ray"></i>Bot intent</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="findings">
+  <div class="wrap">
+    <div class="sh"><span class="label"><b>02</b> / What the league found</span><h2>Three balance problems, measured while you read this.</h2><p>Every bot picks upgrades blind, uniformly from the three it's offered. So we can compare runs that took an upgrade at its first offer against runs that passed on it. Numbers update live as runs finish.</p></div>
+    <div class="finds">
+      <div class="find">
+        <div class="top"><span class="label">Most overtuned upgrade</span><span class="chip hot" id="f-dom-chip">Leading</span></div>
+        <div class="nm" id="f-dom-name">…</div>
+        <div class="big hot" id="f-dom-big">—</div>
+        <div class="scale" id="f-dom-g"><span class="par" style="left:50%"></span><span class="ndl" style="left:50%"></span></div>
+        <div class="axis"><span>0%</span><span>dashed = passed · needle = took</span><span>100%</span></div>
+        <p id="f-dom-sub">Waiting for runs…</p>
+        <div class="ci" id="f-dom-ci"></div>
+      </div>
+      <div class="find">
+        <div class="top"><span class="label">Trap pick</span><span class="chip hot" id="f-trap-chip">Weakest</span></div>
+        <div class="nm" id="f-trap-name">…</div>
+        <div class="big" id="f-trap-big">—</div>
+        <div class="scale" id="f-trap-g"><span class="par" style="left:50%"></span><span class="ndl" style="left:50%"></span></div>
+        <div class="axis"><span>0%</span><span>dashed = passed · needle = took</span><span>100%</span></div>
+        <p id="f-trap-sub">Waiting for runs…</p>
+        <div class="ci" id="f-trap-ci"></div>
+      </div>
+      <div class="find">
+        <div class="top"><span class="label">Difficulty wall</span><span class="chip hot">Death spike</span></div>
+        <div class="nm" id="f-wall-name">…</div>
+        <div class="big hot" id="f-wall-big">—</div>
+        <canvas class="hist" id="f-wall-h" aria-label="Deaths per 10 seconds"></canvas>
+        <p id="f-wall-sub">Waiting for runs…</p>
+        <div class="wr-row"><span class="label">Overall survival</span><span><b class="disp" id="f-wr" style="font-size:20px">—</b> <span class="ci" id="f-wr-ci" style="font:400 10px var(--mono);color:var(--dim)"></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="replay">
+  <div class="wrap">
+    <div class="sh"><span class="label"><b>03</b> / Replay with live odds</span><h2>Every run is reproducible. Scrub one and watch the odds move.</h2><p>Each replay is re-simulated from its seed on your machine, and we check the final state hash against the bot's run. The bar on the left is the model's win probability at that moment, like a chess engine's eval bar.</p></div>
+    <div class="theatre" data-view="theatre">
+      <div class="rp-pick needs-model" id="rp-pick"><button type="button" class="rp-tab on"><b>Training the model…</b><span>replays unlock when the league finishes</span></button></div>
+      <div class="stage">
+        <div class="evbar"><span id="ev-num">50%</span><div class="evtrack"><i id="ev-fill" style="height:50%"></i></div><span class="label">P(win)</span></div>
+        <div class="screen">
+          <canvas id="rp-canvas" aria-label="Replay of a bot run"></canvas>
+          <div class="hud">
+            <div class="l"><span class="t" id="hud-t">0:00</span><span class="hide-sm">HP</span><span class="hpbar"><i id="hud-hp" style="width:100%"></i></span><span id="hud-hpn" class="hide-sm">100/100</span><span>LV <b id="hud-lv">1</b></span><span class="hide-sm">KO <b id="hud-k">0</b></span><span class="hide-sm">ON SCREEN <b id="hud-n">0</b></span></div>
+            <div class="r" id="hud-build"></div>
+          </div>
+          <div class="hud-end" id="hud-end"></div>
+        </div>
+        <div class="side">
+          <div class="side-blk"><span class="label">Now playing</span><h3 id="rp-title">—</h3><p id="rp-blurb"></p></div>
+          <div class="side-blk"><div class="kv"><span>Outcome</span><b id="rp-outcome">—</b><span>Seed</span><b id="rp-seed">—</b><span>Replay hash</span><b id="rp-hash" class="mono">—</b></div></div>
+          <div class="side-blk" style="padding-bottom:6px"><span class="label">Biggest swings · click to jump</span></div>
+          <ul class="swings" id="rp-swings"></ul>
+        </div>
+      </div>
+      <div class="sparkwrap">
+        <div class="spark-head"><span class="label"><b>Win probability</b> over the run · click to scrub</span><span class="label">0:00 → 5:00</span></div>
+        <canvas id="rp-spark" aria-label="Win probability over time"></canvas>
+      </div>
+      <div class="controls">
+        <button type="button" class="key sm" id="rp-play">Pause</button>
+        <div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1">1×</button><button type="button" data-speed="2" class="on">2×</button><button type="button" data-speed="4">4×</button><button type="button" data-speed="8">8×</button></div>
+        <div class="seg" role="group" aria-label="Overlays"><button type="button" data-ov="intent" class="on" aria-pressed="true">Bot intent</button><button type="button" data-ov="danger" aria-pressed="false">Danger field</button><button type="button" data-ov="boxes" aria-pressed="false">Hitboxes</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hood">
+  <div class="wrap">
+    <div class="sh"><span class="label"><b>04</b> / Under the hood</span><h2>The full balance sheet, the model, and the proof it's deterministic.</h2></div>
+    <div class="hood">
+      <div class="panel">
+        <div class="ph"><span class="label"><b>Upgrade effects</b> · took at first offer vs passed</span><span class="label">Newcombe 95% CI</span></div>
+        <div class="pb" style="overflow-x:auto">
+          <table><thead><tr><th>Upgrade</th><th style="text-align:right">Took n</th><th style="text-align:right">Win if took</th><th style="text-align:right">Win if passed</th><th style="text-align:right">Δ pp</th><th>Effect ±30 pp</th><th>Verdict</th></tr></thead><tbody id="t-upg"></tbody></table>
+        </div>
+      </div>
+      <div class="panel needs-model">
+        <div class="ph"><span class="label"><b>Win-probability model</b></span><span class="chip ok" id="d-det-chip">Checking</span></div>
+        <div class="pb">
+          <div class="kv">
+            <span>Model</span><b>logistic · 14 features</b>
+            <span>Train snapshots</span><b id="m-ntrain">—</b>
+            <span>Held-out snapshots</span><b id="m-ntest">—</b>
+            <span>Brier score (held out)</span><b id="m-brier">—</b>
+            <span>Skill vs base rate</span><b id="m-skill">—</b>
+            <span>Trained in</span><b id="m-ms">—</b>
+            <span>Determinism re-sims</span><b id="d-det">—</b>
+          </div>
+          <canvas id="m-cal" aria-label="Calibration curve"></canvas>
+          <div class="axis" style="margin-bottom:12px"><span>predicted 0%</span><span>calibration (dashed = perfect)</span><span>100%</span></div>
+          <span class="label">Strongest weights</span>
+          <div id="m-weights" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="method">
+      <div><span class="label"><b>A</b> · Deterministic sim</span><h3>Seeded, fixed 30 Hz tick</h3><p>No wall-clock time or Math.random in the game loop. A run is just its seed, so any death replays bit-exactly.</p></div>
+      <div><span class="label"><b>B</b> · Parallel league</span><h3>Web Workers on every core</h3><p>Runs stream back as they finish, and every chart on this page updates from the live results.</p></div>
+      <div><span class="label"><b>C</b> · Causal-ish picks</span><h3>Blind upgrade policy</h3><p>Bots pick uniformly from what they're offered, so "took vs passed at first offer" is a clean comparison, not survivorship bias.</p></div>
+      <div><span class="label"><b>D</b> · Win model</span><h3>Trained in your tab</h3><p>Logistic regression with Adam, trained on about 90k snapshots and scored with Brier on held-out runs. It powers the eval bar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cta">
+    <div><span class="label"><b>05</b> / <span class="o">Point it at your game</span></span><h2>Your game has a <span id="cta-wall">2:10</span> wall too. Let's find it before your players do.</h2></div>
+    <div>
+      <p>Arena is a toy we built in an afternoon, and its bots use a simple scripted policy. On real games the same loop runs through a small adapter (reset, step, observe). For studio evals we train real self-play agents with <a href="https://github.com/PufferAI/PufferLib" target="_blank" rel="noopener" style="color:var(--orange-ink)">PufferLib</a>.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="key pri" href="/studios">Free feasibility check</a>
+        <button type="button" class="key" data-copy-mcp><span class="lbl">Copy MCP config</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="label">Built by <b>Makotec</b> · <a href="/">metabreak.dev</a> · studio agents train on <a href="https://github.com/PufferAI/PufferLib" target="_blank" rel="noopener">PufferLib</a></span><span class="label">Arena Lab · all numbers computed live in this tab</span></div></footer>
+
+<script id="sim-src">
+/* METABREAK ARENA — deterministic survivors-like simulation.
+   Shared verbatim by the headless league workers and the replay renderer.
+   No Math.random anywhere: all randomness flows from s.rs (mulberry32 state)
+   so any run is bit-exact reproducible from its seed. */
+'use strict';
+
+const CFG = {
+  DT: 1 / 30,
+  DURATION: 300,       // seconds to survive
+  HALF: 1400,          // arena half-size (px)
+  SPAWN_R: 540,        // spawn ring radius around player
+  CAP: 320,            // max live enemies
+  CELL: 64,
+  WALL_T: 128,         // "the wall": runner surge start (s)
+  WALL_LEN: 26,
+  BOSS_T: 240,
+  SNAP_EVERY: 30       // ticks between feature snapshots (1 s)
+};
+const GRID_N = Math.ceil((CFG.HALF * 2) / CFG.CELL) + 1;
+
+const ENEMY = {
+  bat:    { hp: 9,    spd: 72,  dmg: 9,  r: 7,  xp: 1 },
+  brute:  { hp: 46,   spd: 56,  dmg: 22, r: 13, xp: 4 },
+  runner: { hp: 14,   spd: 112, dmg: 11, r: 7,  xp: 2 },
+  boss:   { hp: 2400, spd: 37,  dmg: 50, r: 28, xp: 60 }
+};
+const ETYPE = ['bat', 'brute', 'runner', 'boss'];
+
+const UPG = ['bolt', 'whip', 'orbit', 'nova', 'swift', 'vigor', 'magnet', 'haste', 'might'];
+const UPG_LABEL = {
+  bolt: 'Bolt', whip: 'Whip', orbit: 'Orbit', nova: 'Nova',
+  swift: 'Swift', vigor: 'Vigor', magnet: 'Magnet', haste: 'Haste', might: 'Might'
+};
+const MAXL = 5;
+
+function rnd(s) {
+  let a = (s.rs = (s.rs + 0x6D2B79F5) | 0);
+  let t = Math.imul(a ^ (a >>> 15), 1 | a);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+function xpFor(l) { return Math.floor(4 + 2.3 * Math.pow(l, 1.22)); }
+
+function newRun(seed) {
+  const s = {
+    seed, rs: seed | 0, t: 0, tick: 0,
+    px: 0, py: 0, fx: 1, fy: 0, mdx: 1, mdy: 0,
+    hp: 100, maxhp: 100, lvl: 1, xp: 0, xpNext: xpFor(1),
+    up: { bolt: 1, whip: 0, orbit: 0, nova: 0, swift: 0, vigor: 0, magnet: 0, haste: 0, might: 0 },
+    en: [], shots: [], gems: [],
+    cdBolt: 0.5, cdWhip: 0.8, cdNova: 0.5, orbA: 0,
+    spawnAcc: 0, bossDone: false, kills: 0, dmgTaken: 0,
+    dead: false, won: false, over: false,
+    events: [], picks: [], offered: {}, snaps: [],
+    fxWhip: 0, fxNova: 0, hitFlash: 0,
+    // bot personality (sampled from the run's own RNG)
+    wThreat: 0, wGem: 0, wMom: 0,
+    intent: null
+  };
+  s.wThreat = 0.8 + rnd(s) * 0.6;
+  s.wGem = 0.35 + rnd(s) * 0.6;
+  s.wMom = 0.15 + rnd(s) * 0.3;
+  s.events.push({ t: 0, k: 'start' });
+  return s;
+}
+
+/* ---------- spatial grid (linked lists in typed arrays) ---------- */
+const G = { head: new Int32Array(GRID_N * GRID_N), next: new Int32Array(CFG.CAP + 64) };
+function cellOf(x) { let c = Math.floor((x + CFG.HALF) / CFG.CELL); return c < 0 ? 0 : c >= GRID_N ? GRID_N - 1 : c; }
+function gridBuild(s) {
+  G.head.fill(-1);
+  const en = s.en;
+  if (G.next.length < en.length) G.next = new Int32Array(en.length + 64);
+  for (let i = 0; i < en.length; i++) {
+    const c = cellOf(en[i].y) * GRID_N + cellOf(en[i].x);
+    G.next[i] = G.head[c];
+    G.head[c] = i;
+  }
+}
+const NB = { idx: new Int32Array(4096), n: 0 };
+function near(s, x, y, r) {
+  const c0x = cellOf(x - r), c1x = cellOf(x + r), c0y = cellOf(y - r), c1y = cellOf(y + r);
+  let n = 0;
+  for (let cy = c0y; cy <= c1y; cy++) {
+    for (let cx = c0x; cx <= c1x; cx++) {
+      for (let i = G.head[cy * GRID_N + cx]; i !== -1; i = G.next[i]) NB.idx[n++] = i;
+    }
+  }
+  NB.n = n;
+  return n;
+}
+function forNear(s, x, y, r, fn) {
+  const c0x = cellOf(x - r), c1x = cellOf(x + r), c0y = cellOf(y - r), c1y = cellOf(y + r);
+  const en = s.en;
+  for (let cy = c0y; cy <= c1y; cy++) {
+    for (let cx = c0x; cx <= c1x; cx++) {
+      for (let i = G.head[cy * GRID_N + cx]; i !== -1; i = G.next[i]) fn(en[i], i);
+    }
+  }
+}
+
+/* ---------- bot policy: 16-ray danger scan, re-planned at 10 Hz ---------- */
+const RAYS = 16;
+const RAY_DX = [], RAY_DY = [];
+for (let i = 0; i < RAYS; i++) { RAY_DX.push(Math.cos((i / RAYS) * Math.PI * 2)); RAY_DY.push(Math.sin((i / RAYS) * Math.PI * 2)); }
+
+function dangerAt(s, qx, qy) {
+  let d = 0;
+  const n = near(s, qx, qy, 150), en = s.en;
+  for (let k = 0; k < n; k++) {
+    const e = en[NB.idx[k]];
+    const dx = e.x - qx, dy = e.y - qy, d2 = dx * dx + dy * dy;
+    if (d2 < 22500) { const f = 1 - Math.sqrt(d2) / 150; d += e.dmg * f * f; }
+  }
+  return d;
+}
+
+function plan(s) {
+  // nearest gem (cheap linear scan; gems are capped)
+  let gx = 0, gy = 0, gd = 1e9;
+  for (let i = 0; i < s.gems.length; i++) {
+    const g = s.gems[i];
+    const dx = g.x - s.px, dy = g.y - s.py, d = dx * dx + dy * dy;
+    if (d < gd) { gd = d; gx = dx; gy = dy; }
+  }
+  gd = Math.sqrt(gd);
+  const gemOn = gd < 320;
+  if (gemOn) { gx /= gd || 1; gy /= gd || 1; }
+  const scores = new Float32Array(RAYS);
+  let best = 0, bestS = -1e9;
+  const here = dangerAt(s, s.px, s.py);
+  for (let i = 0; i < RAYS; i++) {
+    const qx = s.px + RAY_DX[i] * 46, qy = s.py + RAY_DY[i] * 46;
+    let sc = -dangerAt(s, qx, qy) * s.wThreat * 0.06;
+    const edge = Math.max(Math.abs(qx), Math.abs(qy)) - (CFG.HALF - 220);
+    if (edge > 0) sc -= edge * 0.05;
+    if (gemOn) sc += (RAY_DX[i] * gx + RAY_DY[i] * gy) * s.wGem * (here < 8 ? 1.6 : 0.5);
+    sc += (RAY_DX[i] * s.mdx + RAY_DY[i] * s.mdy) * s.wMom;
+    scores[i] = sc;
+    if (sc > bestS) { bestS = sc; best = i; }
+  }
+  s.mdx = RAY_DX[best]; s.mdy = RAY_DY[best];
+  s.intent = scores;
+  s.intentBest = best;
+}
+
+/* ---------- upgrades ---------- */
+function offers(s) {
+  const pool = UPG.filter((k) => s.up[k] < MAXL);
+  const out = [];
+  while (out.length < 3 && pool.length) {
+    const i = Math.floor(rnd(s) * pool.length);
+    out.push(pool[i]);
+    pool.splice(i, 1);
+  }
+  return out;
+}
+function applyUpg(s, k) {
+  s.up[k]++;
+  if (k === 'vigor') { s.maxhp += 20; s.hp = Math.min(s.maxhp, s.hp + 35); }
+}
+const might = (s) => 1 + 0.1 * s.up.might;
+const haste = (s) => Math.pow(0.92, s.up.haste);
+
+function hurt(s, e, dmg) {
+  e.hp -= dmg;
+  e.flash = 0.08;
+}
+
+/* ---------- one simulation tick ---------- */
+function step(s) {
+  if (s.over) return;
+  const DT = CFG.DT;
+  s.t += DT; s.tick++;
+  const t = s.t;
+
+  // spawn director
+  let rate = 0.95 + 0.028 * t;
+  const inWall = t >= CFG.WALL_T && t < CFG.WALL_T + CFG.WALL_LEN;
+  if (inWall) rate += 9;
+  if (t >= CFG.WALL_T && !s.wallMark) { s.wallMark = true; s.events.push({ t, k: 'wall' }); }
+  s.spawnAcc += rate * DT;
+  const hpScale = 1 + t / 140;
+  while (s.spawnAcc >= 1) {
+    s.spawnAcc -= 1;
+    if (s.en.length >= CFG.CAP) continue;
+    let type = 'bat';
+    const r = rnd(s);
+    if (inWall) type = r < 0.85 ? 'runner' : 'bat';
+    else if (t > 60 && r < Math.min(0.24, (t - 60) / 520)) type = 'brute';
+    else if (t > 160 && r > 0.85) type = 'runner';
+    spawn(s, type, hpScale);
+  }
+  if (!s.bossDone && t >= CFG.BOSS_T) {
+    s.bossDone = true;
+    spawn(s, 'boss', 1 + t / 300);
+    s.events.push({ t, k: 'boss' });
+  }
+
+  gridBuild(s);
+
+  // player movement
+  if (s.tick % 3 === 1) plan(s);
+  const spd = 100 * (1 + 0.05 * s.up.swift);
+  s.px += s.mdx * spd * DT; s.py += s.mdy * spd * DT;
+  const lim = CFG.HALF - 12;
+  if (s.px > lim) s.px = lim; if (s.px < -lim) s.px = -lim;
+  if (s.py > lim) s.py = lim; if (s.py < -lim) s.py = -lim;
+  s.fx = s.mdx; s.fy = s.mdy;
+
+  // enemies chase + contact damage
+  let contact = 0;
+  for (let i = 0; i < s.en.length; i++) {
+    const e = s.en[i];
+    const dx = s.px - e.x, dy = s.py - e.y;
+    const d = Math.sqrt(dx * dx + dy * dy) || 1;
+    e.x += (dx / d) * e.spd * DT; e.y += (dy / d) * e.spd * DT;
+    if (e.flash > 0) e.flash -= DT;
+    if (e.orbT > 0) e.orbT -= DT;
+    if (d < e.r + 10) contact += e.dmg;
+  }
+  // light separation inside each cell
+  for (let c = 0; c < G.head.length; c++) {
+    let i = G.head[c];
+    if (i === -1) continue;
+    for (; i !== -1; i = G.next[i]) {
+      const a = s.en[i];
+      for (let j = G.next[i], m = 0; j !== -1 && m < 5; j = G.next[j], m++) {
+        const b = s.en[j];
+        const dx = b.x - a.x, dy = b.y - a.y, rr = a.r + b.r;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < rr * rr && d2 > 0.01) {
+          const d = Math.sqrt(d2), push = (rr - d) * 0.25;
+          const ux = dx / d, uy = dy / d;
+          a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push;
+        }
+      }
+    }
+  }
+  if (contact > 0) {
+    const dmg = contact * DT;
+    s.hp -= dmg; s.dmgTaken += dmg; s.hitFlash = 0.15;
+  }
+  if (s.hitFlash > 0) s.hitFlash -= DT;
+
+  gridBuild(s);
+  weapons(s);
+
+  // deaths -> gems
+  let w = 0;
+  for (let i = 0; i < s.en.length; i++) {
+    const e = s.en[i];
+    if (e.hp <= 0) {
+      s.kills++;
+      if (s.gems.length < 360) s.gems.push({ x: e.x, y: e.y, v: e.xp, heart: false });
+      if (rnd(s) < 0.011 && s.gems.length < 360) s.gems.push({ x: e.x + 6, y: e.y, v: 0, heart: true });
+      if (e.type === 'boss') s.events.push({ t, k: 'bossdown' });
+      continue;
+    }
+    s.en[w++] = e;
+  }
+  s.en.length = w;
+
+  // pickups
+  const pr = 34 * (1 + 0.25 * s.up.magnet);
+  const pr2 = pr * pr;
+  let gw = 0;
+  for (let i = 0; i < s.gems.length; i++) {
+    const g = s.gems[i];
+    const dx = s.px - g.x, dy = s.py - g.y, d2 = dx * dx + dy * dy;
+    if (d2 < 144) {
+      if (g.heart) s.hp = Math.min(s.maxhp, s.hp + 25);
+      else s.xp += g.v;
+      continue;
+    }
+    if (d2 < pr2) { const d = Math.sqrt(d2); g.x += (dx / d) * 260 * DT; g.y += (dy / d) * 260 * DT; }
+    s.gems[gw++] = g;
+  }
+  s.gems.length = gw;
+
+  while (s.xp >= s.xpNext) {
+    s.xp -= s.xpNext; s.lvl++; s.xpNext = xpFor(s.lvl);
+    const off = offers(s);
+    for (const k of off) s.offered[k] = (s.offered[k] || 0) + 1;
+    if (off.length) {
+      const pick = off[Math.floor(rnd(s) * off.length)]; // league policy: uniform over offers
+      applyUpg(s, pick);
+      s.picks.push(pick);
+      s.events.push({ t, k: 'pick', u: pick, lvl: s.lvl, off });
+    }
+  }
+
+  if (s.tick % CFG.SNAP_EVERY === 0) s.snaps.push(features(s));
+
+  if (s.hp <= 0) { s.hp = 0; s.dead = true; s.over = true; s.events.push({ t, k: 'death' }); }
+  else if (t >= CFG.DURATION) { s.won = true; s.over = true; s.events.push({ t, k: 'win' }); }
+}
+
+function spawn(s, type, hpScale) {
+  const b = ENEMY[type];
+  const a = rnd(s) * Math.PI * 2;
+  let x = s.px + Math.cos(a) * CFG.SPAWN_R, y = s.py + Math.sin(a) * CFG.SPAWN_R;
+  const lim = CFG.HALF - 8;
+  x = Math.max(-lim, Math.min(lim, x)); y = Math.max(-lim, Math.min(lim, y));
+  s.en.push({ x, y, type, hp: b.hp * hpScale, maxhp: b.hp * hpScale, spd: b.spd * (0.92 + rnd(s) * 0.16), dmg: b.dmg, r: b.r, xp: b.xp, flash: 0, orbT: 0 });
+}
+
+function weapons(s) {
+  const DT = CFG.DT, m = might(s), h = haste(s);
+  // BOLT: auto-aim projectile
+  const lb = s.up.bolt;
+  if (lb > 0) {
+    s.cdBolt -= DT;
+    if (s.cdBolt <= 0) {
+      s.cdBolt = (0.85 * h) / (1 + 0.18 * (lb - 1));
+      const n = lb >= 3 ? 2 : 1;
+      const tg = nearestN(s, n, 430);
+      for (const e of tg) {
+        const dx = e.x - s.px, dy = e.y - s.py, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        s.shots.push({ x: s.px, y: s.py, vx: (dx / d) * 430, vy: (dy / d) * 430, dmg: (9 + 4 * lb) * m, pierce: lb >= 4 ? 2 : 1, life: 1.2, hit: [] });
+      }
+    }
+  }
+  let sw = 0;
+  for (let i = 0; i < s.shots.length; i++) {
+    const p = s.shots[i];
+    p.x += p.vx * DT; p.y += p.vy * DT; p.life -= DT;
+    if (p.life <= 0) continue;
+    const n = near(s, p.x, p.y, 30);
+    for (let q = 0; q < n && p.pierce > 0; q++) {
+      const e = s.en[NB.idx[q]];
+      if (e.hp <= 0 || p.hit.includes(e)) continue;
+      const dx = e.x - p.x, dy = e.y - p.y;
+      if (dx * dx + dy * dy < (e.r + 4) * (e.r + 4)) { hurt(s, e, p.dmg); p.pierce--; p.hit.push(e); }
+    }
+    if (p.pierce > 0) s.shots[sw++] = p;
+  }
+  s.shots.length = sw;
+
+  // WHIP: lash along facing (and behind from level 3)
+  const lw = s.up.whip;
+  if (lw > 0) {
+    s.cdWhip -= DT;
+    if (s.fxWhip > 0) s.fxWhip -= DT;
+    if (s.cdWhip <= 0) {
+      s.cdWhip = 1.25 * h;
+      s.fxWhip = 0.18; s.whipDir = [s.fx, s.fy];
+      const range = 82 + 12 * lw, half = 24 + 4 * lw, dmg = (13 + 6 * lw) * m;
+      forNear(s, s.px, s.py, range + 20, (e) => {
+        const dx = e.x - s.px, dy = e.y - s.py;
+        const along = dx * s.fx + dy * s.fy, perp = Math.abs(-dx * s.fy + dy * s.fx);
+        if (perp < half + e.r && ((along > 0 && along < range) || (lw >= 3 && along < 0 && -along < range))) hurt(s, e, dmg);
+      });
+    }
+  }
+
+  // ORBIT: rotating orbs; damage scales with level^1.7.
+  const lo = s.up.orbit;
+  if (lo > 0) {
+    s.orbA += 4.0 * DT;
+    const R = 58 + 4 * lo, dmg = 12 * Math.pow(lo, 1.7) * m, cnt = lo + 1;
+    for (let k = 0; k < cnt; k++) {
+      const a = s.orbA + (k / cnt) * Math.PI * 2;
+      const ox = s.px + Math.cos(a) * R, oy = s.py + Math.sin(a) * R;
+      const n = near(s, ox, oy, 40);
+      for (let q = 0; q < n; q++) {
+        const e = s.en[NB.idx[q]];
+        if (e.orbT > 0) continue;
+        const dx = e.x - ox, dy = e.y - oy;
+        if (dx * dx + dy * dy < (e.r + 14) * (e.r + 14)) { hurt(s, e, dmg); e.orbT = 0.35; }
+      }
+    }
+  }
+
+  // NOVA: pulsing aura
+  const ln = s.up.nova;
+  if (ln > 0) {
+    s.cdNova -= DT;
+    if (s.fxNova > 0) s.fxNova -= DT;
+    if (s.cdNova <= 0) {
+      s.cdNova = 0.5 * h;
+      s.fxNova = 0.2;
+      const R = 46 + 9 * ln, dmg = (4 + 3 * ln) * m;
+      const n = near(s, s.px, s.py, R + 30);
+      for (let q = 0; q < n; q++) {
+        const e = s.en[NB.idx[q]];
+        const dx = e.x - s.px, dy = e.y - s.py;
+        if (dx * dx + dy * dy < (R + e.r) * (R + e.r)) hurt(s, e, dmg);
+      }
+    }
+  }
+}
+
+function nearestN(s, n, maxR) {
+  const out = [], ds = [];
+  forNear(s, s.px, s.py, maxR, (e) => {
+    const dx = e.x - s.px, dy = e.y - s.py, d = dx * dx + dy * dy;
+    if (d > maxR * maxR) return;
+    if (out.length < n) { out.push(e); ds.push(d); }
+    else {
+      let wi = 0;
+      for (let i = 1; i < ds.length; i++) if (ds[i] > ds[wi]) wi = i;
+      if (d < ds[wi]) { out[wi] = e; ds[wi] = d; }
+    }
+  });
+  return out;
+}
+
+/* ---------- features for the win-probability model ---------- */
+const FEAT_NAMES = ['t', 'hp', 'lvl', 'crowd', 'orbit', 'nova', 'whip', 'bolt', 'passives', 'magnet', 't*hp', 't*crowd', 'wall', 'boss'];
+function features(s) {
+  const t = s.t / CFG.DURATION;
+  const hp = s.hp / s.maxhp;
+  const crowd = Math.min(s.en.length, CFG.CAP) / CFG.CAP;
+  const u = s.up;
+  const wall = s.t < CFG.WALL_T + CFG.WALL_LEN ? 1 : 0;
+  const boss = s.t < CFG.BOSS_T + 25 ? 1 : 0;
+  return [t, hp, s.lvl / 30, crowd, u.orbit / 5, u.nova / 5, u.whip / 5, u.bolt / 5,
+    (u.swift + u.vigor + u.haste + u.might) / 20, u.magnet / 5, t * hp, t * crowd, wall, boss];
+}
+const NFEAT = FEAT_NAMES.length;
+
+function stateHash(s) {
+  let h = 2166136261 >>> 0;
+  const mix = (v) => { h ^= (v | 0); h = Math.imul(h, 16777619) >>> 0; };
+  mix(Math.round(s.px * 1000)); mix(Math.round(s.py * 1000)); mix(Math.round(s.hp * 1000));
+  mix(s.kills); mix(s.tick); mix(s.lvl); mix(s.en.length); mix(s.rs);
+  return ('00000000' + h.toString(16)).slice(-8);
+}
+
+function runHeadless(seed) {
+  const s = newRun(seed);
+  while (!s.over) step(s);
+  return s;
+}
+
+if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL, newRun, step, runHeadless, features, FEAT_NAMES, NFEAT, stateHash, xpFor };
+
+</script>
+<script>
+/* METABREAK ARENA LAB — league orchestration, win-probability model, replay theatre.
+   Depends on sim.js (inlined above as #sim-src, also shipped to workers). */
+'use strict';
+(() => {
+  const $ = (q) => document.querySelector(q);
+  const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const N_RUNS = +(new URLSearchParams(location.search).get('runs') || 2000);
+  const CORES = navigator.hardwareConcurrency || 4;
+  const NW = Math.max(2, Math.min(12, CORES - 1));
+
+  /* ================= statistics ================= */
+  function wilson(k, n, z = 1.96) {
+    if (!n) return [0, 0, 0];
+    const p = k / n, d = 1 + (z * z) / n;
+    const c = (p + (z * z) / (2 * n)) / d, h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+    return [p, Math.max(0, c - h), Math.min(1, c + h)];
+  }
+  // Newcombe hybrid score interval for a difference of two proportions
+  function diffCI(k1, n1, k2, n2) {
+    const [p1, l1, u1] = wilson(k1, n1), [p2, l2, u2] = wilson(k2, n2);
+    const d = p1 - p2;
+    return [d, d - Math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), d + Math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)];
+  }
+
+  /* ================= league state ================= */
+  const L = {
+    runs: [], done: 0, t0: 0, simSeconds: 0, finished: false,
+    wins: 0, deathHist: new Array(30).fill(0),
+    first: {}, // upgrade -> {tw, tn, pw, pn}  (took at first offer / passed at first offer)
+    model: null
+  };
+  for (const k of UPG) L.first[k] = { tw: 0, tn: 0, pw: 0, pn: 0 };
+
+  function ingest(r) {
+    L.runs.push(r); L.done++; L.simSeconds += r.t;
+    if (r.won) L.wins++; else L.deathHist[Math.min(29, Math.floor(r.t / 10))]++;
+    const seen = new Set();
+    for (const [u, off] of r.picks) {
+      for (const k of off) {
+        if (seen.has(k)) continue;
+        seen.add(k);
+        const f = L.first[k];
+        if (u === k) { f.tn++; if (r.won) f.tw++; } else { f.pn++; if (r.won) f.pw++; }
+      }
+    }
+  }
+
+  /* ================= workers ================= */
+  const WORKER_SRC = `
+    onmessage = (m) => {
+      for (const seed of m.data.seeds) {
+        const s = runHeadless(seed);
+        const snaps = new Float32Array(s.snaps.length * NFEAT);
+        for (let i = 0; i < s.snaps.length; i++) snaps.set(s.snaps[i], i * NFEAT);
+        const picks = s.events.filter((e) => e.k === 'pick').map((e) => [e.u, e.off, e.t]);
+        postMessage({ seed, won: s.won, t: s.t, kills: s.kills, lvl: s.lvl, up: s.up, hash: stateHash(s), x: s.px, y: s.py, picks, snaps }, [snaps.buffer]);
+      }
+      postMessage({ batchDone: true });
+    };`;
+
+  function startLeague() {
+    const simSrc = $('#sim-src').textContent;
+    const seeds = Array.from({ length: N_RUNS }, (_, i) => 100003 + i * 7919);
+    let next = 0, active = 0;
+    L.t0 = performance.now();
+    $('#st-workers').textContent = NW;
+    const BATCH = 8;
+    let blobUrl;
+    try { blobUrl = URL.createObjectURL(new Blob([simSrc + '\n' + WORKER_SRC], { type: 'text/javascript' })); } catch (e) { blobUrl = null; }
+    const feed = (w) => {
+      if (next >= seeds.length) { w.terminate(); active--; if (active === 0) leagueDone(); return; }
+      w.postMessage({ seeds: seeds.slice(next, next + BATCH) });
+      next += BATCH;
+    };
+    const spawnWorker = () => {
+      const w = new Worker(blobUrl);
+      active++;
+      w.onmessage = (m) => { if (m.data.batchDone) feed(w); else ingest(m.data); };
+      w.onerror = () => { w.terminate(); active--; };
+      feed(w);
+    };
+    try { for (let i = 0; i < NW; i++) spawnWorker(); }
+    catch (e) { // workers unavailable (e.g. locked-down file://): run on the main thread in slices
+      active = 0; $('#st-workers').textContent = '1 (main thread)';
+      const slice = () => {
+        const t = performance.now();
+        while (next < seeds.length && performance.now() - t < 30) {
+          const s = runHeadless(seeds[next++]);
+          const snaps = new Float32Array(s.snaps.length * NFEAT);
+          s.snaps.forEach((f, i) => snaps.set(f, i * NFEAT));
+          ingest({ seed: s.seed, won: s.won, t: s.t, kills: s.kills, lvl: s.lvl, up: s.up, hash: stateHash(s), x: s.px, y: s.py, picks: s.events.filter((e) => e.k === 'pick').map((e) => [e.u, e.off, e.t]), snaps });
+        }
+        if (next < seeds.length) setTimeout(slice, 0); else leagueDone();
+      };
+      slice();
+    }
+    requestAnimationFrame(tickStats);
+  }
+
+  function tickStats() {
+    const el = (performance.now() - L.t0) / 1000;
+    $('#st-runs').textContent = fmt(L.done);
+    $('#st-hours').textContent = fmt(L.simSeconds / 3600, 1);
+    $('#st-speed').textContent = el > 0.2 ? fmt(L.simSeconds / el, 0) + '×' : '—';
+    $('#st-rate').textContent = el > 0.2 ? fmt(L.done / el, 0) : '—';
+    $('#st-bar').style.width = `${(L.done / N_RUNS) * 100}%`;
+    $('#st-phase').textContent = L.finished ? `${fmt(N_RUNS)} runs · ${el.toFixed(1)} s wall clock` : `simulating · ${el.toFixed(1)} s`;
+    if (L.done) renderFindings();
+    if (!L.finished) requestAnimationFrame(tickStats);
+  }
+
+  /* ================= findings ================= */
+  function upgradeRows() {
+    return UPG.map((k) => {
+      const f = L.first[k];
+      const [d, lo, hi] = diffCI(f.tw, f.tn, f.pw, f.pn);
+      return { k, f, d, lo, hi, wt: f.tn ? f.tw / f.tn : 0, wp: f.pn ? f.pw / f.pn : 0 };
+    });
+  }
+  function wallWindow() {
+    // densest 20 s window of deaths
+    let best = 0, bi = 0;
+    for (let i = 0; i < 29; i++) { const v = L.deathHist[i] + L.deathHist[i + 1]; if (v > best) { best = v; bi = i; } }
+    const deaths = L.done - L.wins;
+    return { from: bi * 10, to: bi * 10 + 20, share: deaths ? best / deaths : 0, n: best, deaths };
+  }
+
+  function renderFindings() {
+    const rows = upgradeRows();
+    const dom = rows.slice().sort((a, b) => b.d - a.d)[0];
+    const trap = rows.slice().sort((a, b) => a.d - b.d)[0];
+    const sig = (r) => r.lo > 0 || r.hi < 0;
+    const ww = wallWindow();
+    const [wr, wl, wh] = wilson(L.wins, L.done);
+    $('#f-wr').textContent = `${(wr * 100).toFixed(1)}%`;
+    $('#f-wr-ci').textContent = `95% CI ${(wl * 100).toFixed(1)}–${(wh * 100).toFixed(1)}% · n=${fmt(L.done)}`;
+
+    $('#f-dom-name').textContent = UPG_LABEL[dom.k];
+    $('#f-dom-big').textContent = `${dom.d >= 0 ? '+' : ''}${(dom.d * 100).toFixed(1)} pp`;
+    $('#f-dom-sub').innerHTML = `Taking it at first offer: <b>${(dom.wt * 100).toFixed(0)}%</b> win rate vs <b>${(dom.wp * 100).toFixed(0)}%</b> when passed.`;
+    $('#f-dom-ci').textContent = `95% CI ${(dom.lo * 100).toFixed(1)} to ${(dom.hi * 100).toFixed(1)} pp · ${sig(dom) ? 'significant' : 'not yet significant'}`;
+    $('#f-dom-chip').textContent = sig(dom) ? 'Dominant' : 'Leading';
+    gaugeNeedle('#f-dom-g', dom.wp, dom.wt);
+
+    $('#f-trap-name').textContent = UPG_LABEL[trap.k];
+    $('#f-trap-big').textContent = `${trap.d >= 0 ? '+' : ''}${(trap.d * 100).toFixed(1)} pp`;
+    $('#f-trap-sub').innerHTML = `Bots that take it win <b>${(trap.wt * 100).toFixed(0)}%</b>; bots that pass win <b>${(trap.wp * 100).toFixed(0)}%</b>.`;
+    $('#f-trap-ci').textContent = `95% CI ${(trap.lo * 100).toFixed(1)} to ${(trap.hi * 100).toFixed(1)} pp · ${sig(trap) ? 'significant' : 'not yet significant'}`;
+    $('#f-trap-chip').textContent = sig(trap) ? 'Trap pick' : 'Weakest';
+    gaugeNeedle('#f-trap-g', trap.wp, trap.wt);
+
+    $('#f-wall-name').textContent = `${mmss(ww.from)}–${mmss(ww.to)}`;
+    $('#cta-wall').textContent = mmss(ww.from);
+    $('#f-wall-big').textContent = `${(ww.share * 100).toFixed(0)}%`;
+    $('#f-wall-sub').innerHTML = `of all deaths land in one 20-second window: <b>${fmt(ww.n)}</b> of ${fmt(ww.deaths)}.`;
+    drawHist('#f-wall-h', ww);
+    renderTable(rows);
+  }
+
+  function gaugeNeedle(sel, base, val) {
+    const g = $(sel);
+    g.querySelector('.par').style.left = `${base * 100}%`;
+    g.querySelector('.ndl').style.left = `${val * 100}%`;
+  }
+
+  function drawHist(sel, ww) {
+    const c = $(sel), ctx = c.getContext('2d');
+    const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const max = Math.max(1, ...L.deathHist), bw = w / 30;
+    for (let i = 0; i < 30; i++) {
+      const v = L.deathHist[i], bh = (v / max) * (h - 14);
+      const inWin = i * 10 >= ww.from && i * 10 < ww.to;
+      ctx.fillStyle = inWin ? '#FF4F00' : 'rgba(236,232,221,.35)';
+      ctx.fillRect(i * bw + 1, h - 12 - bh, bw - 2, bh);
+    }
+    ctx.fillStyle = 'rgba(236,232,221,.5)'; ctx.font = '9px "Martian Mono", monospace';
+    ctx.fillText('0:00', 0, h - 1); ctx.textAlign = 'right'; ctx.fillText('5:00', w, h - 1); ctx.textAlign = 'center'; ctx.fillText('2:30', w / 2, h - 1); ctx.textAlign = 'left';
+  }
+
+  function renderTable(rows) {
+    const tb = $('#t-upg');
+    const sorted = rows.slice().sort((a, b) => b.d - a.d);
+    tb.innerHTML = sorted.map((r) => {
+      const verdict = r.lo > 0 ? '<span class="v hot">Overtuned</span>' : r.hi < 0 ? '<span class="v trap">Trap</span>' : '<span class="v">Within noise</span>';
+      const span = 60, x0 = 50 + (r.lo * 100) * (50 / span), x1 = 50 + (r.hi * 100) * (50 / span), xm = 50 + (r.d * 100) * (50 / span);
+      const cl = (v) => Math.max(0, Math.min(100, v));
+      return `<tr><th>${UPG_LABEL[r.k]}</th><td class="num">${fmt(r.f.tn)}</td><td class="num">${(r.wt * 100).toFixed(1)}%</td><td class="num">${(r.wp * 100).toFixed(1)}%</td>
+        <td class="num ${r.d > 0 ? 'pos' : 'neg'}">${r.d >= 0 ? '+' : ''}${(r.d * 100).toFixed(1)}</td>
+        <td class="ci"><div class="ci-track"><i class="zero"></i><i class="bar" style="left:${cl(x0)}%;width:${cl(x1) - cl(x0)}%"></i><i class="dot" style="left:${cl(xm)}%"></i></div></td><td>${verdict}</td></tr>`;
+    }).join('');
+  }
+
+  /* ================= win-probability model (logistic, Adam) ================= */
+  function trainModel() {
+    const t0 = performance.now();
+    // hold out 20% of runs (by index) for calibration / Brier
+    const train = [], test = [];
+    L.runs.forEach((r, i) => (i % 5 === 0 ? test : train).push(r));
+    const rows = (rs, cap) => {
+      let n = 0; for (const r of rs) n += r.snaps.length / NFEAT;
+      const stride = Math.max(1, Math.ceil(n / cap));
+      const X = [], y = [];
+      let c = 0;
+      for (const r of rs) for (let i = 0; i < r.snaps.length; i += NFEAT) { if (c++ % stride) continue; X.push(r.snaps.subarray(i, i + NFEAT)); y.push(r.won ? 1 : 0); }
+      return { X, y };
+    };
+    const tr = rows(train, 90000), te = rows(test, 40000);
+    const D = NFEAT + 1, w = new Float64Array(D), m = new Float64Array(D), v = new Float64Array(D);
+    const lr = 0.05, b1 = 0.9, b2 = 0.999, B = 512, EPOCHS = 14;
+    let step = 0;
+    const idx = Array.from({ length: tr.X.length }, (_, i) => i);
+    let rs = 12345;
+    const rnd = () => { rs = (rs * 1664525 + 1013904223) >>> 0; return rs / 4294967296; };
+    const g = new Float64Array(D);
+    for (let ep = 0; ep < EPOCHS; ep++) {
+      for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      for (let s0 = 0; s0 < idx.length; s0 += B) {
+        g.fill(0);
+        const e = Math.min(idx.length, s0 + B);
+        for (let q = s0; q < e; q++) {
+          const x = tr.X[idx[q]];
+          let z = w[0]; for (let f = 0; f < NFEAT; f++) z += w[f + 1] * x[f];
+          const err = 1 / (1 + Math.exp(-z)) - tr.y[idx[q]];
+          g[0] += err; for (let f = 0; f < NFEAT; f++) g[f + 1] += err * x[f];
+        }
+        step++;
+        const n = e - s0;
+        for (let f = 0; f < D; f++) {
+          const gf = g[f] / n + 1e-4 * w[f];
+          m[f] = b1 * m[f] + (1 - b1) * gf; v[f] = b2 * v[f] + (1 - b2) * gf * gf;
+          w[f] -= (lr * (m[f] / (1 - b1 ** step))) / (Math.sqrt(v[f] / (1 - b2 ** step)) + 1e-8);
+        }
+      }
+    }
+    const predict = (x) => { let z = w[0]; for (let f = 0; f < NFEAT; f++) z += w[f + 1] * x[f]; return 1 / (1 + Math.exp(-z)); };
+    // held-out Brier + calibration
+    let brier = 0, base = 0;
+    const bins = Array.from({ length: 10 }, () => ({ p: 0, y: 0, n: 0 }));
+    const ybar = te.y.reduce((a, b) => a + b, 0) / Math.max(1, te.y.length);
+    te.X.forEach((x, i) => {
+      const p = predict(x), y = te.y[i];
+      brier += (p - y) ** 2; base += (ybar - y) ** 2;
+      const b = bins[Math.min(9, Math.floor(p * 10))]; b.p += p; b.y += y; b.n++;
+    });
+    brier /= te.X.length; base /= te.X.length;
+    L.model = { w, predict, brier, skill: 1 - brier / base, bins, nTrain: tr.X.length, nTest: te.X.length, ms: performance.now() - t0 };
+    renderModelCard();
+  }
+
+  function renderModelCard() {
+    const M = L.model;
+    $('#m-ntrain').textContent = fmt(M.nTrain);
+    $('#m-ntest').textContent = fmt(M.nTest);
+    $('#m-brier').textContent = M.brier.toFixed(3);
+    $('#m-skill').textContent = `${(M.skill * 100).toFixed(0)}%`;
+    $('#m-ms').textContent = `${fmt(M.ms)} ms`;
+    const c = $('#m-cal'), ctx = c.getContext('2d');
+    const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const css = getComputedStyle(document.documentElement);
+    const line = css.getPropertyValue('--line').trim() || '#8C877B', ink = css.getPropertyValue('--jet').trim() || '#ECE8DD';
+    ctx.strokeStyle = line; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(w, 0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#FF4F00'; ctx.lineWidth = 2; ctx.beginPath();
+    let first = true;
+    M.bins.forEach((b) => { if (b.n < 30) return; const x = (b.p / b.n) * w, y = h - (b.y / b.n) * h; if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y); });
+    ctx.stroke();
+    M.bins.forEach((b) => { if (b.n < 30) return; ctx.fillStyle = ink; ctx.beginPath(); ctx.arc((b.p / b.n) * w, h - (b.y / b.n) * h, 3, 0, 7); ctx.fill(); });
+    const wt = $('#m-weights');
+    const names = ['bias', ...FEAT_NAMES];
+    const order = names.map((n, i) => [n, M.w[i]]).slice(1).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 6);
+    const mx = Math.max(...order.map((o) => Math.abs(o[1])));
+    wt.innerHTML = order.map(([n, v]) => `<div class="wrow"><span>${n}</span><div class="wtrack"><i style="${v >= 0 ? 'left:50%' : `right:50%`};width:${(Math.abs(v) / mx) * 50}%" class="${v >= 0 ? 'p' : 'n'}"></i></div><b>${v >= 0 ? '+' : ''}${v.toFixed(2)}</b></div>`).join('');
+  }
+
+  /* ================= league completion → replays ================= */
+  function leagueDone() {
+    if (L.finished) return;
+    L.finished = true;
+    L.runs.sort((a, b) => a.seed - b.seed); // order-independent model split + featured picks
+    tickStats();
+    document.body.classList.add('league-done');
+    setTimeout(() => {
+      trainModel();
+      pickFeatured();
+      verifyDeterminism();
+    }, 30);
+  }
+
+  function pOfRun(r) {
+    const out = [];
+    for (let i = 0; i < r.snaps.length; i += NFEAT) out.push(L.model.predict(r.snaps.subarray(i, i + NFEAT)));
+    return out;
+  }
+
+  const FEATURED = [];
+  function pickFeatured() {
+    const rows = upgradeRows().sort((a, b) => b.d - a.d);
+    const domK = rows[0].k;
+    const ww = wallWindow();
+    let comeback = null, cbMin = 1;
+    let wall = null, wallPre = -1;
+    let carry = null, carryL = -1;
+    for (const r of L.runs) {
+      const ps = pOfRun(r);
+      if (r.won) {
+        const mn = Math.min(...ps.slice(20));
+        if (mn < cbMin) { cbMin = mn; comeback = r; }
+        const l = r.up[domK] || 0;
+        if (l > carryL || (l === carryL && carry && r.kills > carry.kills)) { carryL = l; carry = r; }
+      } else if (r.t >= ww.from && r.t < ww.to) {
+        const pre = ps[Math.max(0, Math.floor(ww.from) - 6)] || 0;
+        if (pre > wallPre) { wallPre = pre; wall = r; }
+      }
+    }
+    let cbT = 0;
+    if (comeback) { const ps = pOfRun(comeback); for (let i = 20; i < ps.length; i++) if (ps[i] === cbMin) { cbT = i; break; } }
+    if (comeback) FEATURED.push({ r: comeback, start: Math.max(0, cbT - 14), title: 'The comeback', blurb: `Odds fell to ${(cbMin * 100).toFixed(0)}% and the bot still survived.` });
+    if (wall) FEATURED.push({ r: wall, start: Math.max(0, ww.from - 14), title: 'Hit the wall', blurb: `${(wallPre * 100).toFixed(0)}% favourite right up to ${mmss(ww.from)}, then the surge.` });
+    if (carry) FEATURED.push({ r: carry, start: CFG.WALL_T - 10, title: `${UPG_LABEL[domK]} carry`, blurb: `${UPG_LABEL[domK]} level ${carryL}: the overtuned build in action.` });
+    const rndRun = L.runs[Math.floor(L.runs.length * 0.37)];
+    FEATURED.push({ r: rndRun, start: 60, title: 'Random run', blurb: `Seed ${rndRun.seed}, picked blind from the league.` });
+    const sel = $('#rp-pick');
+    sel.innerHTML = FEATURED.map((f, i) => `<button type="button" class="rp-tab${i === 0 ? ' on' : ''}" data-i="${i}"><b>${f.title}</b><span>${f.r.won ? 'Survived' : 'Died ' + mmss(f.r.t)}</span></button>`).join('');
+    sel.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      sel.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      loadReplay(FEATURED[+b.dataset.i]);
+    }));
+    loadReplay(FEATURED[0]);
+  }
+
+  function verifyDeterminism() {
+    // re-simulate a sample of league seeds on the main thread and compare end-state hashes
+    const sample = L.runs.filter((_, i) => i % Math.max(1, Math.floor(L.runs.length / 24)) === 0).slice(0, 24);
+    let i = 0, ok = 0;
+    const go = () => {
+      const t = performance.now();
+      while (i < sample.length && performance.now() - t < 12) { const s = runHeadless(sample[i].seed); if (stateHash(s) === sample[i].hash) ok++; i++; }
+      $('#d-det').textContent = `${ok}/${i}`;
+      if (i < sample.length) setTimeout(go, 16);
+      else $('#d-det-chip').textContent = ok === i ? 'Bit-exact' : 'Mismatch';
+    };
+    go();
+  }
+
+  /* ================= replay theatre ================= */
+  const R = { f: null, s: null, ckpts: [], pw: [], swings: [], playing: true, speed: 2, acc: 0, tEnd: 0, overlays: { danger: false, intent: true, boxes: false } };
+
+  function loadReplay(f) {
+    R.f = f;
+    const s = newRun(f.r.seed);
+    R.ckpts = []; R.pw = [];
+    while (!s.over) {
+      if (s.tick % 150 === 0) R.ckpts.push(structuredClone(s));
+      step(s);
+      if (s.tick % 10 === 0) R.pw.push([s.t, L.model.predict(features(s))]);
+    }
+    R.tEnd = s.t; R.events = s.events; R.won = s.won;
+    R.hashOk = stateHash(s) === f.r.hash;
+    R.swings = findSwings(R.pw, s.events);
+    R.s = structuredClone(R.ckpts[0]);
+    R.acc = 0; R.playing = true;
+    if (f.start) seek(Math.min(f.start, R.tEnd - 3));
+    $('#rp-title').textContent = f.title;
+    $('#rp-blurb').textContent = f.blurb;
+    $('#rp-seed').textContent = `seed ${f.r.seed}`;
+    $('#rp-hash').textContent = `${f.r.hash} ${R.hashOk ? '· reproduced ✓' : '· MISMATCH'}`;
+    $('#rp-hash').classList.toggle('bad', !R.hashOk);
+    $('#rp-outcome').textContent = R.won ? `Survived 5:00 · ${fmt(s.kills)} kills · LV ${s.lvl}` : `Died at ${mmss(s.t)} · ${fmt(s.kills)} kills · LV ${s.lvl}`;
+    renderSwingList();
+    syncPlayBtn();
+  }
+
+  function findSwings(pw, events) {
+    // largest |ΔP| over 5-second windows, non-overlapping, attributed to the nearest event
+    const W = 15; // 15 samples × (10 ticks) = 5 s
+    const cands = [];
+    for (let i = W; i < pw.length; i++) cands.push({ i, t: pw[i][0], d: pw[i][1] - pw[i - W][1] });
+    cands.sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const out = [];
+    for (const c of cands) {
+      if (Math.abs(c.d) < 0.06) break;
+      if (out.some((o) => Math.abs(o.t - c.t) < 12)) continue;
+      const near = events.filter((e) => e.t <= c.t + 1 && e.t >= c.t - 7 && e.k !== 'start');
+      const e = near.find((x) => x.k === 'wall' || x.k === 'boss' || x.k === 'bossdown' || x.k === 'death') || near[near.length - 1];
+      let why = c.d < 0 ? 'Swarmed' : 'Cleared the crowd';
+      if (e) {
+        if (e.k === 'pick') why = `LV ${e.lvl}: took ${UPG_LABEL[e.u]}`;
+        else if (e.k === 'wall') why = 'Runner surge begins';
+        else if (e.k === 'boss') why = 'Boss arrives';
+        else if (e.k === 'bossdown') why = 'Boss down';
+        else if (e.k === 'death') why = 'Overrun';
+      }
+      out.push({ t: c.t, d: c.d, why });
+      if (out.length >= 4) break;
+    }
+    return out.sort((a, b) => a.t - b.t);
+  }
+
+  function renderSwingList() {
+    $('#rp-swings').innerHTML = R.swings.map((w) => `<li><button type="button" data-t="${w.t}"><span class="t">${mmss(w.t)}</span><span class="d ${w.d < 0 ? 'neg' : 'pos'}">${w.d >= 0 ? '+' : ''}${(w.d * 100).toFixed(0)}%</span><span class="w">${w.why}</span></button></li>`).join('') || '<li class="none">No big swings: a steady run.</li>';
+    $('#rp-swings').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => seek(+b.dataset.t - 4)));
+  }
+
+  function seek(t) {
+    t = Math.max(0, Math.min(R.tEnd - 0.01, t));
+    const ci = Math.min(R.ckpts.length - 1, Math.floor(t / 5));
+    R.s = structuredClone(R.ckpts[ci]);
+    while (R.s.t < t && !R.s.over) step(R.s);
+    R.acc = 0;
+  }
+
+  function syncPlayBtn() { $('#rp-play').textContent = R.playing ? 'Pause' : 'Play'; }
+  $('#rp-play').addEventListener('click', () => { if (R.s && R.s.over) seek(0); R.playing = !R.playing; syncPlayBtn(); });
+  document.querySelectorAll('[data-speed]').forEach((b) => b.addEventListener('click', () => {
+    R.speed = +b.dataset.speed;
+    document.querySelectorAll('[data-speed]').forEach((x) => x.classList.toggle('on', x === b));
+  }));
+  document.querySelectorAll('[data-ov]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.ov; R.overlays[k] = !R.overlays[k]; b.classList.toggle('on', R.overlays[k]); b.setAttribute('aria-pressed', R.overlays[k]);
+  }));
+  $('#rp-spark').addEventListener('click', (ev) => {
+    if (!R.s) return;
+    const rect = ev.currentTarget.getBoundingClientRect();
+    seek(((ev.clientX - rect.left) / rect.width) * CFG.DURATION);
+  });
+
+  /* ================= renderer ================= */
+  const COL = {
+    bg: '#0B0B0A', grid: 'rgba(236,232,221,0.05)', bone: '#ECE8DD', dim: '#8C877B', orange: '#FF4F00', gem: '#6FCF97', brute: '#8C877B'
+  };
+  function drawArena(ctx, s, w, h, scale, ov) {
+    ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, w, h);
+    const cx = s.px, cy = s.py;
+    const X = (x) => (x - cx) * scale + w / 2, Y = (y) => (y - cy) * scale + h / 2;
+    // world grid
+    ctx.strokeStyle = COL.grid; ctx.lineWidth = 1; ctx.beginPath();
+    const step = 64, x0 = Math.floor((cx - w / 2 / scale) / step) * step, y0 = Math.floor((cy - h / 2 / scale) / step) * step;
+    for (let x = x0; x < cx + w / 2 / scale; x += step) { ctx.moveTo(Math.round(X(x)) + 0.5, 0); ctx.lineTo(Math.round(X(x)) + 0.5, h); }
+    for (let y = y0; y < cy + h / 2 / scale; y += step) { ctx.moveTo(0, Math.round(Y(y)) + 0.5); ctx.lineTo(w, Math.round(Y(y)) + 0.5); }
+    ctx.stroke();
+    // arena wall
+    ctx.strokeStyle = 'rgba(255,79,0,0.6)'; ctx.setLineDash([6, 6]); ctx.strokeRect(X(-CFG.HALF), Y(-CFG.HALF), CFG.HALF * 2 * scale, CFG.HALF * 2 * scale); ctx.setLineDash([]);
+
+    if (ov && ov.danger) {
+      gridBuild(s);
+      const cell = 22;
+      for (let sy = 0; sy < h; sy += cell) for (let sx = 0; sx < w; sx += cell) {
+        const d = dangerAt(s, cx + (sx + cell / 2 - w / 2) / scale, cy + (sy + cell / 2 - h / 2) / scale);
+        if (d > 1) { ctx.fillStyle = `rgba(255,79,0,${Math.min(0.55, d / 160)})`; ctx.fillRect(sx, sy, cell, cell); }
+      }
+    }
+    // gems
+    for (const g of s.gems) {
+      const x = X(g.x), y = Y(g.y);
+      if (x < -5 || y < -5 || x > w + 5 || y > h + 5) continue;
+      if (g.heart) { ctx.fillStyle = COL.orange; ctx.fillRect(x - 4, y - 1.5, 8, 3); ctx.fillRect(x - 1.5, y - 4, 3, 8); }
+      else { ctx.fillStyle = COL.gem; const r = g.v > 2 ? 3 : 2; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+    }
+    // nova
+    if (s.up.nova && s.fxNova > 0) {
+      const R0 = (46 + 9 * s.up.nova) * scale;
+      ctx.strokeStyle = `rgba(111,207,151,${s.fxNova * 3})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(w / 2, h / 2, R0, 0, 7); ctx.stroke();
+      ctx.fillStyle = `rgba(111,207,151,${s.fxNova * 0.35})`; ctx.fill();
+    }
+    // enemies
+    for (const e of s.en) {
+      const x = X(e.x), y = Y(e.y), r = e.r * scale;
+      if (x < -r - 4 || y < -r - 4 || x > w + r + 4 || y > h + r + 4) continue;
+      const hit = e.flash > 0;
+      if (e.type === 'bat') {
+        ctx.fillStyle = hit ? '#FFFFFF' : '#C9C4B8';
+        ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill();
+      } else if (e.type === 'runner') {
+        const a = Math.atan2(s.py - e.y, s.px - e.x);
+        ctx.fillStyle = hit ? '#FFFFFF' : COL.orange;
+        ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r * 1.4, y + Math.sin(a) * r * 1.4);
+        ctx.lineTo(x + Math.cos(a + 2.4) * r, y + Math.sin(a + 2.4) * r); ctx.lineTo(x + Math.cos(a - 2.4) * r, y + Math.sin(a - 2.4) * r); ctx.closePath(); ctx.fill();
+      } else if (e.type === 'brute') {
+        ctx.fillStyle = hit ? '#FFFFFF' : COL.brute; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        ctx.strokeStyle = COL.bg; ctx.lineWidth = 1.5; ctx.strokeRect(x - r * 0.45, y - r * 0.45, r * 0.9, r * 0.9);
+      } else {
+        ctx.fillStyle = hit ? '#FFFFFF' : '#2A2925'; ctx.strokeStyle = COL.orange; ctx.lineWidth = 3;
+        ctx.beginPath(); for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(236,232,221,.25)'; ctx.fillRect(x - 30, y - r - 12, 60, 4);
+        ctx.fillStyle = COL.orange; ctx.fillRect(x - 30, y - r - 12, 60 * Math.max(0, e.hp / e.maxhp), 4);
+      }
+      if (ov && ov.boxes) { ctx.strokeStyle = 'rgba(111,207,151,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }
+    }
+    // shots
+    ctx.strokeStyle = COL.bone; ctx.lineWidth = 2; ctx.beginPath();
+    for (const p of s.shots) { const x = X(p.x), y = Y(p.y); ctx.moveTo(x, y); ctx.lineTo(x - p.vx * 0.018 * scale, y - p.vy * 0.018 * scale); }
+    ctx.stroke();
+    // whip
+    if (s.up.whip && s.fxWhip > 0 && s.whipDir) {
+      const [fx, fy] = s.whipDir, range = (82 + 12 * s.up.whip) * scale, half = (24 + 4 * s.up.whip) * scale;
+      const a = Math.atan2(fy, fx);
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(a);
+      ctx.fillStyle = `rgba(236,232,221,${s.fxWhip * 2.2})`;
+      ctx.fillRect(0, -half, range, half * 2);
+      if (s.up.whip >= 3) ctx.fillRect(-range, -half, range, half * 2);
+      ctx.restore();
+    }
+    // bot intent fan
+    if (ov && ov.intent && s.intent) {
+      let mn = Infinity, mx = -Infinity;
+      for (const v of s.intent) { if (v < mn) mn = v; if (v > mx) mx = v; }
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2, k = mx > mn ? (s.intent[i] - mn) / (mx - mn) : 0.5;
+        const len = (18 + k * 46) * scale;
+        ctx.strokeStyle = i === s.intentBest ? COL.orange : `rgba(236,232,221,${0.12 + k * 0.3})`;
+        ctx.lineWidth = i === s.intentBest ? 2.5 : 1.5;
+        ctx.beginPath(); ctx.moveTo(w / 2 + Math.cos(a) * 14 * scale, h / 2 + Math.sin(a) * 14 * scale); ctx.lineTo(w / 2 + Math.cos(a) * len, h / 2 + Math.sin(a) * len); ctx.stroke();
+      }
+    }
+    // orbit
+    if (s.up.orbit) {
+      const lo = s.up.orbit, cnt = lo + 1, R0 = (58 + 4 * lo) * scale;
+      ctx.strokeStyle = 'rgba(255,79,0,.18)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(w / 2, h / 2, R0, 0, 7); ctx.stroke();
+      for (let k = 0; k < cnt; k++) {
+        const a = s.orbA + (k / cnt) * Math.PI * 2, x = w / 2 + Math.cos(a) * R0, y = h / 2 + Math.sin(a) * R0;
+        ctx.fillStyle = 'rgba(255,79,0,.22)'; ctx.beginPath(); ctx.arc(x, y, 9 * scale, 0, 7); ctx.fill();
+        ctx.fillStyle = COL.orange; ctx.beginPath(); ctx.arc(x, y, 5 * scale, 0, 7); ctx.fill();
+      }
+    }
+    // player
+    ctx.fillStyle = COL.bone; ctx.beginPath(); ctx.arc(w / 2, h / 2, 10 * scale, 0, 7); ctx.fill();
+    ctx.fillStyle = COL.orange; ctx.beginPath(); ctx.arc(w / 2, h / 2, 4 * scale, 0, 7); ctx.fill();
+    ctx.strokeStyle = COL.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w / 2 + s.fx * 10 * scale, h / 2 + s.fy * 10 * scale); ctx.stroke();
+    if (s.hitFlash > 0) { ctx.strokeStyle = `rgba(255,79,0,${s.hitFlash * 5})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(w / 2, h / 2, 16 * scale, 0, 7); ctx.stroke(); }
+  }
+
+  /* ---------- theatre frame ---------- */
+  const cv = $('#rp-canvas'), cctx = cv.getContext('2d');
+  const sp = $('#rp-spark'), sctx = sp.getContext('2d');
+  function fit(c, ctx) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return [w, h];
+  }
+
+  function drawSpark() {
+    const [w, h] = fit(sp, sctx);
+    sctx.clearRect(0, 0, w, h);
+    const X = (t) => (t / CFG.DURATION) * w, Y = (p) => h - 6 - p * (h - 12);
+    // wall band + boss line
+    sctx.fillStyle = 'rgba(255,79,0,.10)'; sctx.fillRect(X(CFG.WALL_T), 0, X(CFG.WALL_LEN), h);
+    sctx.strokeStyle = 'rgba(255,79,0,.5)'; sctx.setLineDash([3, 3]); sctx.beginPath(); sctx.moveTo(X(CFG.BOSS_T), 0); sctx.lineTo(X(CFG.BOSS_T), h); sctx.stroke();
+    sctx.strokeStyle = 'rgba(236,232,221,.25)'; sctx.beginPath(); sctx.moveTo(0, Y(0.5)); sctx.lineTo(w, Y(0.5)); sctx.stroke(); sctx.setLineDash([]);
+    sctx.fillStyle = 'rgba(236,232,221,.45)'; sctx.font = '9px "Martian Mono", monospace';
+    sctx.fillText('WALL', X(CFG.WALL_T) + 3, 10); sctx.fillText('BOSS', X(CFG.BOSS_T) + 3, 10); sctx.fillText('50%', 2, Y(0.5) - 3);
+    // future (ghost) and past (solid)
+    const tNow = R.s ? R.s.t : 0;
+    sctx.lineWidth = 1.5; sctx.strokeStyle = 'rgba(236,232,221,.22)'; sctx.beginPath();
+    R.pw.forEach(([t, p], i) => (i ? sctx.lineTo(X(t), Y(p)) : sctx.moveTo(X(t), Y(p)))); sctx.stroke();
+    sctx.lineWidth = 2; sctx.strokeStyle = '#ECE8DD'; sctx.beginPath();
+    let started = false;
+    for (const [t, p] of R.pw) { if (t > tNow) break; if (!started) { sctx.moveTo(X(t), Y(p)); started = true; } else sctx.lineTo(X(t), Y(p)); }
+    sctx.stroke();
+    // swing markers
+    for (const sw of R.swings) {
+      const x = X(sw.t);
+      sctx.fillStyle = sw.d < 0 ? '#FF4F00' : '#6FCF97';
+      sctx.beginPath(); sctx.arc(x, Y(pAt(sw.t)), 4, 0, 7); sctx.fill();
+    }
+    // playhead
+    sctx.fillStyle = '#FF4F00'; sctx.fillRect(X(tNow) - 1, 0, 2, h);
+  }
+  function pAt(t) {
+    if (!R.pw.length) return 0.5;
+    let lo = 0, hi = R.pw.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (R.pw[m][0] < t) lo = m + 1; else hi = m; }
+    return R.pw[lo][1];
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    // replay
+    if (R.s && inView.theatre) {
+      if (R.playing && !R.s.over) {
+        R.acc += dt * R.speed;
+        while (R.acc >= CFG.DT && !R.s.over) { step(R.s); R.acc -= CFG.DT; }
+        if (R.s.over) { R.playing = false; syncPlayBtn(); }
+      }
+      const [w, h] = fit(cv, cctx);
+      drawArena(cctx, R.s, w, h, Math.max(0.6, Math.min(1.35, w / 760)), R.overlays);
+      drawSpark();
+      const p = R.s.over ? (R.s.won ? 1 : 0) : pAt(R.s.t);
+      $('#ev-fill').style.height = `${p * 100}%`;
+      $('#ev-num').textContent = `${(p * 100).toFixed(0)}%`;
+      $('#hud-t').textContent = mmss(R.s.t);
+      $('#hud-hp').style.width = `${(R.s.hp / R.s.maxhp) * 100}%`;
+      $('#hud-hpn').textContent = `${Math.ceil(R.s.hp)}/${R.s.maxhp}`;
+      $('#hud-lv').textContent = R.s.lvl;
+      $('#hud-k').textContent = fmt(R.s.kills);
+      $('#hud-n').textContent = R.s.en.length;
+      $('#hud-build').innerHTML = UPG.filter((k) => R.s.up[k]).map((k) => `<span class="chipb${k === domKey() ? ' hot' : ''}">${UPG_LABEL[k].slice(0, 3)}<i>${R.s.up[k]}</i></span>`).join('');
+      if (R.s.over) $('#hud-end').textContent = R.s.won ? 'SURVIVED' : 'OVERRUN'; else $('#hud-end').textContent = '';
+    }
+    // lanes
+    if (inView.lanes) lanes.forEach((ln) => ln.tick(dt));
+    requestAnimationFrame(frame);
+  }
+  let _dom = null;
+  function domKey() { if (!_dom && L.finished) _dom = upgradeRows().sort((a, b) => b.d - a.d)[0].k; return _dom; }
+
+  /* ---------- live lanes (eye candy while the league runs; real sims, main thread) ---------- */
+  const lanes = [];
+  document.querySelectorAll('.lane canvas').forEach((c, i) => {
+    const ctx = c.getContext('2d');
+    const lab = c.parentElement.querySelector('.lane-lab');
+    const fresh = (seed, t0) => { const r = newRun(seed); while (r.t < t0 && !r.over) step(r); return r.over ? newRun(seed + 1) : r; };
+    let s = fresh(900001 + i * 104729, 70 + i * 22), acc = 0;
+    lanes.push({
+      tick(dt) {
+        acc += dt * 4;
+        let n = 0;
+        while (acc >= CFG.DT && n < 20) { step(s); acc -= CFG.DT; n++; if (s.over) { s = fresh(s.seed + 7, 45); } }
+        const [w, h] = fit(c, ctx);
+        drawArena(ctx, s, w, h, 0.42, null);
+        const p = L.model ? L.model.predict(features(s)) : null;
+        lab.innerHTML = `<span>#${s.seed}</span><span>${mmss(s.t)}</span><span>LV ${s.lvl}</span><span class="${p !== null && p < 0.35 ? 'hot' : ''}">${p === null ? 'P(win) …' : 'P(win) ' + (p * 100).toFixed(0) + '%'}</span>`;
+      }
+    });
+  });
+
+  const inView = { theatre: true, lanes: true };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { inView[e.target.dataset.view] = e.isIntersecting; }), { rootMargin: '100px' });
+    document.querySelectorAll('[data-view]').forEach((el) => io.observe(el));
+  }
+
+  /* ---------- copy MCP ---------- */
+  const MCP = JSON.stringify({ mcpServers: { metabreak: { command: 'npx', args: ['-y', 'github:makotec-xyz/metabreak', 'mcp'] } } }, null, 2);
+  document.querySelectorAll('[data-copy-mcp]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(MCP); } catch { const ta = document.createElement('textarea'); ta.value = MCP; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    const l = b.querySelector('.lbl') || b, o = l.textContent; l.textContent = 'Copied ✓'; setTimeout(() => (l.textContent = o), 1800);
+  }));
+
+  $('#st-total').textContent = fmt(N_RUNS);
+  $('#hero-n').textContent = fmt(N_RUNS);
+  $('#hero-n2').textContent = fmt(N_RUNS);
+  window.__arena = { L, R };
+  requestAnimationFrame(frame);
+  startLeague();
+})();
+
+</script>
+</body>
+</html>

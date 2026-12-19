@@ -49,6 +49,7 @@ const {
           <a href="/cli" class={currentPath === '/cli' ? 'active' : ''}>CLI</a>
           <a href="/studios" class={currentPath === '/studios' ? 'active' : ''}>Studios</a>
           <a href="/cases" class={currentPath.startsWith('/cases') ? 'active' : ''}>Cases</a>
+          <a href="/play/arena/">Arena</a>
           <a href="/play/archia" class={currentPath.startsWith('/play') ? 'active' : ''}>Play</a>
           <details class="mobile-menu">
             <summary aria-label="Open navigation menu">Menu</summary>
@@ -56,6 +57,7 @@ const {
               <a href="/cli">CLI Quickstart</a>
               <a href="/studios">Studios</a>
               <a href="/cases">Published Cases</a>
+              <a href="/play/arena/">Arena Lab</a>
               <a href="/play/archia">Play ARCHIA</a>
               <a href="/play/splendor">Play Splendor</a>
             </div>
@@ -79,6 +81,7 @@ const {
         <span>Built by <b>Makotec</b> · metabreak.dev</span>
         <div style="display:flex;gap:18px;flex-wrap:wrap;">
           <a href="https://github.com/makotec-xyz/metabreak" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/PufferAI/PufferLib" target="_blank" rel="noopener">Trained on PufferLib</a>
           <a href="/agents">/agents</a>
           <a href="/llms.txt">llms.txt</a>
           <a href="/manifests/archia-claim-manifest.json">archia-manifest.json</a>
