@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metabreak Arena Lab: 2,000 neural bots break an action game, live in your browser</title>
+<title>Metabreak Arena Lab: 2,000 trained bots break an action game, live in your browser</title>
 <meta name="description" content="A survivors-style action game, played 2,000 times across your CPU cores. Metabreak finds the overtuned build, the trap pick and the difficulty wall, trains a win-probability model, and replays the key runs with live odds.">
 <meta name="theme-color" content="#181816">
 <meta property="og:title" content="Watch 2,000 bots break an action game, live in your browser">
@@ -93,47 +93,6 @@ h1 .pip{display:inline-block;width:.2em;height:.2em;background:var(--orange);mar
 .lg-gem{background:var(--green);transform:scale(.6)}
 .lg-ray{height:2px!important;width:14px!important;background:var(--orange)}
 
-/* autopilot */
-.ap{border:1.5px solid var(--line);background:var(--plate);box-shadow:var(--lift)}
-.ap-head{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.ap-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
-.ap-knobs{border-right:1px solid var(--line);padding-bottom:8px}
-.ap-sub{display:flex;justify-content:space-between;gap:10px;padding:10px 14px 6px}
-.knob{display:grid;grid-template-columns:96px 1fr 150px;gap:10px;align-items:center;padding:7px 14px;border-top:1px solid var(--hair);font:500 11px/1.2 var(--mono)}
-.knob .kn{color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;font-size:10px}
-.knob .kv{text-align:right;color:var(--jet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stage.play{grid-template-columns:64px minmax(0,1fr)}
-.knob .kv i{font-style:normal;color:var(--dim)}
-.ktrack{position:relative;height:14px;border:1px solid var(--line);background:var(--recess)}
-.ktrack::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--dim)}
-.ktrack i{position:absolute;top:2px;bottom:2px;background:var(--orange);transition:left .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
-.ktrack b{position:absolute;top:-4px;width:3px;height:20px;background:var(--jet);transform:translateX(-1.5px);transition:left .45s cubic-bezier(.2,.7,.2,1)}
-.ap-main{min-width:0}
-#ap-chart{width:100%;height:170px;display:block;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--recess)}
-.bar2{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;padding:5px 14px;font:500 11px/1 var(--mono)}
-.bar2 span{color:var(--ink-2)}
-.bar2.tgt span{color:var(--jet);font-weight:700}
-.bar2.tgt span::before{content:"● ";color:var(--orange)}
-.knob.fixed{opacity:.38}
-.bar2 b{text-align:right;font-weight:500}
-.btrack{position:relative;height:12px}
-.btrack .band{position:absolute;top:0;bottom:0;left:calc(50% - 13.333%);width:26.666%;background:rgba(111,207,151,.14);border-left:1px solid rgba(111,207,151,.5);border-right:1px solid rgba(111,207,151,.5)}
-.btrack .zero{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--line)}
-.btrack .ghost{position:absolute;top:3px;height:6px;background:rgba(236,232,221,.18)}
-.btrack .cur{position:absolute;top:2px;height:8px;background:var(--orange);transition:left .45s,width .45s}
-.btrack .cur.ok{background:var(--green)}
-.ap-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:8px}
-.ap-row>div{padding:12px 14px}
-.ap-row>div+div{border-left:1px solid var(--hair)}
-.ap-big{font:500 clamp(22px,2.4vw,32px)/1.05 var(--mono);letter-spacing:-.05em;margin-top:6px;white-space:nowrap}
-.ap-big small{font-size:.5em;color:var(--dim);letter-spacing:0}
-.ap-proof{border-top:1px solid var(--line)}
-.ap-proof-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0}
-.ap-proof-grid>div{padding:6px 14px 14px;min-width:0}
-.ap-notes{border-left:1px solid var(--hair)}
-.ap-guard{margin-top:12px;color:var(--ink-2);font-size:13px;border-top:1px solid var(--hair);padding-top:10px}
-.ap-guard b{color:var(--orange-ink)}
-.ap-notes pre{font:400 11.5px/1.75 var(--mono);color:var(--jet);background:var(--recess);border:1px solid var(--hair);border-left:3px solid var(--orange);padding:12px;margin:10px 0 12px;white-space:pre-wrap}
 /* play */
 .pl-over{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);backdrop-filter:blur(2px);z-index:5}
 .pl-over[hidden]{display:none}
@@ -141,6 +100,9 @@ h1 .pip{display:inline-block;width:.2em;height:.2em;background:var(--orange);mar
 .pl-card-big h3{font-size:clamp(22px,2.4vw,30px);font-weight:700;line-height:1.05}
 .pl-card-big p{color:var(--ink-2)}
 .pl-btns{display:flex;gap:10px;flex-wrap:wrap}
+.pl-keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 11px/1 var(--mono);color:var(--dim)}
+.pl-keys .kk{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1.5px solid var(--jet);border-bottom-width:3px;color:var(--jet);font-weight:700}
+.pl-keys i{font-style:normal;text-transform:uppercase;letter-spacing:.08em;margin:0 10px 0 4px}
 .pl-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pl-choice{appearance:none;cursor:pointer;text-align:left;background:var(--recess);border:1.5px solid var(--line);color:var(--jet);padding:12px;display:flex;flex-direction:column;gap:6px;font:400 13px/1.3 var(--body)}
 .pl-choice:hover,.pl-choice:focus-visible{border-color:var(--orange);outline:none}
@@ -148,8 +110,9 @@ h1 .pip{display:inline-block;width:.2em;height:.2em;background:var(--orange);mar
 .pl-choice .k{font:600 10px/1 var(--mono);color:var(--dim);letter-spacing:.08em}
 .pl-choice .flag{font:600 9.5px/1 var(--mono);letter-spacing:.08em;color:var(--orange-ink);text-transform:uppercase}
 #pl-canvas{touch-action:none;outline:none}
-@media (max-width:900px){.ap-grid,.ap-proof-grid{grid-template-columns:minmax(0,1fr)}.ap-knobs{border-right:0;border-bottom:1px solid var(--line)}.ap-notes{border-left:0;border-top:1px solid var(--hair)}}
-@media (max-width:640px){.stage.play{grid-template-columns:40px minmax(0,1fr)}.knob{grid-template-columns:78px 1fr 118px;gap:6px;padding:6px 10px}.pl-choices{grid-template-columns:minmax(0,1fr)}.ap-row{grid-template-columns:minmax(0,1fr)}.ap-row>div+div{border-left:0;border-top:1px solid var(--hair)}}
+.stage.play{grid-template-columns:64px minmax(0,1fr)}
+.stage.play .screen canvas{max-height:70vh}
+@media (max-width:640px){.stage.play{grid-template-columns:40px minmax(0,1fr)}.stage.play .screen canvas{aspect-ratio:4/5}.pl-choices{grid-template-columns:minmax(0,1fr)}.pl-keys{display:none}.pl-card-big{padding:16px;gap:10px}.pl-card-big h3{font-size:22px}.pl-choice{padding:10px}}
 
 /* sections */
 .sec{padding:clamp(48px,6vw,88px) 0;border-top:1px solid var(--line)}
@@ -324,7 +287,7 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
   <div class="wrap">
     <a class="brand" href="/"><span class="mk" aria-hidden="true"></span><span class="w">metabreak</span><span class="m">ARENA LAB</span></a>
     <span class="sp"></span>
-    <nav aria-label="Sections"><a href="#findings">Findings</a><a href="#replay">Replay</a><a href="#autopilot">Autopilot</a><a href="#play">Play</a><a href="#hood">Under the hood</a></nav>
+    <nav aria-label="Sections"><a href="#findings">Findings</a><a href="#replay">Replay</a><a href="#play">Play</a><a href="#hood">Under the hood</a></nav>
     <a class="key pri sm" href="/studios">Test your game</a>
   </div>
 </header>
@@ -334,8 +297,8 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
   <div class="wrap hero-grid">
     <div>
       <div class="tag"><span class="label"><b>01</b> / Live in your browser</span><span class="rule"></span><span class="label">No server · real sim</span></div>
-      <h1>Watch <span id="hero-n">2,000</span> neural bots break a game. Then watch the autopilot patch it<span class="pip" aria-hidden="true"></span></h1>
-      <p class="sub"><b>Arena</b> is a survivors-style game we wrote for this demo. Right now your CPU is running <b id="hero-n2">2,000</b> games, played by a <b>trained neural policy</b> (142 INT8 weights). Metabreak finds the <b>overtuned build</b>, the <b>trap pick</b> and the <b>difficulty wall</b>. Then an <b>autopilot</b> drafts a balance patch, tests it on fresh seeds, and hands you the controller.</p>
+      <h1>Watch <span id="hero-n">2,000</span> trained bots break a game. Then try to beat them<span class="pip" aria-hidden="true"></span></h1>
+      <p class="sub"><b>Arena</b> is a survivors-style game we wrote for this demo. Right now your CPU is running <b id="hero-n2">2,000</b> games, played by bots driven by a tiny neural network we trained with evolution strategies. Metabreak finds the <b>overtuned build</b>, the <b>trap pick</b> and the <b>difficulty wall</b>, replays every run bit-exactly, and then hands <b>you</b> the controller.</p>
       <div class="stats" aria-live="polite">
         <div><div class="label">Runs of <span id="st-total">2,000</span></div><div class="v"><span id="st-runs">0</span></div></div>
         <div><div class="label">Gameplay simulated</div><div class="v"><span id="st-hours">0.0</span><small> h</small></div></div>
@@ -344,12 +307,13 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
         <div class="prog"><div class="track"><i id="st-bar"></i></div><span class="label" id="st-phase">starting…</span></div>
       </div>
       <div class="acts">
-        <a class="key pri" href="#replay">Jump to replay</a>
+        <a class="key pri" href="#play">Play it yourself</a>
+        <a class="key" href="#replay">Watch the replays</a>
         <button type="button" class="key" data-copy-mcp><span class="lbl">Copy MCP for Claude / Cursor</span></button>
       </div>
     </div>
     <div class="lanes" data-view="lanes">
-      <div class="lanes-head"><span class="label"><b>Live lanes</b> · 6 neural bots, 4× speed</span><span class="chip hot">Real sims</span></div>
+      <div class="lanes-head"><span class="label"><b>Live lanes</b> · 6 of the bots, 4× speed</span><span class="chip hot">Real sims</span></div>
       <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
       <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
       <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
@@ -433,76 +397,26 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
   </div>
 </section>
 
-<section class="sec" id="autopilot">
-  <div class="wrap">
-    <div class="sh"><span class="label"><b>04</b> / Autopilot</span><h2>Finding the problem is half the job. The autopilot drafts the fix.</h2><p>The goal is to fix what the league found: the two most overtuned upgrades, the worst trap pick, and the wall, without changing how often players survive overall. Each round the rebalancer pushes those knobs against their measured effect, tries random variations around that, and keeps the best patch. Every candidate plays the same 1,200 seeds, so they compete on the patch, not on luck. Then the winner is re-tested on fresh seeds it never saw.</p></div>
-    <div class="ap needs-model" data-view="ap">
-      <div class="ap-head">
-        <span class="label"><b id="ap-status">Waiting for the league…</b></span>
-        <span class="label" id="ap-ticker">—</span>
-      </div>
-      <div class="ap-grid">
-        <div class="ap-knobs">
-          <div class="ap-sub"><span class="label"><b>Knobs</b> · original → patch</span></div>
-          <div id="ap-knobs"></div>
-        </div>
-        <div class="ap-main">
-          <div class="ap-sub"><span class="label"><b>Objective</b> · lower is better · each dot is a candidate patch</span><span class="label" id="ap-obj">—</span></div>
-          <canvas id="ap-chart" aria-label="Optimisation progress"></canvas>
-          <div class="ap-sub"><span class="label"><b>Upgrade effect</b> · took vs passed at first offer · shaded = ±8 pp target band · ● = targeted</span></div>
-          <div id="ap-bars"></div>
-          <div class="ap-row">
-            <div><span class="label">Deaths in the wall</span><div class="ap-big" id="ap-wall">—</div></div>
-            <div><span class="label">Survival rate</span><div class="ap-big" id="ap-wr">—</div></div>
-            <div><span class="label">Games simulated</span><div class="ap-big" id="ap-runs">—</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="ap-proof" id="ap-proof" hidden>
-        <div class="ap-sub"><span class="label"><b>Proof</b> · original build (league) vs patched build on <span id="ap-hold-n">2,000</span> fresh holdout seeds</span><span class="chip ok" id="ap-proof-chip">Verifying</span></div>
-        <div class="ap-proof-grid">
-          <div style="overflow-x:auto"><table><thead><tr><th>Upgrade</th><th style="text-align:right">Original Δ</th><th style="text-align:right">Patched Δ</th><th>Patched 95% CI</th><th>Verdict</th></tr></thead><tbody id="ap-table"></tbody></table></div>
-          <div class="ap-notes">
-            <span class="label"><b>Patch notes</b> · generated from the diff</span>
-            <pre id="ap-notes"></pre>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button type="button" class="key sm" id="ap-copy"><span class="lbl">Copy patch.json</span></button>
-              <a class="key sm" href="#play">Play the patched build →</a>
-            </div>
-            <p class="ap-guard" id="ap-trade" hidden></p>
-            <p class="ap-guard"><b>Guardrail, learned the hard way:</b> our first autopilot "balanced" Arena by making it unwinnable. Survival fell to 0.5% and every upgrade looked equally useless. Goodhart's law, live. Survival is now pinned near 40% inside the objective, and weapon nerfs are capped so the fix can't be "delete the weapons".</p>
-          </div>
-        </div>
-      </div>
-      <div class="controls">
-        <button type="button" class="key sm pri" id="ap-run">Run autopilot</button>
-        <button type="button" class="key sm" id="ap-live">Re-run the whole search live in this tab</button>
-        <span class="label" id="ap-note">Shown: the search trace computed on our 12-thread box. The final patch is re-verified live on your CPU.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="play">
   <div class="wrap">
-    <div class="sh"><span class="label"><b>05</b> / Your turn</span><h2>Now you play. The model scores you live.</h2><p>Same deterministic engine, same eval bar, trained on the bots' games. Move with WASD or arrow keys (or drag on mobile) and choose upgrades with 1/2/3. At the end you see where you rank against the league's bots on that build, and you get a link that replays your run bit-exactly.</p></div>
+    <div class="sh"><span class="label"><b>04</b> / Your turn</span><h2>Your turn. The model scores you live.</h2><p>Same deterministic engine, same eval bar, trained on the bots' games. Move with WASD or the arrow keys (drag on mobile) and pick upgrades with 1/2/3. When you die (you will), you see how many of the 2,000 bots you outlasted, and you get a link that replays your run bit-exactly.</p></div>
     <div class="theatre" data-view="play">
       <div class="stage play">
         <div class="evbar"><span id="pl-num">50%</span><div class="evtrack"><i id="pl-fill" style="height:50%"></i></div><span class="label">P(win)</span></div>
         <div class="screen" id="pl-screen">
           <canvas id="pl-canvas" aria-label="Play Arena" tabindex="0"></canvas>
           <div class="hud">
-            <div class="l"><span class="t" id="pl-t">0:00</span><span class="hide-sm">HP</span><span class="hpbar"><i id="pl-hp" style="width:100%"></i></span><span>LV <b id="pl-lv">1</b></span><span class="hide-sm">KO <b id="pl-k">0</b></span><span class="hide-sm">BUILD <b id="pl-build">—</b></span></div>
+            <div class="l"><span class="t" id="pl-t">0:00</span><span class="hide-sm">HP</span><span class="hpbar"><i id="pl-hp" style="width:100%"></i></span><span>LV <b id="pl-lv">1</b></span><span class="hide-sm">KO <b id="pl-k">0</b></span><span class="hide-sm">SEED <b id="pl-build">—</b></span></div>
           </div>
           <div class="pl-over" id="pl-start">
             <div class="pl-card-big">
-              <span class="label"><b>Arena</b> · 5:00 to survive</span>
-              <h3>Pick a build to play</h3>
+              <span class="label"><b>Arena</b> · survive 5:00 · <span id="pl-bench">the bots survive about 2 in 5 runs</span></span>
+              <h3>Think you can outlast the bots?</h3>
+              <div class="pl-keys"><span class="kk">W</span><span class="kk">A</span><span class="kk">S</span><span class="kk">D</span><i>move</i><span class="kk">1</span><span class="kk">2</span><span class="kk">3</span><i>upgrade</i><span class="kk">P</span><i>pause</i></div>
               <div class="pl-btns">
-                <button type="button" class="key pri" data-play="p">Play the patched build</button>
-                <button type="button" class="key" data-play="o">Play the original</button>
+                <button type="button" class="key pri" data-play="o">Start run</button>
               </div>
-              <span class="label">WASD / arrows · drag on touch · 1 2 3 picks upgrades · P pauses</span>
+              <span class="label">On touch, drag anywhere on the arena to move. Weapons fire automatically.</span>
             </div>
           </div>
           <div class="pl-over" id="pl-cards" hidden><div class="pl-card-big"><span class="label"><b>Level up</b> · choose one</span><div class="pl-choices" id="pl-choices"></div></div></div>
@@ -513,6 +427,7 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
               <p id="pl-end-p"></p>
               <div class="pl-btns">
                 <button type="button" class="key pri" id="pl-share"><span class="lbl">Copy replay link</span></button>
+                <button type="button" class="key" id="pl-watch">Watch it back</button>
                 <button type="button" class="key" id="pl-again">Play again</button>
               </div>
               <span class="label mono" id="pl-end-hash"></span>
@@ -526,7 +441,7 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
 
 <section class="sec" id="hood">
   <div class="wrap">
-    <div class="sh"><span class="label"><b>06</b> / Under the hood</span><h2>The full balance sheet, the model, and the proof it's deterministic.</h2></div>
+    <div class="sh"><span class="label"><b>05</b> / Under the hood</span><h2>The full balance sheet, the model, and the proof it's deterministic.</h2></div>
     <div class="hood">
       <div class="panel">
         <div class="ph"><span class="label"><b>Upgrade effects</b> · took at first offer vs passed</span><span class="label">Newcombe 95% CI</span></div>
@@ -562,7 +477,7 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
     <div class="method" style="margin-top:0;border-top:0">
       <div><span class="label"><b>E</b> · Bot brain</span><h3 id="b-arch">142-param INT8 MLP</h3><p id="b-desc">A shared per-ray scorer reads 9 features on each of 16 directions and picks where to move, 10 times a second.</p></div>
       <div><span class="label"><b>F</b> · How it learned</span><h3 id="b-train">Evolution strategies</h3><p id="b-train-p">Trained offline on the same sim.js you're running now, so its behaviour in your tab is bit-identical.</p></div>
-      <div><span class="label"><b>G</b> · Autopilot</span><h3>Controller + local search</h3><p>A proportional step per upgrade plus random variations, all scored on a fixed seed set. The winning patch is re-tested on fresh seeds, and we report both scores so you can spot overfitting.</p></div>
+      <div><span class="label"><b>G</b> · Your runs</span><h3>Inputs, not video</h3><p>A shared run is just a seed plus your input stream, a few hundred bytes. Anyone who opens the link re-simulates it and gets the same end-state hash.</p></div>
       <div><span class="label"><b>H</b> · Honest scope</span><h3>Upgrade picks stay blind</h3><p>The policy only learns to move. Upgrades are still picked uniformly from what's offered, so "took vs passed" stays a clean comparison.</p></div>
     </div>
   </div>
@@ -570,9 +485,9 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
 
 <section class="sec">
   <div class="wrap cta">
-    <div><span class="label"><b>07</b> / <span class="o">Point it at your game</span></span><h2>Your game has a <span id="cta-wall">2:10</span> wall too. Let's find it before your players do.</h2></div>
+    <div><span class="label"><b>06</b> / <span class="o">Point it at your game</span></span><h2>Your game has a <span id="cta-wall">2:10</span> wall too. Let's find it before your players do.</h2></div>
     <div>
-      <p>Arena is a toy we built in a day. Its bots move with a tiny ES-trained network, and the autopilot tunes Arena's own numbers. On real games the same loop runs through a small adapter (reset, step, observe), and studio evals train full self-play agents with <a href="https://github.com/PufferAI/PufferLib" target="_blank" rel="noopener" style="color:var(--orange-ink)">PufferLib</a> against your build.</p>
+      <p>Arena is a toy we built in a day, and its bots move with a tiny ES-trained network. On real games the same loop runs through a small adapter (reset, step, observe), and studio evals train full self-play agents with <a href="https://github.com/PufferAI/PufferLib" target="_blank" rel="noopener" style="color:var(--orange-ink)">PufferLib</a> against your build.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="key pri" href="/studios">Free feasibility check</a>
         <button type="button" class="key" data-copy-mcp><span class="lbl">Copy MCP config</span></button>
@@ -1236,7 +1151,7 @@ function apCompactRun(s) {
 if (typeof module !== 'undefined') module.exports = { AP, apParams, apMetrics, apObjective, apOptimize, apCompact, apCompactRun };
 
 const POLICY_JSON = {"arch":"per-ray MLP 9->12 ReLU->1 + linear skip, shared across 16 rays","params":142,"q":[-13,-21,-15,-42,50,81,-37,67,39,17,2,-30,-42,18,-5,52,-96,-19,8,34,12,45,22,22,0,11,-19,-42,-47,-31,38,-40,63,60,20,28,6,46,-43,46,28,3,39,-51,-2,-82,-11,19,77,-62,-4,-42,14,44,-23,15,-15,-33,47,-57,1,45,68,-23,2,-50,-86,0,-8,-27,7,-15,-14,-33,127,27,21,-33,29,-75,-24,41,65,37,51,10,11,10,-100,8,42,56,36,-26,-48,-119,52,55,16,-39,6,-83,-17,-23,-62,54,58,-17,127,37,-38,-56,37,-122,40,53,-27,-14,-88,-12,-67,-1,6,27,63,127,81,-54,-26,-87,23,-11,-127,-86,0,10,6,-127,-3,3,0,1],"scale":[0.0041302364854232925,0.00202972464309507,0.0020064801563150513,0.0005570852855263971,0.07727970639327056],"group":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,4,4,4,4,4,4,4,4,4],"trainedGen":30,"gens":60,"scripted":{"win":0.33203125,"t":194.29791666667055},"valSeeds":256,"valBest":{"win":0.41796875,"t":205.42721354167315,"quantized":true},"method":"OpenAI-ES, antithetic, rank-centered, Adam","seedsPerCandidate":16,"pop":32,"sigma":0.04,"test":{"seeds":512,"neural":{"win":0.39453125,"t":202.62526041667346},"scripted":{"win":0.328125,"t":193.98743489583816}}};
-const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":493.994,"threads":12,"targets":["nova","orbit","swift"],"P":{"baseRate":0.95,"rateSlope":0.02147355252396509,"wallRate":5.310725808640148,"hpGrowth":140,"boltBase":9,"boltPer":4,"whipBase":13,"whipPer":6,"orbitDmg":9.821653132229121,"orbitExp":1.7,"orbitHitR":11.458595320933975,"novaBase":2.759199160887214,"novaPer":2.0693993706654106,"swiftPct":0.091122814137397,"vigorHp":20,"magnetPct":0.25,"hasteMul":0.92,"mightPct":0.1},"z":[0,0,-0.20031719818559907,-0.3713538825939636,0.600185197094694,0,0,0,0,-0.5274960642970011,-0.2653824474186963],"trace":[{"gen":0,"targets":["nova","orbit","swift"],"cands":[{"z":[0,0,0,0,0,0,0,0,0,0,0],"obj":0.26192}],"best":{"z":[0,0,0,0,0,0,0,0,0,0,0],"obj":0.26192,"m":{"wr":0.4075,"wall":0.729957805907173,"delta":{"bolt":0.05309205350118018,"whip":0.021757609553083257,"orbit":0.22046516421602308,"nova":0.3277562789285986,"swift":-0.14020688618645893,"vigor":-0.09497442387807836,"magnet":-0.05616865134311827,"haste":-0.10264082131089808,"might":-0.11069947813803838}}}},{"gen":1,"cands":[{"z":[0,0,-0.1308,-0.0965,0.143,0,0,0,0,-0.0921,0.0582],"obj":0.25235},{"z":[0,0,-0.194,-0.22,0.1234,0,0,0,0,-0.1815,0.0206],"obj":0.2715},{"z":[0,0,-0.2883,-0.2202,0.0043,0,0,0,0,-0.1191,-0.0284],"obj":0.30665},{"z":[0,0,-0.4574,-0.3247,0.1467,0,0,0,0,-0.3329,0.0885],"obj":0.38371}],"best":{"z":[0,0,-0.1308,-0.0965,0.143,0,0,0,0,-0.0921,0.0582],"obj":0.25235,"m":{"wr":0.3491666666666667,"wall":0.6991037131882202,"delta":{"bolt":0.040352037111301364,"whip":-0.02249891313798802,"orbit":0.17578919534618825,"nova":0.3333078563681494,"swift":-0.19233444559815316,"vigor":-0.14538488146236328,"magnet":-0.11026420079260241,"haste":-0.09757127557863371,"might":-0.0746022093848181}}}},{"gen":2,"cands":[{"z":[0,0,-0.23,-0.2417,0.1774,0,0,0,0,-0.3022,-0.015],"obj":0.22317},{"z":[0,0,-0.3118,-0.3327,0.3484,0,0,0,0,-0.3846,0.0181],"obj":0.27525},{"z":[0,0,-0.1961,-0.3393,0.4448,0,0,0,0,-0.1324,-0.1375],"obj":0.27802},{"z":[0,0,-0.2777,-0.3055,0.3038,0,0,0,0,-0.2483,-0.0746],"obj":0.30675}],"best":{"z":[0,0,-0.23,-0.2417,0.1774,0,0,0,0,-0.3022,-0.015],"obj":0.22317,"m":{"wr":0.2841666666666667,"wall":0.6426076833527358,"delta":{"bolt":0.10852800569308763,"whip":-0.045091355331333516,"orbit":0.14529301998539632,"nova":0.2170215465448656,"swift":-0.14386970044197084,"vigor":-0.06682094501243435,"magnet":-0.14931881108238443,"haste":-0.06686716791979952,"might":-0.09315549315549318}}}},{"gen":3,"cands":[{"z":[0,0,-0.4515,-0.2614,0.3516,0,0,0,0,-0.4332,-0.2619],"obj":0.28895},{"z":[0,0,-0.2869,-0.3795,0.329,0,0,0,0,-0.4184,-0.2587],"obj":0.31215},{"z":[0,0,-0.3367,-0.4627,0.4017,0,0,0,0,-0.4951,-0.1526],"obj":0.34741},{"z":[0,0,-0.3454,-0.4141,0.2917,0,0,0,0,-0.4227,-0.2136],"obj":0.38442}],"best":{"z":[0,0,-0.23,-0.2417,0.1774,0,0,0,0,-0.3022,-0.015],"obj":0.22317,"m":{"wr":0.2841666666666667,"wall":0.6426076833527358,"delta":{"bolt":0.10852800569308763,"whip":-0.045091355331333516,"orbit":0.14529301998539632,"nova":0.2170215465448656,"swift":-0.14386970044197084,"vigor":-0.06682094501243435,"magnet":-0.14931881108238443,"haste":-0.06686716791979952,"might":-0.09315549315549318}}}},{"gen":4,"cands":[{"z":[0,0,-0.2773,-0.3394,0.2854,0,0,0,0,-0.325,-0.1413],"obj":0.28367},{"z":[0,0,-0.3176,-0.3565,0.2458,0,0,0,0,-0.4274,-0.2578],"obj":0.31971},{"z":[0,0,-0.3396,-0.4054,0.286,0,0,0,0,-0.4166,-0.2037],"obj":0.33094},{"z":[0,0,-0.3694,-0.4051,0.3114,0,0,0,0,-0.4412,-0.1027],"obj":0.34539}],"best":{"z":[0,0,-0.23,-0.2417,0.1774,0,0,0,0,-0.3022,-0.015],"obj":0.22317,"m":{"wr":0.2841666666666667,"wall":0.6426076833527358,"delta":{"bolt":0.10852800569308763,"whip":-0.045091355331333516,"orbit":0.14529301998539632,"nova":0.2170215465448656,"swift":-0.14386970044197084,"vigor":-0.06682094501243435,"magnet":-0.14931881108238443,"haste":-0.06686716791979952,"might":-0.09315549315549318}}}},{"gen":5,"cands":[{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101},{"z":[0,0,-0.3575,-0.3027,0.2308,0,0,0,0,-0.492,-0.0997],"obj":0.28643},{"z":[0,0,-0.3342,-0.3973,0.2805,0,0,0,0,-0.4109,-0.1942],"obj":0.31878},{"z":[0,0,-0.2409,-0.506,0.3113,0,0,0,0,-0.3919,-0.1903],"obj":0.35625}],"best":{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101,"m":{"wr":0.28583333333333333,"wall":0.6371061843640606,"delta":{"bolt":0.10666321571334081,"whip":0.04072052363473183,"orbit":0.14425671751918073,"nova":0.2393131648301632,"swift":-0.1119972674696238,"vigor":-0.1446086990261126,"magnet":-0.1108202443280977,"haste":-0.0821875372334088,"might":-0.12437055544877956}}}},{"gen":6,"cands":[{"z":[0,0,-0.383,-0.3764,0.553,0,0,0,0,-0.4384,-0.2044],"obj":0.28532},{"z":[0,0,-0.3942,-0.412,0.5542,0,0,0,0,-0.4995,-0.3514],"obj":0.3945},{"z":[0,0,-0.3912,-0.4923,0.4256,0,0,0,0,-0.4816,-0.3017],"obj":0.46884},{"z":[0,0,-0.3351,-0.5165,0.4468,0,0,0,0,-0.5332,-0.3897],"obj":0.46935}],"best":{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101,"m":{"wr":0.28583333333333333,"wall":0.6371061843640606,"delta":{"bolt":0.10666321571334081,"whip":0.04072052363473183,"orbit":0.14425671751918073,"nova":0.2393131648301632,"swift":-0.1119972674696238,"vigor":-0.1446086990261126,"magnet":-0.1108202443280977,"haste":-0.0821875372334088,"might":-0.12437055544877956}}}},{"gen":7,"cands":[{"z":[0,0,-0.3973,-0.321,0.626,0,0,0,0,-0.4263,-0.3338],"obj":0.34486},{"z":[0,0,-0.3893,-0.4039,0.5504,0,0,0,0,-0.4944,-0.3429],"obj":0.36177},{"z":[0,0,-0.4393,-0.4001,0.5878,0,0,0,0,-0.514,-0.3614],"obj":0.38918},{"z":[0,0,-0.4086,-0.558,0.5681,0,0,0,0,-0.4141,-0.3462],"obj":0.52532}],"best":{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101,"m":{"wr":0.28583333333333333,"wall":0.6371061843640606,"delta":{"bolt":0.10666321571334081,"whip":0.04072052363473183,"orbit":0.14425671751918073,"nova":0.2393131648301632,"swift":-0.1119972674696238,"vigor":-0.1446086990261126,"magnet":-0.1108202443280977,"haste":-0.0821875372334088,"might":-0.12437055544877956}}}},{"gen":8,"cands":[{"z":[0,0,-0.4305,-0.3377,0.4106,0,0,0,0,-0.4563,-0.2918],"obj":0.31615},{"z":[0,0,-0.3846,-0.3961,0.5468,0,0,0,0,-0.4896,-0.3348],"obj":0.3564},{"z":[0,0,-0.3507,-0.4075,0.5241,0,0,0,0,-0.4426,-0.478],"obj":0.39568},{"z":[0,0,-0.3394,-0.5162,0.5415,0,0,0,0,-0.3777,-0.3627],"obj":0.40515}],"best":{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101,"m":{"wr":0.28583333333333333,"wall":0.6371061843640606,"delta":{"bolt":0.10666321571334081,"whip":0.04072052363473183,"orbit":0.14425671751918073,"nova":0.2393131648301632,"swift":-0.1119972674696238,"vigor":-0.1446086990261126,"magnet":-0.1108202443280977,"haste":-0.0821875372334088,"might":-0.12437055544877956}}}},{"gen":9,"cands":[{"z":[0,0,-0.2003,-0.3714,0.6002,0,0,0,0,-0.5275,-0.2654],"obj":0.20525},{"z":[0,0,-0.417,-0.334,0.5546,0,0,0,0,-0.5496,-0.2776],"obj":0.2478},{"z":[0,0,-0.3861,-0.427,0.5289,0,0,0,0,-0.5918,-0.3327],"obj":0.3615},{"z":[0,0,-0.3802,-0.3888,0.5434,0,0,0,0,-0.4851,-0.3271],"obj":0.37854}],"best":{"z":[0,0,-0.2003,-0.3714,0.6002,0,0,0,0,-0.5275,-0.2654],"obj":0.20525,"m":{"wr":0.29083333333333333,"wall":0.6498237367802585,"delta":{"bolt":0.06518376565601264,"whip":0.07013242637955741,"orbit":0.20164663562086946,"nova":0.12064115418894827,"swift":-0.10102453409540024,"vigor":-0.11050883486116644,"magnet":-0.07855360773028489,"haste":-0.03040193053247886,"might":-0.12452322407016592}}}},{"gen":10,"cands":[{"z":[0,0,-0.3122,-0.4383,0.6562,0,0,0,0,-0.6141,-0.404],"obj":0.27837},{"z":[0,0,-0.2552,-0.508,0.6901,0,0,0,0,-0.689,-0.4137],"obj":0.30617},{"z":[0,0,-0.3762,-0.485,0.7431,0,0,0,0,-0.6939,-0.3737],"obj":0.31059},{"z":[0,0,-0.3634,-0.4538,0.6687,0,0,0,0,-0.6597,-0.4167],"obj":0.35346}],"best":{"z":[0,0,-0.2003,-0.3714,0.6002,0,0,0,0,-0.5275,-0.2654],"obj":0.20525,"m":{"wr":0.29083333333333333,"wall":0.6498237367802585,"delta":{"bolt":0.06518376565601264,"whip":0.07013242637955741,"orbit":0.20164663562086946,"nova":0.12064115418894827,"swift":-0.10102453409540024,"vigor":-0.11050883486116644,"magnet":-0.07855360773028489,"haste":-0.03040193053247886,"might":-0.12452322407016592}}}}],"holdoutNode":{"base":{"wr":0.433,"wall":0.7407407407407407,"delta":{"bolt":0.05443233317705892,"whip":0.014306440198159964,"orbit":0.2956891383991702,"nova":0.2833157174949899,"swift":-0.21024466249930435,"vigor":-0.10342120505689245,"magnet":-0.08324353382148264,"haste":-0.07919281970965603,"might":-0.07617119450068272}},"patched":{"wr":0.2785,"wall":0.656964656964657,"delta":{"bolt":0.07968885132478964,"whip":0.029629297369496488,"orbit":0.16821218859907613,"nova":0.1852969609595308,"swift":-0.09829751146471369,"vigor":-0.1041409994802395,"magnet":-0.11226543856077426,"haste":-0.04765005942637579,"might":-0.13537198587365812}}}};
+const AP_TRACE = null;
 
 </script>
 <script>
@@ -1571,15 +1486,16 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
     FEATURED.push({ r: rndRun, start: 60, title: 'Random run', blurb: `Seed ${rndRun.seed}, picked blind from the league.` });
     const sh = sharedRun();
     if (sh) FEATURED.unshift(sh);
+    $('#pl-bench').textContent = `the bots survive ${Math.round((L.wins / L.done) * 100)}% of runs`;
     const sel = $('#rp-pick');
-    sel.innerHTML = FEATURED.map((f, i) => `<button type="button" class="rp-tab${i === 0 ? ' on' : ''}" data-i="${i}"><b>${f.title}</b><span>${f.r.won ? 'Survived' : 'Died ' + mmss(f.r.t)}</span></button>`).join('');
+    sel.innerHTML = FEATURED.map((f, i) => `<button type="button" class="rp-tab${i === 0 ? ' on' : ''}" data-i="${i}"><b>${f.title}</b><span>${f.opts && f.opts.human ? 'Human · re-simulated' : f.r.won ? 'Survived' : 'Died ' + mmss(f.r.t)}</span></button>`).join('');
+    sel.style.gridTemplateColumns = `repeat(${Math.min(FEATURED.length, 5)}, minmax(0, 1fr))`;
     sel.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
       sel.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
       loadReplay(FEATURED[+b.dataset.i]);
     }));
     loadReplay(FEATURED[0]);
     if (sh) setTimeout(() => $('#replay').scrollIntoView({ behavior: 'smooth' }), 400);
-    if (inView.ap && !APS.running && !APS.done) apReplayTrace();
   }
 
   function verifyDeterminism() {
@@ -1884,7 +1800,7 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
 
   const inView = { theatre: true, lanes: true, play: true, ap: false };
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { inView[e.target.dataset.view] = e.isIntersecting; if (e.target.dataset.view === 'ap' && e.isIntersecting && L.model && !APS.running && !APS.done) apReplayTrace(); }), { rootMargin: '100px' });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { inView[e.target.dataset.view] = e.isIntersecting; }), { rootMargin: '100px' });
     document.querySelectorAll('[data-view]').forEach((el) => io.observe(el));
   }
 
@@ -1935,169 +1851,6 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
     return POOL;
   }
 
-  /* ================= AUTOPILOT ================= */
-  const APS = { running: false, done: false, P: null, z: null, runs: 0, verify: null, live: false, trace: [], targets: [] };
-  const KN = AP.KNOBS;
-  const KNOB_LABEL = { bolt: 'Bolt dmg', whip: 'Whip dmg', orbit: 'Orbit power', nova: 'Nova dmg', swift: 'Swift speed', vigor: 'Vigor HP', magnet: 'Magnet range', haste: 'Haste CDR', might: 'Might dmg', wall: 'Wall surge', pressure: 'Spawn ramp' };
-  const kval = (d, P) => (d.oneMinus ? 1 - P[d.show] : P[d.show]);
-  const fmtK = (d, v) => (d.show.endsWith('Pct') || d.oneMinus ? `${(v * 100).toFixed(1)}%` : d.show === 'rateSlope' ? v.toFixed(4) : v.toFixed(v < 10 ? 2 : 1));
-
-  function leagueCompact() {
-    return L.runs.map((r) => {
-      const first = {}, seen = new Set();
-      for (const [u, off] of r.picks) for (const k of off) if (!seen.has(k)) { seen.add(k); first[k] = u === k ? 1 : 0; }
-      return { won: r.won, t: r.t, first };
-    });
-  }
-
-  function apInitUI() {
-    $('#ap-knobs').innerHTML = KN.map((d) => `<div class="knob" data-k="${d.k}"><span class="kn">${KNOB_LABEL[d.k]}</span><div class="ktrack"><i style="left:50%;width:0"></i><b style="left:50%"></b></div><span class="kv">${fmtK(d, kval(d, DEFAULT_P))} <i>→</i> <span class="cur">${fmtK(d, kval(d, DEFAULT_P))}</span></span></div>`).join('');
-    $('#ap-bars').innerHTML = UPG.map((k) => `<div class="bar2" data-u="${k}"><span>${UPG_LABEL[k]}</span><div class="btrack"><i class="band"></i><i class="zero"></i><i class="ghost"></i><i class="cur"></i></div><b>—</b></div>`).join('');
-  }
-
-  const SPAN = 0.30; // ±30 pp on the bar
-  function apMarkTargets(tg) {
-    APS.targets = tg || [];
-    UPG.forEach((k) => document.querySelector(`.bar2[data-u="${k}"]`).classList.toggle('tgt', APS.targets.includes(k)));
-    KN.forEach((d) => document.querySelector(`.knob[data-k="${d.k}"]`).classList.toggle('fixed', !!d.u && !APS.targets.includes(d.u)));
-  }
-  const xPct = (d) => 50 + Math.max(-1, Math.min(1, d / SPAN)) * 50;
-  function apRender(z, m, base) {
-    const P = apParams(DEFAULT_P, z);
-    KN.forEach((d, i) => {
-      const row = document.querySelector(`.knob[data-k="${d.k}"]`);
-      const x = 50 + Math.max(-1, Math.min(1, z[i] / AP.ZMAX)) * 50;
-      row.querySelector('i').style.cssText = `left:${Math.min(50, x)}%;width:${Math.abs(x - 50)}%`;
-      row.querySelector('b').style.left = `${x}%`;
-      row.querySelector('.cur').textContent = fmtK(d, kval(d, P));
-    });
-    UPG.forEach((k) => {
-      const row = document.querySelector(`.bar2[data-u="${k}"]`);
-      const d = m.delta[k], b0 = base ? base.delta[k] : d;
-      const g = row.querySelector('.ghost'), c = row.querySelector('.cur');
-      g.style.cssText = `left:${Math.min(50, xPct(b0))}%;width:${Math.abs(xPct(b0) - 50)}%`;
-      c.style.cssText = `left:${Math.min(50, xPct(d))}%;width:${Math.max(0.6, Math.abs(xPct(d) - 50))}%`;
-      c.classList.toggle('ok', Math.abs(d) <= AP.BAND);
-      row.querySelector('b').textContent = `${d >= 0 ? '+' : ''}${(d * 100).toFixed(1)}`;
-    });
-    $('#ap-wall').innerHTML = `${(m.wall * 100).toFixed(0)}%${base ? ` <small>was ${(base.wall * 100).toFixed(0)}%</small>` : ''}`;
-    $('#ap-wr').innerHTML = `${(m.wr * 100).toFixed(1)}%${base ? ` <small>was ${(base.wr * 100).toFixed(1)}%</small>` : ''}`;
-  }
-
-  function apChart(trace, upto) {
-    const c = $('#ap-chart'), ctx = c.getContext('2d');
-    const dpr = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
-    c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const G = trace.length - 1 || 1, all = trace.flatMap((e) => e.cands.map((x) => x.obj));
-    const hi = Math.log10(Math.max(...all, 1e-4)), lo = Math.log10(Math.max(1e-4, Math.min(...all)));
-    const X = (g) => 28 + (g / G) * (w - 44), Y = (o) => 10 + (1 - (Math.log10(Math.max(1e-4, o)) - lo) / Math.max(1e-6, hi - lo)) * (h - 26);
-    ctx.strokeStyle = 'rgba(236,232,221,.08)'; ctx.lineWidth = 1;
-    for (let g = 0; g <= G; g++) { ctx.beginPath(); ctx.moveTo(X(g), 6); ctx.lineTo(X(g), h - 14); ctx.stroke(); }
-    ctx.fillStyle = 'rgba(236,232,221,.45)'; ctx.font = '9px "Martian Mono", monospace';
-    for (let g = 0; g <= G; g++) ctx.fillText(g === 0 ? 'orig' : `g${g}`, X(g) - 8, h - 3);
-    for (let i = 0; i <= Math.min(upto, G); i++) for (const cd of trace[i].cands) { ctx.fillStyle = 'rgba(236,232,221,.35)'; ctx.fillRect(X(i) - 2 + (Math.abs(cd.z[0] * 97) % 1) * 6 - 3, Y(cd.obj) - 2, 4, 4); }
-    ctx.strokeStyle = '#FF4F00'; ctx.lineWidth = 2; ctx.beginPath();
-    for (let i = 0; i <= Math.min(upto, G); i++) { const y = Y(trace[i].best.obj); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); }
-    ctx.stroke();
-    for (let i = 0; i <= Math.min(upto, G); i++) { ctx.fillStyle = '#FF4F00'; ctx.beginPath(); ctx.arc(X(i), Y(trace[i].best.obj), 3.5, 0, 7); ctx.fill(); }
-  }
-
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function apReplayTrace() {
-    if (APS.running || !AP_TRACE) return;
-    APS.running = true; APS.live = false;
-    const T = AP_TRACE.trace, base = T[0].best.m;
-    apMarkTargets(AP_TRACE.targets || T[0].targets);
-    $('#ap-status').textContent = 'Replaying the search trace';
-    $('#ap-note').textContent = `Search trace computed on our ${AP_TRACE.threads}-thread box: ${fmt(AP_TRACE.runs)} games in ${fmt(AP_TRACE.seconds)} s on ${fmt(AP_TRACE.trainSeeds)} fixed seeds. The final patch is re-verified live on your CPU below.`;
-    for (let g = 0; g < T.length; g++) {
-      apRender(T[g].best.z, T[g].best.m, g ? base : null);
-      apChart(T, g);
-      const runsSoFar = AP_TRACE.trainSeeds * (1 + g * AP_TRACE.lambda);
-      $('#ap-runs').textContent = fmt(runsSoFar);
-      $('#ap-obj').textContent = `${T[g].best.obj.toFixed(4)}${g ? ` · ${(((T[0].best.obj - T[g].best.obj) / T[0].best.obj) * 100).toFixed(0)}% lower` : ''}`;
-      $('#ap-ticker').textContent = g ? `gen ${g}/${T.length - 1} · ${T[g].cands.length} candidate patches` : 'original build';
-      await sleep(g ? 950 : 700);
-    }
-    APS.P = AP_TRACE.P; APS.z = AP_TRACE.z;
-    await apVerify(base);
-    APS.running = false;
-  }
-
-  async function apLive() {
-    if (APS.running) return;
-    APS.running = true; APS.live = true;
-    $('#ap-status').textContent = 'Live search running in your tab';
-    const TRAIN = Array.from({ length: 300 }, (_, i) => 61000003 + i * 7907);
-    const gens = 6, lambda = 3; let done = 0; const total = TRAIN.length * (1 + gens * lambda); const t0 = performance.now();
-    $('#ap-note').textContent = `Live: ${fmt(total)} games on ${NW} workers. Same optimiser code as the recorded trace, smaller budget.`;
-    const pool = getPool(), trace = [];
-    const res = await apOptimize({
-      P0: DEFAULT_P, UPG, wallT: CFG.WALL_T, seeds: TRAIN, gens, lambda, rngSeed: 11,
-      evalBatch: (Ps, seeds) => pool.evalBatch(Ps, seeds, (n) => { done += n; $('#ap-runs').textContent = fmt(done); $('#ap-ticker').textContent = `${fmt(done)}/${fmt(total)} games · ${((performance.now() - t0) / 1000).toFixed(0)} s`; }),
-      onGen: (e) => { if (e.gen === 0) apMarkTargets(e.targets); trace.push(e); apRender(e.best.z, e.best.m, e.gen ? trace[0].best.m : null); apChart(trace, e.gen); $('#ap-obj').textContent = e.best.obj.toFixed(4); }
-    });
-    APS.P = res.best.P; APS.z = res.best.z;
-    await apVerify(trace[0].best.m);
-    APS.running = false;
-  }
-
-  async function apVerify() {
-    $('#ap-proof').hidden = false;
-    $('#ap-proof-chip').textContent = 'Verifying';
-    $('#ap-status').textContent = 'Verifying the patch on fresh seeds';
-    const HOLD = Array.from({ length: (navigator.hardwareConcurrency || 4) >= 8 ? 2000 : 1000 }, (_, i) => 52000009 + i * 7919);
-    $('#ap-hold-n').textContent = fmt(HOLD.length);
-    let n = 0;
-    const [runs] = await getPool().evalBatch([APS.P], HOLD, (k) => { n += k; $('#ap-ticker').textContent = `holdout ${fmt(n)}/${fmt(HOLD.length)}`; });
-    const orig = apMetrics(leagueCompact(), UPG, CFG.WALL_T), pat = apMetrics(runs, UPG, CFG.WALL_T);
-    APS.verify = { runs, orig, pat };
-    apRender(APS.z, pat, orig);
-    const rows = UPG.map((k) => {
-      const c = pat.counts[k], o = orig.counts[k];
-      const [d, lo, hi] = diffCI(c.tw, c.tn, c.pw, c.pn), [d0] = diffCI(o.tw, o.tn, o.pw, o.pn);
-      return { k, d, lo, hi, d0 };
-    }).sort((a, b) => (APS.targets.includes(b.k) - APS.targets.includes(a.k)) || Math.abs(b.d0) - Math.abs(a.d0));
-    const inBand = rows.filter((r) => Math.abs(r.d) <= AP.BAND).length;
-    const improved = (r) => Math.abs(r.d) <= AP.BAND || Math.abs(r.d) <= 0.8 * Math.abs(r.d0);
-    const tFixed = rows.filter((r) => APS.targets.includes(r.k) && improved(r)).length;
-    const side = rows.filter((r) => !APS.targets.includes(r.k) && Math.abs(r.d) > AP.BAND && Math.abs(r.d) - Math.abs(r.d0) > 0.05);
-    $('#ap-table').innerHTML = rows.map((r) => {
-      const ok = r.lo <= 0 && r.hi >= 0, fair = Math.abs(r.d) <= AP.BAND;
-      const span = 60, cl = (v) => Math.max(0, Math.min(100, v)), x0 = 50 + r.lo * 100 * (50 / span), x1 = 50 + r.hi * 100 * (50 / span), xm = 50 + r.d * 100 * (50 / span);
-      return `<tr><th>${APS.targets.includes(r.k) ? '<span style="color:var(--orange)">● </span>' : ''}${UPG_LABEL[r.k]}</th><td class="num ${Math.abs(r.d0) > AP.BAND ? 'neg' : ''}">${r.d0 >= 0 ? '+' : ''}${(r.d0 * 100).toFixed(1)}</td><td class="num ${fair ? 'pos' : 'neg'}">${r.d >= 0 ? '+' : ''}${(r.d * 100).toFixed(1)}</td>
-        <td class="ci"><div class="ci-track"><i class="zero"></i><i class="bar" style="left:${cl(x0)}%;width:${cl(x1) - cl(x0)}%"></i><i class="dot" style="left:${cl(xm)}%"></i></div></td>
-        <td><span class="v ${fair || ok ? '' : 'hot'}">${fair ? 'In band' : ok ? 'Within noise' : APS.targets.includes(r.k) && improved(r) ? `Improved ${Math.round((1 - Math.abs(r.d) / Math.abs(r.d0)) * 100)}%` : !APS.targets.includes(r.k) && side.includes(r) ? 'Side effect' : 'Still off'}</span></td></tr>`;
-    }).join('') + `<tr><th>Wall deaths</th><td class="num neg">${(orig.wall * 100).toFixed(0)}%</td><td class="num ${pat.wall <= AP.WALL_CAP ? 'pos' : 'neg'}">${(pat.wall * 100).toFixed(0)}%</td><td></td><td><span class="v">${pat.wall <= AP.WALL_CAP ? 'Softened' : 'Still steep'}</span></td></tr>`
-      + `<tr><th>Survival</th><td class="num">${(orig.wr * 100).toFixed(1)}%</td><td class="num">${(pat.wr * 100).toFixed(1)}%</td><td></td><td><span class="v">target ${(AP.TARGET_WR * 100).toFixed(0)}%</span></td></tr>`;
-    const notes = KN.map((d) => {
-      const a = kval(d, DEFAULT_P), b = kval(d, APS.P), rel = (b - a) / a;
-      if (Math.abs(rel) < 0.03) return null;
-      const verb = d.u ? (rel > 0 ? 'BUFF' : 'NERF') : (rel > 0 ? 'UP  ' : 'DOWN');
-      return `${verb}  ${KNOB_LABEL[d.k].toUpperCase().padEnd(13)} ${fmtK(d, a).padStart(7)} → ${fmtK(d, b).padEnd(7)} (${rel >= 0 ? '+' : ''}${(rel * 100).toFixed(0)}%)`;
-    }).filter(Boolean);
-    $('#ap-notes').textContent = `ARENA PATCH ${APS.live ? '(live search)' : '1.1'}\n${notes.join('\n')}\n\nTargets: ${APS.targets.map((k) => UPG_LABEL[k]).join(', ')} + the wall\n${inBand}/9 upgrades inside ±${Math.round(AP.BAND * 100)} pp · wall ${(orig.wall * 100).toFixed(0)}% → ${(pat.wall * 100).toFixed(0)}% of deaths · survival ${(orig.wr * 100).toFixed(0)}% → ${(pat.wr * 100).toFixed(0)}%`;
-    $('#ap-proof-chip').textContent = `${tFixed}/3 targets improved`;
-    const tr = $('#ap-trade');
-    const parts = [];
-    if (pat.wr < orig.wr - 0.05) parts.push(`survival falls from ${(orig.wr * 100).toFixed(0)}% to ${(pat.wr * 100).toFixed(0)}%, because nerfing the carry upgrades makes Arena harder overall`);
-    if (side.length) parts.push(`${side.map((r) => `${UPG_LABEL[r.k]} moved from ${r.d0 >= 0 ? '+' : ''}${(r.d0 * 100).toFixed(0)} to ${r.d >= 0 ? '+' : ''}${(r.d * 100).toFixed(0)} pp`).join(', ')}, a new imbalance the next round would have to chase`);
-    if (parts.length) { tr.hidden = false; tr.innerHTML = `<b>Tradeoffs the autopilot surfaced:</b> ${parts.join('; ')}. Whether that's the game you want is a designer's call. The autopilot's job is to make every tradeoff measurable.`; }
-    else tr.hidden = true;
-    $('#ap-status').textContent = `Patch verified on ${fmt(HOLD.length)} unseen seeds`;
-    $('#ap-ticker').textContent = `${tFixed}/3 targets improved · ${inBand}/9 upgrades within ±${Math.round(AP.BAND * 100)} pp`;
-    APS.done = true;
-  }
-  $('#ap-copy').addEventListener('click', async (ev) => {
-    if (!APS.P) return;
-    const diff = Object.fromEntries(KN.flatMap((d) => d.keys).map((k) => [k, { from: DEFAULT_P[k], to: +APS.P[k].toFixed(4) }]).filter(([, v]) => Math.abs(v.to - v.from) > 1e-9));
-    const txt = JSON.stringify({ game: 'metabreak-arena', patch: diff, verified: APS.verify ? { holdoutSeeds: APS.verify.runs.length, survival: +APS.verify.pat.wr.toFixed(4), wallShare: +APS.verify.pat.wall.toFixed(4) } : null }, null, 2);
-    try { await navigator.clipboard.writeText(txt); } catch { /* ignore */ }
-    const l = ev.currentTarget.querySelector('.lbl'); l.textContent = 'Copied ✓'; setTimeout(() => (l.textContent = 'Copy patch.json'), 1600);
-  });
-  $('#ap-run').addEventListener('click', () => apReplayTrace());
-  $('#ap-live').addEventListener('click', () => apLive());
-
   /* ================= PLAY ================= */
   const PL = { s: null, build: 'p', active: false, acc: 0, code: 16, keys: new Set(), drag: null, paused: false, done: false };
   const pc = $('#pl-canvas'), pctx = pc.getContext('2d');
@@ -2108,14 +1861,14 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
     if (k.has('ArrowUp') || k.has('w') || k.has('W')) y -= 1; if (k.has('ArrowDown') || k.has('s') || k.has('S')) y += 1;
     return [x, y];
   }
-  function buildP(b) { return b === 'p' ? (AP_TRACE ? AP_TRACE.P : DEFAULT_P) : DEFAULT_P; }
+  function buildP() { return DEFAULT_P; }
   function plStart(b) {
     PL.build = b; PL.done = false; PL.paused = false;
     const seed = 424242 + Math.floor(Math.random() * 900000); // the only Math.random: choosing which seed you get
     PL.s = newRun(seed, buildP(b), { human: true });
     PL.active = true; PL.acc = 0;
     $('#pl-start').hidden = true; $('#pl-end').hidden = true; $('#pl-cards').hidden = true;
-    $('#pl-build').textContent = b === 'p' ? 'PATCHED' : 'ORIGINAL';
+    $('#pl-build').textContent = PL.s.seed;
     pc.focus();
   }
   document.querySelectorAll('[data-play]').forEach((btn) => btn.addEventListener('click', () => plStart(btn.dataset.play)));
@@ -2135,7 +1888,7 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
 
   function plShowCards() {
     const off = PL.s.pending;
-    $('#pl-choices').innerHTML = off.map((k, i) => `<button type="button" class="pl-choice" data-i="${i}"><span class="k">[${i + 1}]</span><b>${UPG_LABEL[k]}</b><span>LV ${PL.s.up[k]} → ${PL.s.up[k] + 1}</span>${PL.build === 'o' && L.finished && k === domKey() ? '<span class="flag">League says: overtuned</span>' : ''}</button>`).join('');
+    $('#pl-choices').innerHTML = off.map((k, i) => `<button type="button" class="pl-choice" data-i="${i}"><span class="k">[${i + 1}]</span><b>${UPG_LABEL[k]}</b><span>LV ${PL.s.up[k]} → ${PL.s.up[k] + 1}</span>${L.finished && k === domKey() ? '<span class="flag">League says: overtuned</span>' : ''}</button>`).join('');
     $('#pl-choices').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => plChoose(+b.dataset.i)));
     $('#pl-cards').hidden = false;
   }
@@ -2146,13 +1899,13 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
 
   function plEnd() {
     PL.active = false; PL.done = true;
-    const s = PL.s, ref = PL.build === 'p' ? (APS.verify ? APS.verify.runs : null) : L.runs;
+    const s = PL.s, ref = L.finished ? L.runs : null;
     let pct = null;
     if (ref && ref.length) pct = (s.won ? ref.filter((r) => !r.won).length : ref.filter((r) => !r.won && r.t < s.t).length) / ref.length;
     $('#pl-end-k').textContent = s.won ? 'Survived' : `Overrun at ${mmss(s.t)}`;
     $('#pl-end-h').textContent = pct === null ? `${mmss(s.t)} · ${fmt(s.kills)} kills` : s.won ? `You beat the game. ${(pct * 100).toFixed(0)}% of bots didn't.` : pct < 0.005 ? `All ${fmt(ref.length)} bots outlasted you. Go again.` : `You outlived ${(pct * 100).toFixed(0)}% of ${fmt(ref.length)} bots`;
-    $('#pl-end-p').innerHTML = `Build: <b>${PL.build === 'p' ? 'patched' : 'original'}</b> · LV ${s.lvl} · ${s.picks.map((k) => UPG_LABEL[k]).join(' → ') || 'no picks'}`;
-    PL.shareHash = `#run=${PL.build}.${s.seed}.${rle(s.inputs)}.${s.pickInputs.join('')}`;
+    $('#pl-end-p').innerHTML = `${fmt(s.kills)} kills · LV ${s.lvl} · ${s.picks.map((k) => (k === domKey() ? `<b style="color:var(--orange-ink)">${UPG_LABEL[k]}</b>` : UPG_LABEL[k])).join(' → ') || 'no upgrades'}`;
+    PL.shareHash = `#run=o.${s.seed}.${rle(s.inputs)}.${s.pickInputs.join('')}`;
     $('#pl-end-hash').textContent = `seed ${s.seed} · end-state hash ${stateHash(s)}`;
     $('#pl-end').hidden = false;
   }
@@ -2185,11 +1938,31 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
     $('#pl-lv').textContent = s.lvl; $('#pl-k').textContent = fmt(s.kills);
   }
 
-  /* ---------- shared runs: #run=<build>.<seed>.<inputs>.<picks> ---------- */
+  /* ---------- your run in the theatre ---------- */
+  function humanFeatured(seed, inputs, picks, title, blurb) {
+    return { title, start: 0, P: DEFAULT_P, opts: { human: true, inputs, pickInputs: picks }, r: { seed, hash: null, won: false, t: 0 }, blurb };
+  }
+  function addFeaturedTab(f) {
+    const sel = $('#rp-pick');
+    const old = FEATURED.findIndex((x) => x.title === f.title);
+    let i = old;
+    if (old >= 0) FEATURED[old] = f; else { FEATURED.unshift(f); i = 0; }
+    sel.innerHTML = FEATURED.map((x, j) => `<button type="button" class="rp-tab${j === i ? ' on' : ''}" data-i="${j}"><b>${x.title}</b><span>${x.opts && x.opts.human ? 'Human · re-simulated' : x.r.won ? 'Survived' : 'Died ' + mmss(x.r.t)}</span></button>`).join('');
+    sel.style.gridTemplateColumns = `repeat(${Math.min(FEATURED.length, 5)}, minmax(0, 1fr))`;
+    sel.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { sel.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); loadReplay(FEATURED[+b.dataset.i]); }));
+    loadReplay(f);
+  }
+  $('#pl-watch').addEventListener('click', () => {
+    const s = PL.s; if (!s) return;
+    addFeaturedTab(humanFeatured(s.seed, s.inputs.slice(), s.pickInputs.slice(), 'Your run', `Your ${mmss(s.t)} run, re-simulated from its inputs. Watch the eval bar react to every decision you made.`));
+    $('#replay').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* ---------- shared runs: #run=o.<seed>.<inputs>.<picks> ---------- */
   function sharedRun() {
-    const m = /^#run=([op])\.(\d+)\.([a-q0-9]*)\.([0-2]*)$/.exec(location.hash);
+    const m = /^#run=o\.(\d+)\.([a-q0-9]*)\.([0-2]*)$/.exec(location.hash);
     if (!m) return null;
-    return { title: 'Shared human run', start: 0, P: buildP(m[1]), opts: { human: true, inputs: unrle(m[3]), pickInputs: m[4].split('').map(Number) }, r: { seed: +m[2], hash: null, won: false, t: 0 }, blurb: `A human run on the ${m[1] === 'p' ? 'patched' : 'original'} build, re-simulated bit-exactly from its inputs.` };
+    return humanFeatured(+m[1], unrle(m[2]), m[3].split('').map(Number), 'Shared human run', 'A human run, re-simulated bit-exactly from a few hundred bytes of inputs.');
   }
 
   /* ---------- bot brain card ---------- */
@@ -2198,9 +1971,8 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
     $('#b-train').textContent = `ES · ${POLICY_JSON.gens} generations`;
     if (POLICY_JSON.test) $('#b-train-p').textContent = `Trained offline on the same sim.js you're running. On ${POLICY_JSON.test.seeds} held-out test seeds the INT8 policy survives ${(POLICY_JSON.test.neural.win * 100).toFixed(1)}% of runs vs ${(POLICY_JSON.test.scripted.win * 100).toFixed(1)}% for the hand-written bot.`;
   }
-  apInitUI();
 
-  window.__arena = { L, R, APS, PL };
+  window.__arena = { L, R, PL };
   requestAnimationFrame(frame);
   startLeague();
 })();
