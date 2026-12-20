@@ -12,7 +12,7 @@
 - Evolve OSS Dogfood Case Study (Incremental Economy): https://metabreak.dev/cases/evolve
 - Live Playable 268 KiB INT8 Browser Bot (ARCHIA): https://metabreak.dev/play/archia
 - Interactive Splendor Replay (G10+PUCT vs MCTS-1024): https://metabreak.dev/play/splendor
-- Arena Lab (2,000-run in-browser league on a survivors-style action game; live CIs, win-probability model, deterministic replays): https://metabreak.dev/play/arena/
+- Arena Lab (in-browser league of 2,000 runs on a survivors-style action game, played by an ES-trained 142-param INT8 neural policy; live CIs, win-probability model, balance autopilot with holdout verification, playable with bit-exact shareable replays): https://metabreak.dev/play/arena/
 - Machine-Readable Specs & Adapter Contract: https://metabreak.dev/agents
 
 ## Frozen Claim Manifests (JSON)

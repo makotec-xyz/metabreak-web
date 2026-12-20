@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metabreak Arena Lab: 2,000 bots break an action game, live in your browser</title>
+<title>Metabreak Arena Lab: 2,000 neural bots break an action game, live in your browser</title>
 <meta name="description" content="A survivors-style action game, played 2,000 times across your CPU cores. Metabreak finds the overtuned build, the trap pick and the difficulty wall, trains a win-probability model, and replays the key runs with live odds.">
 <meta name="theme-color" content="#181816">
 <meta property="og:title" content="Watch 2,000 bots break an action game, live in your browser">
@@ -92,6 +92,64 @@ h1 .pip{display:inline-block;width:.2em;height:.2em;background:var(--orange);mar
 .lg-nova{border:2px solid var(--green);border-radius:50%}
 .lg-gem{background:var(--green);transform:scale(.6)}
 .lg-ray{height:2px!important;width:14px!important;background:var(--orange)}
+
+/* autopilot */
+.ap{border:1.5px solid var(--line);background:var(--plate);box-shadow:var(--lift)}
+.ap-head{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ap-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
+.ap-knobs{border-right:1px solid var(--line);padding-bottom:8px}
+.ap-sub{display:flex;justify-content:space-between;gap:10px;padding:10px 14px 6px}
+.knob{display:grid;grid-template-columns:96px 1fr 150px;gap:10px;align-items:center;padding:7px 14px;border-top:1px solid var(--hair);font:500 11px/1.2 var(--mono)}
+.knob .kn{color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.knob .kv{text-align:right;color:var(--jet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage.play{grid-template-columns:64px minmax(0,1fr)}
+.knob .kv i{font-style:normal;color:var(--dim)}
+.ktrack{position:relative;height:14px;border:1px solid var(--line);background:var(--recess)}
+.ktrack::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--dim)}
+.ktrack i{position:absolute;top:2px;bottom:2px;background:var(--orange);transition:left .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+.ktrack b{position:absolute;top:-4px;width:3px;height:20px;background:var(--jet);transform:translateX(-1.5px);transition:left .45s cubic-bezier(.2,.7,.2,1)}
+.ap-main{min-width:0}
+#ap-chart{width:100%;height:170px;display:block;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--recess)}
+.bar2{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;padding:5px 14px;font:500 11px/1 var(--mono)}
+.bar2 span{color:var(--ink-2)}
+.bar2.tgt span{color:var(--jet);font-weight:700}
+.bar2.tgt span::before{content:"● ";color:var(--orange)}
+.knob.fixed{opacity:.38}
+.bar2 b{text-align:right;font-weight:500}
+.btrack{position:relative;height:12px}
+.btrack .band{position:absolute;top:0;bottom:0;left:calc(50% - 13.333%);width:26.666%;background:rgba(111,207,151,.14);border-left:1px solid rgba(111,207,151,.5);border-right:1px solid rgba(111,207,151,.5)}
+.btrack .zero{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--line)}
+.btrack .ghost{position:absolute;top:3px;height:6px;background:rgba(236,232,221,.18)}
+.btrack .cur{position:absolute;top:2px;height:8px;background:var(--orange);transition:left .45s,width .45s}
+.btrack .cur.ok{background:var(--green)}
+.ap-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:8px}
+.ap-row>div{padding:12px 14px}
+.ap-row>div+div{border-left:1px solid var(--hair)}
+.ap-big{font:500 clamp(22px,2.4vw,32px)/1.05 var(--mono);letter-spacing:-.05em;margin-top:6px;white-space:nowrap}
+.ap-big small{font-size:.5em;color:var(--dim);letter-spacing:0}
+.ap-proof{border-top:1px solid var(--line)}
+.ap-proof-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0}
+.ap-proof-grid>div{padding:6px 14px 14px;min-width:0}
+.ap-notes{border-left:1px solid var(--hair)}
+.ap-guard{margin-top:12px;color:var(--ink-2);font-size:13px;border-top:1px solid var(--hair);padding-top:10px}
+.ap-guard b{color:var(--orange-ink)}
+.ap-notes pre{font:400 11.5px/1.75 var(--mono);color:var(--jet);background:var(--recess);border:1px solid var(--hair);border-left:3px solid var(--orange);padding:12px;margin:10px 0 12px;white-space:pre-wrap}
+/* play */
+.pl-over{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);backdrop-filter:blur(2px);z-index:5}
+.pl-over[hidden]{display:none}
+.pl-card-big{background:var(--plate);border:1.5px solid var(--jet);box-shadow:var(--lift);padding:22px;max-width:520px;width:calc(100% - 32px);display:flex;flex-direction:column;gap:12px}
+.pl-card-big h3{font-size:clamp(22px,2.4vw,30px);font-weight:700;line-height:1.05}
+.pl-card-big p{color:var(--ink-2)}
+.pl-btns{display:flex;gap:10px;flex-wrap:wrap}
+.pl-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pl-choice{appearance:none;cursor:pointer;text-align:left;background:var(--recess);border:1.5px solid var(--line);color:var(--jet);padding:12px;display:flex;flex-direction:column;gap:6px;font:400 13px/1.3 var(--body)}
+.pl-choice:hover,.pl-choice:focus-visible{border-color:var(--orange);outline:none}
+.pl-choice b{font:700 16px/1.1 var(--display);font-stretch:112%}
+.pl-choice .k{font:600 10px/1 var(--mono);color:var(--dim);letter-spacing:.08em}
+.pl-choice .flag{font:600 9.5px/1 var(--mono);letter-spacing:.08em;color:var(--orange-ink);text-transform:uppercase}
+#pl-canvas{touch-action:none;outline:none}
+@media (max-width:900px){.ap-grid,.ap-proof-grid{grid-template-columns:minmax(0,1fr)}.ap-knobs{border-right:0;border-bottom:1px solid var(--line)}.ap-notes{border-left:0;border-top:1px solid var(--hair)}}
+@media (max-width:640px){.stage.play{grid-template-columns:40px minmax(0,1fr)}.knob{grid-template-columns:78px 1fr 118px;gap:6px;padding:6px 10px}.pl-choices{grid-template-columns:minmax(0,1fr)}.ap-row{grid-template-columns:minmax(0,1fr)}.ap-row>div+div{border-left:0;border-top:1px solid var(--hair)}}
 
 /* sections */
 .sec{padding:clamp(48px,6vw,88px) 0;border-top:1px solid var(--line)}
@@ -266,7 +324,7 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
   <div class="wrap">
     <a class="brand" href="/"><span class="mk" aria-hidden="true"></span><span class="w">metabreak</span><span class="m">ARENA LAB</span></a>
     <span class="sp"></span>
-    <nav aria-label="Sections"><a href="#findings">Findings</a><a href="#replay">Replay</a><a href="#hood">Under the hood</a></nav>
+    <nav aria-label="Sections"><a href="#findings">Findings</a><a href="#replay">Replay</a><a href="#autopilot">Autopilot</a><a href="#play">Play</a><a href="#hood">Under the hood</a></nav>
     <a class="key pri sm" href="/studios">Test your game</a>
   </div>
 </header>
@@ -276,8 +334,8 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
   <div class="wrap hero-grid">
     <div>
       <div class="tag"><span class="label"><b>01</b> / Live in your browser</span><span class="rule"></span><span class="label">No server · real sim</span></div>
-      <h1>Watch <span id="hero-n">2,000</span> bots break an action game<span class="pip" aria-hidden="true"></span></h1>
-      <p class="sub"><b>Arena</b> is a survivors-style game we wrote for this demo. Right now your CPU is playing it <b id="hero-n2">2,000</b> times. Metabreak finds the <b>overtuned build</b>, the <b>trap pick</b> and the <b>difficulty wall</b>, then trains a win-probability model and replays the key runs with live odds.</p>
+      <h1>Watch <span id="hero-n">2,000</span> neural bots break a game. Then watch the autopilot patch it<span class="pip" aria-hidden="true"></span></h1>
+      <p class="sub"><b>Arena</b> is a survivors-style game we wrote for this demo. Right now your CPU is running <b id="hero-n2">2,000</b> games, played by a <b>trained neural policy</b> (142 INT8 weights). Metabreak finds the <b>overtuned build</b>, the <b>trap pick</b> and the <b>difficulty wall</b>. Then an <b>autopilot</b> drafts a balance patch, tests it on fresh seeds, and hands you the controller.</p>
       <div class="stats" aria-live="polite">
         <div><div class="label">Runs of <span id="st-total">2,000</span></div><div class="v"><span id="st-runs">0</span></div></div>
         <div><div class="label">Gameplay simulated</div><div class="v"><span id="st-hours">0.0</span><small> h</small></div></div>
@@ -291,7 +349,7 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
       </div>
     </div>
     <div class="lanes" data-view="lanes">
-      <div class="lanes-head"><span class="label"><b>Live lanes</b> · 6 of the bots, 4× speed</span><span class="chip hot">Real sims</span></div>
+      <div class="lanes-head"><span class="label"><b>Live lanes</b> · 6 neural bots, 4× speed</span><span class="chip hot">Real sims</span></div>
       <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
       <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
       <div class="lane"><canvas></canvas><div class="lane-lab"></div></div>
@@ -375,9 +433,100 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
   </div>
 </section>
 
+<section class="sec" id="autopilot">
+  <div class="wrap">
+    <div class="sh"><span class="label"><b>04</b> / Autopilot</span><h2>Finding the problem is half the job. The autopilot drafts the fix.</h2><p>The goal is to fix what the league found: the two most overtuned upgrades, the worst trap pick, and the wall, without changing how often players survive overall. Each round the rebalancer pushes those knobs against their measured effect, tries random variations around that, and keeps the best patch. Every candidate plays the same 1,200 seeds, so they compete on the patch, not on luck. Then the winner is re-tested on fresh seeds it never saw.</p></div>
+    <div class="ap needs-model" data-view="ap">
+      <div class="ap-head">
+        <span class="label"><b id="ap-status">Waiting for the league…</b></span>
+        <span class="label" id="ap-ticker">—</span>
+      </div>
+      <div class="ap-grid">
+        <div class="ap-knobs">
+          <div class="ap-sub"><span class="label"><b>Knobs</b> · original → patch</span></div>
+          <div id="ap-knobs"></div>
+        </div>
+        <div class="ap-main">
+          <div class="ap-sub"><span class="label"><b>Objective</b> · lower is better · each dot is a candidate patch</span><span class="label" id="ap-obj">—</span></div>
+          <canvas id="ap-chart" aria-label="Optimisation progress"></canvas>
+          <div class="ap-sub"><span class="label"><b>Upgrade effect</b> · took vs passed at first offer · shaded = ±8 pp target band · ● = targeted</span></div>
+          <div id="ap-bars"></div>
+          <div class="ap-row">
+            <div><span class="label">Deaths in the wall</span><div class="ap-big" id="ap-wall">—</div></div>
+            <div><span class="label">Survival rate</span><div class="ap-big" id="ap-wr">—</div></div>
+            <div><span class="label">Games simulated</span><div class="ap-big" id="ap-runs">—</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ap-proof" id="ap-proof" hidden>
+        <div class="ap-sub"><span class="label"><b>Proof</b> · original build (league) vs patched build on <span id="ap-hold-n">2,000</span> fresh holdout seeds</span><span class="chip ok" id="ap-proof-chip">Verifying</span></div>
+        <div class="ap-proof-grid">
+          <div style="overflow-x:auto"><table><thead><tr><th>Upgrade</th><th style="text-align:right">Original Δ</th><th style="text-align:right">Patched Δ</th><th>Patched 95% CI</th><th>Verdict</th></tr></thead><tbody id="ap-table"></tbody></table></div>
+          <div class="ap-notes">
+            <span class="label"><b>Patch notes</b> · generated from the diff</span>
+            <pre id="ap-notes"></pre>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="key sm" id="ap-copy"><span class="lbl">Copy patch.json</span></button>
+              <a class="key sm" href="#play">Play the patched build →</a>
+            </div>
+            <p class="ap-guard" id="ap-trade" hidden></p>
+            <p class="ap-guard"><b>Guardrail, learned the hard way:</b> our first autopilot "balanced" Arena by making it unwinnable. Survival fell to 0.5% and every upgrade looked equally useless. Goodhart's law, live. Survival is now pinned near 40% inside the objective, and weapon nerfs are capped so the fix can't be "delete the weapons".</p>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" class="key sm pri" id="ap-run">Run autopilot</button>
+        <button type="button" class="key sm" id="ap-live">Re-run the whole search live in this tab</button>
+        <span class="label" id="ap-note">Shown: the search trace computed on our 12-thread box. The final patch is re-verified live on your CPU.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="play">
+  <div class="wrap">
+    <div class="sh"><span class="label"><b>05</b> / Your turn</span><h2>Now you play. The model scores you live.</h2><p>Same deterministic engine, same eval bar, trained on the bots' games. Move with WASD or arrow keys (or drag on mobile) and choose upgrades with 1/2/3. At the end you see where you rank against the league's bots on that build, and you get a link that replays your run bit-exactly.</p></div>
+    <div class="theatre" data-view="play">
+      <div class="stage play">
+        <div class="evbar"><span id="pl-num">50%</span><div class="evtrack"><i id="pl-fill" style="height:50%"></i></div><span class="label">P(win)</span></div>
+        <div class="screen" id="pl-screen">
+          <canvas id="pl-canvas" aria-label="Play Arena" tabindex="0"></canvas>
+          <div class="hud">
+            <div class="l"><span class="t" id="pl-t">0:00</span><span class="hide-sm">HP</span><span class="hpbar"><i id="pl-hp" style="width:100%"></i></span><span>LV <b id="pl-lv">1</b></span><span class="hide-sm">KO <b id="pl-k">0</b></span><span class="hide-sm">BUILD <b id="pl-build">—</b></span></div>
+          </div>
+          <div class="pl-over" id="pl-start">
+            <div class="pl-card-big">
+              <span class="label"><b>Arena</b> · 5:00 to survive</span>
+              <h3>Pick a build to play</h3>
+              <div class="pl-btns">
+                <button type="button" class="key pri" data-play="p">Play the patched build</button>
+                <button type="button" class="key" data-play="o">Play the original</button>
+              </div>
+              <span class="label">WASD / arrows · drag on touch · 1 2 3 picks upgrades · P pauses</span>
+            </div>
+          </div>
+          <div class="pl-over" id="pl-cards" hidden><div class="pl-card-big"><span class="label"><b>Level up</b> · choose one</span><div class="pl-choices" id="pl-choices"></div></div></div>
+          <div class="pl-over" id="pl-end" hidden>
+            <div class="pl-card-big">
+              <span class="label" id="pl-end-k">Run over</span>
+              <h3 id="pl-end-h">—</h3>
+              <p id="pl-end-p"></p>
+              <div class="pl-btns">
+                <button type="button" class="key pri" id="pl-share"><span class="lbl">Copy replay link</span></button>
+                <button type="button" class="key" id="pl-again">Play again</button>
+              </div>
+              <span class="label mono" id="pl-end-hash"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="hood">
   <div class="wrap">
-    <div class="sh"><span class="label"><b>04</b> / Under the hood</span><h2>The full balance sheet, the model, and the proof it's deterministic.</h2></div>
+    <div class="sh"><span class="label"><b>06</b> / Under the hood</span><h2>The full balance sheet, the model, and the proof it's deterministic.</h2></div>
     <div class="hood">
       <div class="panel">
         <div class="ph"><span class="label"><b>Upgrade effects</b> · took at first offer vs passed</span><span class="label">Newcombe 95% CI</span></div>
@@ -410,14 +559,20 @@ body:not(.league-done) .theatre .stage{filter:saturate(.5)}
       <div><span class="label"><b>C</b> · Causal-ish picks</span><h3>Blind upgrade policy</h3><p>Bots pick uniformly from what they're offered, so "took vs passed at first offer" is a clean comparison, not survivorship bias.</p></div>
       <div><span class="label"><b>D</b> · Win model</span><h3>Trained in your tab</h3><p>Logistic regression with Adam, trained on about 90k snapshots and scored with Brier on held-out runs. It powers the eval bar.</p></div>
     </div>
+    <div class="method" style="margin-top:0;border-top:0">
+      <div><span class="label"><b>E</b> · Bot brain</span><h3 id="b-arch">142-param INT8 MLP</h3><p id="b-desc">A shared per-ray scorer reads 9 features on each of 16 directions and picks where to move, 10 times a second.</p></div>
+      <div><span class="label"><b>F</b> · How it learned</span><h3 id="b-train">Evolution strategies</h3><p id="b-train-p">Trained offline on the same sim.js you're running now, so its behaviour in your tab is bit-identical.</p></div>
+      <div><span class="label"><b>G</b> · Autopilot</span><h3>Controller + local search</h3><p>A proportional step per upgrade plus random variations, all scored on a fixed seed set. The winning patch is re-tested on fresh seeds, and we report both scores so you can spot overfitting.</p></div>
+      <div><span class="label"><b>H</b> · Honest scope</span><h3>Upgrade picks stay blind</h3><p>The policy only learns to move. Upgrades are still picked uniformly from what's offered, so "took vs passed" stays a clean comparison.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap cta">
-    <div><span class="label"><b>05</b> / <span class="o">Point it at your game</span></span><h2>Your game has a <span id="cta-wall">2:10</span> wall too. Let's find it before your players do.</h2></div>
+    <div><span class="label"><b>07</b> / <span class="o">Point it at your game</span></span><h2>Your game has a <span id="cta-wall">2:10</span> wall too. Let's find it before your players do.</h2></div>
     <div>
-      <p>Arena is a toy we built in an afternoon, and its bots use a simple scripted policy. On real games the same loop runs through a small adapter (reset, step, observe). For studio evals we train real self-play agents with <a href="https://github.com/PufferAI/PufferLib" target="_blank" rel="noopener" style="color:var(--orange-ink)">PufferLib</a>.</p>
+      <p>Arena is a toy we built in a day. Its bots move with a tiny ES-trained network, and the autopilot tunes Arena's own numbers. On real games the same loop runs through a small adapter (reset, step, observe), and studio evals train full self-play agents with <a href="https://github.com/PufferAI/PufferLib" target="_blank" rel="noopener" style="color:var(--orange-ink)">PufferLib</a> against your build.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="key pri" href="/studios">Free feasibility check</a>
         <button type="button" class="key" data-copy-mcp><span class="lbl">Copy MCP config</span></button>
@@ -465,6 +620,15 @@ const UPG_LABEL = {
 };
 const MAXL = 5;
 
+/* Balance knobs. Defaults reproduce the shipped Arena exactly (hash-verified). */
+const DEFAULT_P = {
+  baseRate: 0.95, rateSlope: 0.028, wallRate: 9, hpGrowth: 140,
+  boltBase: 9, boltPer: 4, whipBase: 13, whipPer: 6,
+  orbitDmg: 12, orbitExp: 1.7, orbitHitR: 14, novaBase: 4, novaPer: 3,
+  swiftPct: 0.05, vigorHp: 20, magnetPct: 0.25, hasteMul: 0.92, mightPct: 0.1
+};
+const KNOBS = Object.keys(DEFAULT_P);
+
 function rnd(s) {
   let a = (s.rs = (s.rs + 0x6D2B79F5) | 0);
   let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -474,9 +638,11 @@ function rnd(s) {
 
 function xpFor(l) { return Math.floor(4 + 2.3 * Math.pow(l, 1.22)); }
 
-function newRun(seed) {
+function newRun(seed, P, opts) {
+  opts = opts || {};
   const s = {
-    seed, rs: seed | 0, t: 0, tick: 0,
+    seed, rs: seed | 0, t: 0, tick: 0, P: P || DEFAULT_P, pol: opts.pol || null,
+    human: !!opts.human, inputs: opts.inputs || [], pickInputs: opts.pickInputs || [], decIdx: 0, pickIdx: 0, pending: null, paused: false,
     px: 0, py: 0, fx: 1, fy: 0, mdx: 1, mdy: 0,
     hp: 100, maxhp: 100, lvl: 1, xp: 0, xpNext: xpFor(1),
     up: { bolt: 1, whip: 0, orbit: 0, nova: 0, swift: 0, vigor: 0, magnet: 0, haste: 0, might: 0 },
@@ -590,10 +756,10 @@ function offers(s) {
 }
 function applyUpg(s, k) {
   s.up[k]++;
-  if (k === 'vigor') { s.maxhp += 20; s.hp = Math.min(s.maxhp, s.hp + 35); }
+  if (k === 'vigor') { s.maxhp += s.P.vigorHp; s.hp = Math.min(s.maxhp, s.hp + 35); }
 }
-const might = (s) => 1 + 0.1 * s.up.might;
-const haste = (s) => Math.pow(0.92, s.up.haste);
+const might = (s) => 1 + s.P.mightPct * s.up.might;
+const haste = (s) => Math.pow(s.P.hasteMul, s.up.haste);
 
 function hurt(s, e, dmg) {
   e.hp -= dmg;
@@ -602,18 +768,18 @@ function hurt(s, e, dmg) {
 
 /* ---------- one simulation tick ---------- */
 function step(s) {
-  if (s.over) return;
-  const DT = CFG.DT;
+  if (s.over || s.paused) return;
+  const DT = CFG.DT, P = s.P;
   s.t += DT; s.tick++;
   const t = s.t;
 
   // spawn director
-  let rate = 0.95 + 0.028 * t;
+  let rate = P.baseRate + P.rateSlope * t;
   const inWall = t >= CFG.WALL_T && t < CFG.WALL_T + CFG.WALL_LEN;
-  if (inWall) rate += 9;
+  if (inWall) rate += P.wallRate;
   if (t >= CFG.WALL_T && !s.wallMark) { s.wallMark = true; s.events.push({ t, k: 'wall' }); }
   s.spawnAcc += rate * DT;
-  const hpScale = 1 + t / 140;
+  const hpScale = 1 + t / P.hpGrowth;
   while (s.spawnAcc >= 1) {
     s.spawnAcc -= 1;
     if (s.en.length >= CFG.CAP) continue;
@@ -633,13 +799,13 @@ function step(s) {
   gridBuild(s);
 
   // player movement
-  if (s.tick % 3 === 1) plan(s);
-  const spd = 100 * (1 + 0.05 * s.up.swift);
+  if (s.tick % 3 === 1) { if (s.human) humanMove(s); else if (s.pol) planNeural(s); else plan(s); }
+  const spd = 100 * (1 + P.swiftPct * s.up.swift);
   s.px += s.mdx * spd * DT; s.py += s.mdy * spd * DT;
   const lim = CFG.HALF - 12;
   if (s.px > lim) s.px = lim; if (s.px < -lim) s.px = -lim;
   if (s.py > lim) s.py = lim; if (s.py < -lim) s.py = -lim;
-  s.fx = s.mdx; s.fy = s.mdy;
+  if (s.mdx || s.mdy) { s.fx = s.mdx; s.fy = s.mdy; }
 
   // enemies chase + contact damage
   let contact = 0;
@@ -695,7 +861,7 @@ function step(s) {
   s.en.length = w;
 
   // pickups
-  const pr = 34 * (1 + 0.25 * s.up.magnet);
+  const pr = 34 * (1 + P.magnetPct * s.up.magnet);
   const pr2 = pr * pr;
   let gw = 0;
   for (let i = 0; i < s.gems.length; i++) {
@@ -711,7 +877,7 @@ function step(s) {
   }
   s.gems.length = gw;
 
-  while (s.xp >= s.xpNext) {
+  while (!s.human && s.xp >= s.xpNext) {
     s.xp -= s.xpNext; s.lvl++; s.xpNext = xpFor(s.lvl);
     const off = offers(s);
     for (const k of off) s.offered[k] = (s.offered[k] || 0) + 1;
@@ -727,6 +893,83 @@ function step(s) {
 
   if (s.hp <= 0) { s.hp = 0; s.dead = true; s.over = true; s.events.push({ t, k: 'death' }); }
   else if (t >= CFG.DURATION) { s.won = true; s.over = true; s.events.push({ t, k: 'win' }); }
+  if (s.human && !s.over) humanLevelUps(s);
+}
+
+/* ---------- human control (live play and bit-exact replay share this path) ---------- */
+// inputs[]: one direction code per decision tick (0..15 = ray, 16 = stand still).
+// pickInputs[]: index (0..2) into each level-up offer. Level-ups resolve at end of tick.
+function humanMove(s) {
+  const c = s.decIdx < s.inputs.length ? s.inputs[s.decIdx] : 16;
+  if (s.decIdx >= s.inputs.length) s.inputs.push(16);
+  s.decIdx++;
+  if (c === 16) { s.mdx = 0; s.mdy = 0; }
+  else { s.mdx = RAY_DX[c]; s.mdy = RAY_DY[c]; s.fx = s.mdx; s.fy = s.mdy; }
+}
+function humanLevelUps(s) {
+  while (true) {
+    if (!s.pending) {
+      if (s.xp < s.xpNext) { s.paused = false; return; }
+      s.xp -= s.xpNext; s.lvl++; s.xpNext = xpFor(s.lvl);
+      const off = offers(s);
+      for (const k of off) s.offered[k] = (s.offered[k] || 0) + 1;
+      if (!off.length) continue;
+      s.pending = off;
+    }
+    if (s.pickIdx >= s.pickInputs.length) { s.paused = true; return; }
+    const off = s.pending, pick = off[Math.min(off.length - 1, s.pickInputs[s.pickIdx++])];
+    applyUpg(s, pick); s.picks.push(pick);
+    s.events.push({ t: s.t, k: 'pick', u: pick, lvl: s.lvl, off });
+    s.pending = null;
+  }
+}
+function humanPick(s, i) { s.pickInputs.push(i); humanLevelUps(s); }
+
+/* ---------- neural policy: shared per-ray scorer (9 -> 12 ReLU -> 1, + linear skip) ---------- */
+const PF = 9, PH = 12;
+const POL_SIZE = PH * PF + PH + PH + 1 + PF;
+function polFromInt8(j) {
+  const w = new Float64Array(POL_SIZE);
+  for (let i = 0; i < POL_SIZE; i++) w[i] = j.q[i] * j.scale[j.group[i]];
+  return w;
+}
+function planNeural(s) {
+  const w = s.pol;
+  let gx = 0, gy = 0, gd = 1e9;
+  for (let i = 0; i < s.gems.length; i++) {
+    const g = s.gems[i];
+    const dx = g.x - s.px, dy = g.y - s.py, d = dx * dx + dy * dy;
+    if (d < gd) { gd = d; gx = dx; gy = dy; }
+  }
+  gd = Math.sqrt(gd);
+  const gemOn = gd < 320 ? 1 : 0;
+  if (gemOn) { gx /= gd || 1; gy /= gd || 1; }
+  const here = dangerAt(s, s.px, s.py) / 100;
+  const hp = s.hp / s.maxhp, crowd = Math.min(s.en.length, CFG.CAP) / CFG.CAP, gprox = gemOn ? 1 - gd / 320 : 0;
+  const f = new Float64Array(PF), scores = new Float32Array(RAYS);
+  let best = 0, bestS = -1e9;
+  const oB1 = PH * PF, oW2 = oB1 + PH, oB2 = oW2 + PH, oL = oB2 + 1;
+  for (let r = 0; r < RAYS; r++) {
+    const qx = s.px + RAY_DX[r] * 46, qy = s.py + RAY_DY[r] * 46;
+    const edge = Math.max(Math.abs(qx), Math.abs(qy)) - (CFG.HALF - 220);
+    f[0] = dangerAt(s, qx, qy) / 100;
+    f[1] = dangerAt(s, s.px + RAY_DX[r] * 92, s.py + RAY_DY[r] * 92) / 100;
+    f[2] = gemOn ? RAY_DX[r] * gx + RAY_DY[r] * gy : 0;
+    f[3] = RAY_DX[r] * s.mdx + RAY_DY[r] * s.mdy;
+    f[4] = edge > 0 ? edge / 200 : 0;
+    f[5] = here; f[6] = hp; f[7] = gprox; f[8] = crowd;
+    let sc = w[oB2];
+    for (let k = 0; k < PF; k++) sc += w[oL + k] * f[k];
+    for (let j = 0; j < PH; j++) {
+      let a = w[oB1 + j];
+      for (let k = 0; k < PF; k++) a += w[j * PF + k] * f[k];
+      if (a > 0) sc += w[oW2 + j] * a;
+    }
+    scores[r] = sc;
+    if (sc > bestS) { bestS = sc; best = r; }
+  }
+  s.mdx = RAY_DX[best]; s.mdy = RAY_DY[best];
+  s.intent = scores; s.intentBest = best;
 }
 
 function spawn(s, type, hpScale) {
@@ -746,11 +989,12 @@ function weapons(s) {
     s.cdBolt -= DT;
     if (s.cdBolt <= 0) {
       s.cdBolt = (0.85 * h) / (1 + 0.18 * (lb - 1));
+      const P = s.P;
       const n = lb >= 3 ? 2 : 1;
       const tg = nearestN(s, n, 430);
       for (const e of tg) {
         const dx = e.x - s.px, dy = e.y - s.py, d = Math.sqrt(dx * dx + dy * dy) || 1;
-        s.shots.push({ x: s.px, y: s.py, vx: (dx / d) * 430, vy: (dy / d) * 430, dmg: (9 + 4 * lb) * m, pierce: lb >= 4 ? 2 : 1, life: 1.2, hit: [] });
+        s.shots.push({ x: s.px, y: s.py, vx: (dx / d) * 430, vy: (dy / d) * 430, dmg: (P.boltBase + P.boltPer * lb) * m, pierce: lb >= 4 ? 2 : 1, life: 1.2, hit: [] });
       }
     }
   }
@@ -778,7 +1022,7 @@ function weapons(s) {
     if (s.cdWhip <= 0) {
       s.cdWhip = 1.25 * h;
       s.fxWhip = 0.18; s.whipDir = [s.fx, s.fy];
-      const range = 82 + 12 * lw, half = 24 + 4 * lw, dmg = (13 + 6 * lw) * m;
+      const range = 82 + 12 * lw, half = 24 + 4 * lw, dmg = (s.P.whipBase + s.P.whipPer * lw) * m;
       forNear(s, s.px, s.py, range + 20, (e) => {
         const dx = e.x - s.px, dy = e.y - s.py;
         const along = dx * s.fx + dy * s.fy, perp = Math.abs(-dx * s.fy + dy * s.fx);
@@ -791,7 +1035,7 @@ function weapons(s) {
   const lo = s.up.orbit;
   if (lo > 0) {
     s.orbA += 4.0 * DT;
-    const R = 58 + 4 * lo, dmg = 12 * Math.pow(lo, 1.7) * m, cnt = lo + 1;
+    const R = 58 + 4 * lo, dmg = s.P.orbitDmg * Math.pow(lo, s.P.orbitExp) * m, cnt = lo + 1;
     for (let k = 0; k < cnt; k++) {
       const a = s.orbA + (k / cnt) * Math.PI * 2;
       const ox = s.px + Math.cos(a) * R, oy = s.py + Math.sin(a) * R;
@@ -800,7 +1044,7 @@ function weapons(s) {
         const e = s.en[NB.idx[q]];
         if (e.orbT > 0) continue;
         const dx = e.x - ox, dy = e.y - oy;
-        if (dx * dx + dy * dy < (e.r + 14) * (e.r + 14)) { hurt(s, e, dmg); e.orbT = 0.35; }
+        if (dx * dx + dy * dy < (e.r + s.P.orbitHitR) * (e.r + s.P.orbitHitR)) { hurt(s, e, dmg); e.orbT = 0.35; }
       }
     }
   }
@@ -813,7 +1057,7 @@ function weapons(s) {
     if (s.cdNova <= 0) {
       s.cdNova = 0.5 * h;
       s.fxNova = 0.2;
-      const R = 46 + 9 * ln, dmg = (4 + 3 * ln) * m;
+      const R = 46 + 9 * ln, dmg = (s.P.novaBase + s.P.novaPer * ln) * m;
       const n = near(s, s.px, s.py, R + 30);
       for (let q = 0; q < n; q++) {
         const e = s.en[NB.idx[q]];
@@ -861,13 +1105,138 @@ function stateHash(s) {
   return ('00000000' + h.toString(16)).slice(-8);
 }
 
-function runHeadless(seed) {
-  const s = newRun(seed);
+function runHeadless(seed, P, opts) {
+  const s = newRun(seed, P, opts);
   while (!s.over) step(s);
   return s;
 }
 
-if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL, newRun, step, runHeadless, features, FEAT_NAMES, NFEAT, stateHash, xpFor };
+if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL, DEFAULT_P, KNOBS, newRun, step, runHeadless, features, FEAT_NAMES, NFEAT, stateHash, xpFor, POL_SIZE, PF, PH, polFromInt8, humanPick };
+
+/* METABREAK ARENA — balance autopilot core (no DOM; shared by Node and the browser).
+   A diagonal (1+λ)-ES with step-size control over balance knobs, evaluated on a fixed
+   TRAIN seed set (common random numbers). Objective: every upgrade's first-offer effect
+   inside a ±5 pp fair band, the difficulty wall softened, overall survival near target,
+   and the smallest possible patch. */
+'use strict';
+
+const AP = {
+  // one knob per upgrade (positive z = buff), plus the wall and overall pressure
+  KNOBS: [
+    { k: 'bolt', u: 'bolt', keys: ['boltBase', 'boltPer'], show: 'boltPer', lo: -0.5, hi: 0.5 },
+    { k: 'whip', u: 'whip', keys: ['whipBase', 'whipPer'], show: 'whipPer', lo: -0.5, hi: 0.8 },
+    { k: 'orbit', u: 'orbit', keys: ['orbitDmg', 'orbitHitR'], show: 'orbitDmg', lo: -1.0, hi: 0.5 },
+    { k: 'nova', u: 'nova', keys: ['novaBase', 'novaPer'], show: 'novaPer', lo: -0.9, hi: 0.5 },
+    { k: 'swift', u: 'swift', keys: ['swiftPct'], show: 'swiftPct', lo: -0.5, hi: 1.4 },
+    { k: 'vigor', u: 'vigor', keys: ['vigorHp'], show: 'vigorHp', lo: -0.5, hi: 1.4 },
+    { k: 'magnet', u: 'magnet', keys: ['magnetPct'], show: 'magnetPct', lo: -0.5, hi: 1.4 },
+    { k: 'haste', u: 'haste', keys: ['hasteMul'], show: 'hasteMul', oneMinus: true, lo: -0.5, hi: 1.2 },
+    { k: 'might', u: 'might', keys: ['mightPct'], show: 'mightPct', lo: -0.5, hi: 1.4 },
+    { k: 'wall', keys: ['wallRate'], show: 'wallRate', lo: -1.4, hi: 0.3 },
+    { k: 'pressure', keys: ['rateSlope'], show: 'rateSlope', lo: -0.8, hi: 0.8 }
+  ],
+  BAND: 0.08, DEAD: 0.06, WALL_CAP: 0.45, TARGET_WR: 0.40, ZMAX: 1.4
+};
+
+function apParams(P0, z) {
+  const P = Object.assign({}, P0);
+  AP.KNOBS.forEach((d, i) => {
+    const zi = Math.max(d.lo, Math.min(d.hi, z[i]));
+    for (const key of d.keys) P[key] = d.oneMinus ? 1 - (1 - P0[key]) * Math.exp(zi) : P0[key] * Math.exp(zi);
+  });
+  return P;
+}
+
+// runs: [{won, t, first:{k: 1 took | 0 passed}}]
+function apMetrics(runs, UPG, wallT) {
+  const n = runs.length; let wins = 0, deaths = 0, wallD = 0;
+  const c = {}; for (const k of UPG) c[k] = { tw: 0, tn: 0, pw: 0, pn: 0 };
+  for (const r of runs) {
+    if (r.won) wins++; else { deaths++; if (r.t >= wallT && r.t < wallT + 20) wallD++; }
+    for (const k in r.first) { const f = c[k]; if (!f) continue; if (r.first[k]) { f.tn++; if (r.won) f.tw++; } else { f.pn++; if (r.won) f.pw++; } }
+  }
+  const delta = {};
+  for (const k of UPG) { const f = c[k]; delta[k] = (f.tn ? f.tw / f.tn : 0) - (f.pn ? f.pw / f.pn : 0); }
+  return { n, wr: wins / n, wall: deaths ? wallD / deaths : 0, delta, counts: c };
+}
+
+function apTargets(m0) {
+  // fix what the league found: the two most overtuned upgrades and the worst trap
+  const ks = Object.keys(m0.delta).sort((a, b) => m0.delta[b] - m0.delta[a]);
+  return [ks[0], ks[1], ks[ks.length - 1]];
+}
+function apObjective(m, z, targets) {
+  let o = 0;
+  for (const k in m.delta) {
+    const e = Math.max(0, Math.abs(m.delta[k]) - AP.DEAD);
+    o += (!targets || targets.includes(k) ? 1 : 0.15) * e * e;
+  }
+  o += 2 * Math.max(0, m.wall - AP.WALL_CAP) ** 2;
+  o += 8 * (m.wr - AP.TARGET_WR) ** 2; // hard-ish: a 'fair' game nobody can win is not a fix
+  let reg = 0; for (const v of z) reg += v * v;
+  return o + 0.004 * reg;
+}
+
+/* Controller proposal: push each upgrade's knob against its measured effect,
+   soften the wall, steer overall survival toward the target. */
+function apDirection(m, targets) {
+  const clip = (v) => Math.max(-1, Math.min(1, v));
+  return AP.KNOBS.map((d) => {
+    if (d.u) return targets && !targets.includes(d.u) ? 0 : -clip(m.delta[d.u] / 0.25);
+    if (d.k === 'wall') return -clip((m.wall - (AP.WALL_CAP - 0.05)) / 0.4);
+    if (d.k === 'pressure') return clip((m.wr - AP.TARGET_WR) / 0.08);
+    return 0;
+  });
+}
+
+/* evalBatch(Ps[], seeds) -> Promise<runs[][]>   onGen(traceEntry) for live viz */
+async function apOptimize({ P0, UPG, wallT, seeds, evalBatch, gens = 10, lambda = 4, eta0 = 0.22, decay = 0.95, sigma0 = 0.1, rngSeed = 7, onGen }) {
+  let rs = rngSeed >>> 0;
+  const rnd = () => { rs = (rs * 1664525 + 1013904223) >>> 0; return rs / 4294967296; };
+  const gauss = () => { const u = 1 - rnd(), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const D = AP.KNOBS.length, clampZ = (v, i) => Math.max(AP.KNOBS[i].lo, Math.min(AP.KNOBS[i].hi, v));
+  const z0 = new Array(D).fill(0);
+  const [r0] = await evalBatch([P0], seeds);
+  const m0 = apMetrics(r0, UPG, wallT);
+  const targets = apTargets(m0);
+  let best = { z: z0, m: m0, obj: apObjective(m0, z0, targets) };
+  let center = best; // Robbins-Monro centre: always moves; best is tracked separately
+  const trace = [{ gen: 0, targets, cands: [{ z: z0, obj: best.obj, m: m0 }], best: { z: z0.slice(), obj: best.obj, m: m0 } }];
+  if (onGen) onGen(trace[0]);
+  for (let g = 1; g <= gens; g++) {
+    const eta = eta0 * Math.pow(decay, g - 1), sig = sigma0 * Math.pow(decay, g - 1);
+    const dir = apDirection(center.m, targets);
+    const zc = center.z.map((v, i) => clampZ(v + eta * dir[i], i));
+    const Z = [zc];
+    const movable = AP.KNOBS.map((d) => !d.u || targets.includes(d.u));
+    for (let j = 1; j < lambda; j++) Z.push(zc.map((v, i) => (movable[i] ? clampZ(v + sig * gauss(), i) : v)));
+    const res = await evalBatch(Z.map((z) => apParams(P0, z)), seeds);
+    const cands = Z.map((z, j) => { const m = apMetrics(res[j], UPG, wallT); return { z, m, obj: apObjective(m, z, targets) }; });
+    cands.sort((a, b) => a.obj - b.obj);
+    if (cands[0].obj < best.obj) best = cands[0];
+    center = best; // greedy: small controller steps from the best patch so far
+    const entry = { gen: g, cands: cands.map((c) => ({ z: c.z, obj: c.obj, m: c.m })), best: { z: best.z.slice(), obj: best.obj, m: best.m } };
+    trace.push(entry);
+    if (onGen) onGen(entry);
+  }
+  return { targets, best: { z: best.z, P: apParams(P0, best.z), obj: best.obj, m: best.m }, base: { obj: trace[0].best.obj, m: m0 }, trace };
+}
+
+function apCompact(trace) {
+  // shrink for embedding: keep per-candidate obj + z, full metrics only for best
+  return trace.map((e) => ({ gen: e.gen, targets: e.targets, cands: e.cands.map((c) => ({ z: c.z.map((v) => +v.toFixed(4)), obj: +c.obj.toFixed(5) })), best: { z: e.best.z.map((v) => +v.toFixed(4)), obj: +e.best.obj.toFixed(5), m: { wr: e.best.m.wr, wall: e.best.m.wall, delta: e.best.m.delta } } }));
+}
+
+function apCompactRun(s) {
+  const first = {}, seen = new Set();
+  for (const e of s.events) if (e.k === 'pick') for (const k of e.off) if (!seen.has(k)) { seen.add(k); first[k] = e.u === k ? 1 : 0; }
+  return { won: s.won, t: s.t, first };
+}
+
+if (typeof module !== 'undefined') module.exports = { AP, apParams, apMetrics, apObjective, apOptimize, apCompact, apCompactRun };
+
+const POLICY_JSON = {"arch":"per-ray MLP 9->12 ReLU->1 + linear skip, shared across 16 rays","params":142,"q":[-13,-21,-15,-42,50,81,-37,67,39,17,2,-30,-42,18,-5,52,-96,-19,8,34,12,45,22,22,0,11,-19,-42,-47,-31,38,-40,63,60,20,28,6,46,-43,46,28,3,39,-51,-2,-82,-11,19,77,-62,-4,-42,14,44,-23,15,-15,-33,47,-57,1,45,68,-23,2,-50,-86,0,-8,-27,7,-15,-14,-33,127,27,21,-33,29,-75,-24,41,65,37,51,10,11,10,-100,8,42,56,36,-26,-48,-119,52,55,16,-39,6,-83,-17,-23,-62,54,58,-17,127,37,-38,-56,37,-122,40,53,-27,-14,-88,-12,-67,-1,6,27,63,127,81,-54,-26,-87,23,-11,-127,-86,0,10,6,-127,-3,3,0,1],"scale":[0.0041302364854232925,0.00202972464309507,0.0020064801563150513,0.0005570852855263971,0.07727970639327056],"group":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,4,4,4,4,4,4,4,4,4],"trainedGen":30,"gens":60,"scripted":{"win":0.33203125,"t":194.29791666667055},"valSeeds":256,"valBest":{"win":0.41796875,"t":205.42721354167315,"quantized":true},"method":"OpenAI-ES, antithetic, rank-centered, Adam","seedsPerCandidate":16,"pop":32,"sigma":0.04,"test":{"seeds":512,"neural":{"win":0.39453125,"t":202.62526041667346},"scripted":{"win":0.328125,"t":193.98743489583816}}};
+const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":493.994,"threads":12,"targets":["nova","orbit","swift"],"P":{"baseRate":0.95,"rateSlope":0.02147355252396509,"wallRate":5.310725808640148,"hpGrowth":140,"boltBase":9,"boltPer":4,"whipBase":13,"whipPer":6,"orbitDmg":9.821653132229121,"orbitExp":1.7,"orbitHitR":11.458595320933975,"novaBase":2.759199160887214,"novaPer":2.0693993706654106,"swiftPct":0.091122814137397,"vigorHp":20,"magnetPct":0.25,"hasteMul":0.92,"mightPct":0.1},"z":[0,0,-0.20031719818559907,-0.3713538825939636,0.600185197094694,0,0,0,0,-0.5274960642970011,-0.2653824474186963],"trace":[{"gen":0,"targets":["nova","orbit","swift"],"cands":[{"z":[0,0,0,0,0,0,0,0,0,0,0],"obj":0.26192}],"best":{"z":[0,0,0,0,0,0,0,0,0,0,0],"obj":0.26192,"m":{"wr":0.4075,"wall":0.729957805907173,"delta":{"bolt":0.05309205350118018,"whip":0.021757609553083257,"orbit":0.22046516421602308,"nova":0.3277562789285986,"swift":-0.14020688618645893,"vigor":-0.09497442387807836,"magnet":-0.05616865134311827,"haste":-0.10264082131089808,"might":-0.11069947813803838}}}},{"gen":1,"cands":[{"z":[0,0,-0.1308,-0.0965,0.143,0,0,0,0,-0.0921,0.0582],"obj":0.25235},{"z":[0,0,-0.194,-0.22,0.1234,0,0,0,0,-0.1815,0.0206],"obj":0.2715},{"z":[0,0,-0.2883,-0.2202,0.0043,0,0,0,0,-0.1191,-0.0284],"obj":0.30665},{"z":[0,0,-0.4574,-0.3247,0.1467,0,0,0,0,-0.3329,0.0885],"obj":0.38371}],"best":{"z":[0,0,-0.1308,-0.0965,0.143,0,0,0,0,-0.0921,0.0582],"obj":0.25235,"m":{"wr":0.3491666666666667,"wall":0.6991037131882202,"delta":{"bolt":0.040352037111301364,"whip":-0.02249891313798802,"orbit":0.17578919534618825,"nova":0.3333078563681494,"swift":-0.19233444559815316,"vigor":-0.14538488146236328,"magnet":-0.11026420079260241,"haste":-0.09757127557863371,"might":-0.0746022093848181}}}},{"gen":2,"cands":[{"z":[0,0,-0.23,-0.2417,0.1774,0,0,0,0,-0.3022,-0.015],"obj":0.22317},{"z":[0,0,-0.3118,-0.3327,0.3484,0,0,0,0,-0.3846,0.0181],"obj":0.27525},{"z":[0,0,-0.1961,-0.3393,0.4448,0,0,0,0,-0.1324,-0.1375],"obj":0.27802},{"z":[0,0,-0.2777,-0.3055,0.3038,0,0,0,0,-0.2483,-0.0746],"obj":0.30675}],"best":{"z":[0,0,-0.23,-0.2417,0.1774,0,0,0,0,-0.3022,-0.015],"obj":0.22317,"m":{"wr":0.2841666666666667,"wall":0.6426076833527358,"delta":{"bolt":0.10852800569308763,"whip":-0.045091355331333516,"orbit":0.14529301998539632,"nova":0.2170215465448656,"swift":-0.14386970044197084,"vigor":-0.06682094501243435,"magnet":-0.14931881108238443,"haste":-0.06686716791979952,"might":-0.09315549315549318}}}},{"gen":3,"cands":[{"z":[0,0,-0.4515,-0.2614,0.3516,0,0,0,0,-0.4332,-0.2619],"obj":0.28895},{"z":[0,0,-0.2869,-0.3795,0.329,0,0,0,0,-0.4184,-0.2587],"obj":0.31215},{"z":[0,0,-0.3367,-0.4627,0.4017,0,0,0,0,-0.4951,-0.1526],"obj":0.34741},{"z":[0,0,-0.3454,-0.4141,0.2917,0,0,0,0,-0.4227,-0.2136],"obj":0.38442}],"best":{"z":[0,0,-0.23,-0.2417,0.1774,0,0,0,0,-0.3022,-0.015],"obj":0.22317,"m":{"wr":0.2841666666666667,"wall":0.6426076833527358,"delta":{"bolt":0.10852800569308763,"whip":-0.045091355331333516,"orbit":0.14529301998539632,"nova":0.2170215465448656,"swift":-0.14386970044197084,"vigor":-0.06682094501243435,"magnet":-0.14931881108238443,"haste":-0.06686716791979952,"might":-0.09315549315549318}}}},{"gen":4,"cands":[{"z":[0,0,-0.2773,-0.3394,0.2854,0,0,0,0,-0.325,-0.1413],"obj":0.28367},{"z":[0,0,-0.3176,-0.3565,0.2458,0,0,0,0,-0.4274,-0.2578],"obj":0.31971},{"z":[0,0,-0.3396,-0.4054,0.286,0,0,0,0,-0.4166,-0.2037],"obj":0.33094},{"z":[0,0,-0.3694,-0.4051,0.3114,0,0,0,0,-0.4412,-0.1027],"obj":0.34539}],"best":{"z":[0,0,-0.23,-0.2417,0.1774,0,0,0,0,-0.3022,-0.015],"obj":0.22317,"m":{"wr":0.2841666666666667,"wall":0.6426076833527358,"delta":{"bolt":0.10852800569308763,"whip":-0.045091355331333516,"orbit":0.14529301998539632,"nova":0.2170215465448656,"swift":-0.14386970044197084,"vigor":-0.06682094501243435,"magnet":-0.14931881108238443,"haste":-0.06686716791979952,"might":-0.09315549315549318}}}},{"gen":5,"cands":[{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101},{"z":[0,0,-0.3575,-0.3027,0.2308,0,0,0,0,-0.492,-0.0997],"obj":0.28643},{"z":[0,0,-0.3342,-0.3973,0.2805,0,0,0,0,-0.4109,-0.1942],"obj":0.31878},{"z":[0,0,-0.2409,-0.506,0.3113,0,0,0,0,-0.3919,-0.1903],"obj":0.35625}],"best":{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101,"m":{"wr":0.28583333333333333,"wall":0.6371061843640606,"delta":{"bolt":0.10666321571334081,"whip":0.04072052363473183,"orbit":0.14425671751918073,"nova":0.2393131648301632,"swift":-0.1119972674696238,"vigor":-0.1446086990261126,"magnet":-0.1108202443280977,"haste":-0.0821875372334088,"might":-0.12437055544877956}}}},{"gen":6,"cands":[{"z":[0,0,-0.383,-0.3764,0.553,0,0,0,0,-0.4384,-0.2044],"obj":0.28532},{"z":[0,0,-0.3942,-0.412,0.5542,0,0,0,0,-0.4995,-0.3514],"obj":0.3945},{"z":[0,0,-0.3912,-0.4923,0.4256,0,0,0,0,-0.4816,-0.3017],"obj":0.46884},{"z":[0,0,-0.3351,-0.5165,0.4468,0,0,0,0,-0.5332,-0.3897],"obj":0.46935}],"best":{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101,"m":{"wr":0.28583333333333333,"wall":0.6371061843640606,"delta":{"bolt":0.10666321571334081,"whip":0.04072052363473183,"orbit":0.14425671751918073,"nova":0.2393131648301632,"swift":-0.1119972674696238,"vigor":-0.1446086990261126,"magnet":-0.1108202443280977,"haste":-0.0821875372334088,"might":-0.12437055544877956}}}},{"gen":7,"cands":[{"z":[0,0,-0.3973,-0.321,0.626,0,0,0,0,-0.4263,-0.3338],"obj":0.34486},{"z":[0,0,-0.3893,-0.4039,0.5504,0,0,0,0,-0.4944,-0.3429],"obj":0.36177},{"z":[0,0,-0.4393,-0.4001,0.5878,0,0,0,0,-0.514,-0.3614],"obj":0.38918},{"z":[0,0,-0.4086,-0.558,0.5681,0,0,0,0,-0.4141,-0.3462],"obj":0.52532}],"best":{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101,"m":{"wr":0.28583333333333333,"wall":0.6371061843640606,"delta":{"bolt":0.10666321571334081,"whip":0.04072052363473183,"orbit":0.14425671751918073,"nova":0.2393131648301632,"swift":-0.1119972674696238,"vigor":-0.1446086990261126,"magnet":-0.1108202443280977,"haste":-0.0821875372334088,"might":-0.12437055544877956}}}},{"gen":8,"cands":[{"z":[0,0,-0.4305,-0.3377,0.4106,0,0,0,0,-0.4563,-0.2918],"obj":0.31615},{"z":[0,0,-0.3846,-0.3961,0.5468,0,0,0,0,-0.4896,-0.3348],"obj":0.3564},{"z":[0,0,-0.3507,-0.4075,0.5241,0,0,0,0,-0.4426,-0.478],"obj":0.39568},{"z":[0,0,-0.3394,-0.5162,0.5415,0,0,0,0,-0.3777,-0.3627],"obj":0.40515}],"best":{"z":[0,0,-0.296,-0.249,0.478,0,0,0,0,-0.3986,-0.1812],"obj":0.22101,"m":{"wr":0.28583333333333333,"wall":0.6371061843640606,"delta":{"bolt":0.10666321571334081,"whip":0.04072052363473183,"orbit":0.14425671751918073,"nova":0.2393131648301632,"swift":-0.1119972674696238,"vigor":-0.1446086990261126,"magnet":-0.1108202443280977,"haste":-0.0821875372334088,"might":-0.12437055544877956}}}},{"gen":9,"cands":[{"z":[0,0,-0.2003,-0.3714,0.6002,0,0,0,0,-0.5275,-0.2654],"obj":0.20525},{"z":[0,0,-0.417,-0.334,0.5546,0,0,0,0,-0.5496,-0.2776],"obj":0.2478},{"z":[0,0,-0.3861,-0.427,0.5289,0,0,0,0,-0.5918,-0.3327],"obj":0.3615},{"z":[0,0,-0.3802,-0.3888,0.5434,0,0,0,0,-0.4851,-0.3271],"obj":0.37854}],"best":{"z":[0,0,-0.2003,-0.3714,0.6002,0,0,0,0,-0.5275,-0.2654],"obj":0.20525,"m":{"wr":0.29083333333333333,"wall":0.6498237367802585,"delta":{"bolt":0.06518376565601264,"whip":0.07013242637955741,"orbit":0.20164663562086946,"nova":0.12064115418894827,"swift":-0.10102453409540024,"vigor":-0.11050883486116644,"magnet":-0.07855360773028489,"haste":-0.03040193053247886,"might":-0.12452322407016592}}}},{"gen":10,"cands":[{"z":[0,0,-0.3122,-0.4383,0.6562,0,0,0,0,-0.6141,-0.404],"obj":0.27837},{"z":[0,0,-0.2552,-0.508,0.6901,0,0,0,0,-0.689,-0.4137],"obj":0.30617},{"z":[0,0,-0.3762,-0.485,0.7431,0,0,0,0,-0.6939,-0.3737],"obj":0.31059},{"z":[0,0,-0.3634,-0.4538,0.6687,0,0,0,0,-0.6597,-0.4167],"obj":0.35346}],"best":{"z":[0,0,-0.2003,-0.3714,0.6002,0,0,0,0,-0.5275,-0.2654],"obj":0.20525,"m":{"wr":0.29083333333333333,"wall":0.6498237367802585,"delta":{"bolt":0.06518376565601264,"whip":0.07013242637955741,"orbit":0.20164663562086946,"nova":0.12064115418894827,"swift":-0.10102453409540024,"vigor":-0.11050883486116644,"magnet":-0.07855360773028489,"haste":-0.03040193053247886,"might":-0.12452322407016592}}}}],"holdoutNode":{"base":{"wr":0.433,"wall":0.7407407407407407,"delta":{"bolt":0.05443233317705892,"whip":0.014306440198159964,"orbit":0.2956891383991702,"nova":0.2833157174949899,"swift":-0.21024466249930435,"vigor":-0.10342120505689245,"magnet":-0.08324353382148264,"haste":-0.07919281970965603,"might":-0.07617119450068272}},"patched":{"wr":0.2785,"wall":0.656964656964657,"delta":{"bolt":0.07968885132478964,"whip":0.029629297369496488,"orbit":0.16821218859907613,"nova":0.1852969609595308,"swift":-0.09829751146471369,"vigor":-0.1041409994802395,"magnet":-0.11226543856077426,"haste":-0.04765005942637579,"might":-0.13537198587365812}}}};
 
 </script>
 <script>
@@ -878,9 +1247,10 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
   const $ = (q) => document.querySelector(q);
   const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-  const N_RUNS = +(new URLSearchParams(location.search).get('runs') || 2000);
   const CORES = navigator.hardwareConcurrency || 4;
+  const N_RUNS = +(new URLSearchParams(location.search).get('runs') || (CORES >= 8 ? 2000 : 1000));
   const NW = Math.max(2, Math.min(12, CORES - 1));
+  const POLW = POLICY_JSON ? polFromInt8(POLICY_JSON) : null;
 
   /* ================= statistics ================= */
   function wilson(k, n, z = 1.96) {
@@ -921,9 +1291,12 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
 
   /* ================= workers ================= */
   const WORKER_SRC = `
+    const POLW = (typeof POLICY_JSON !== 'undefined' && POLICY_JSON) ? polFromInt8(POLICY_JSON) : null;
     onmessage = (m) => {
-      for (const seed of m.data.seeds) {
-        const s = runHeadless(seed);
+      const d = m.data, P = d.P || DEFAULT_P;
+      if (d.compact) { postMessage({ jobId: d.jobId, runs: d.seeds.map((seed) => apCompactRun(runHeadless(seed, P, { pol: POLW }))) }); return; }
+      for (const seed of d.seeds) {
+        const s = runHeadless(seed, P, { pol: POLW });
         const snaps = new Float32Array(s.snaps.length * NFEAT);
         for (let i = 0; i < s.snaps.length; i++) snaps.set(s.snaps[i], i * NFEAT);
         const picks = s.events.filter((e) => e.k === 'pick').map((e) => [e.u, e.off, e.t]);
@@ -959,7 +1332,7 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
       const slice = () => {
         const t = performance.now();
         while (next < seeds.length && performance.now() - t < 30) {
-          const s = runHeadless(seeds[next++]);
+          const s = runHeadless(seeds[next++], DEFAULT_P, { pol: POLW });
           const snaps = new Float32Array(s.snaps.length * NFEAT);
           s.snaps.forEach((f, i) => snaps.set(f, i * NFEAT));
           ingest({ seed: s.seed, won: s.won, t: s.t, kills: s.kills, lvl: s.lvl, up: s.up, hash: stateHash(s), x: s.px, y: s.py, picks: s.events.filter((e) => e.k === 'pick').map((e) => [e.u, e.off, e.t]), snaps });
@@ -1196,6 +1569,8 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
     if (carry) FEATURED.push({ r: carry, start: CFG.WALL_T - 10, title: `${UPG_LABEL[domK]} carry`, blurb: `${UPG_LABEL[domK]} level ${carryL}: the overtuned build in action.` });
     const rndRun = L.runs[Math.floor(L.runs.length * 0.37)];
     FEATURED.push({ r: rndRun, start: 60, title: 'Random run', blurb: `Seed ${rndRun.seed}, picked blind from the league.` });
+    const sh = sharedRun();
+    if (sh) FEATURED.unshift(sh);
     const sel = $('#rp-pick');
     sel.innerHTML = FEATURED.map((f, i) => `<button type="button" class="rp-tab${i === 0 ? ' on' : ''}" data-i="${i}"><b>${f.title}</b><span>${f.r.won ? 'Survived' : 'Died ' + mmss(f.r.t)}</span></button>`).join('');
     sel.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
@@ -1203,6 +1578,8 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
       loadReplay(FEATURED[+b.dataset.i]);
     }));
     loadReplay(FEATURED[0]);
+    if (sh) setTimeout(() => $('#replay').scrollIntoView({ behavior: 'smooth' }), 400);
+    if (inView.ap && !APS.running && !APS.done) apReplayTrace();
   }
 
   function verifyDeterminism() {
@@ -1211,7 +1588,7 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
     let i = 0, ok = 0;
     const go = () => {
       const t = performance.now();
-      while (i < sample.length && performance.now() - t < 12) { const s = runHeadless(sample[i].seed); if (stateHash(s) === sample[i].hash) ok++; i++; }
+      while (i < sample.length && performance.now() - t < 12) { const s = runHeadless(sample[i].seed, DEFAULT_P, { pol: POLW }); if (stateHash(s) === sample[i].hash) ok++; i++; }
       $('#d-det').textContent = `${ok}/${i}`;
       if (i < sample.length) setTimeout(go, 16);
       else $('#d-det-chip').textContent = ok === i ? 'Bit-exact' : 'Mismatch';
@@ -1224,15 +1601,17 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
 
   function loadReplay(f) {
     R.f = f;
-    const s = newRun(f.r.seed);
+    const s = newRun(f.r.seed, f.P || DEFAULT_P, f.opts ? JSON.parse(JSON.stringify(f.opts)) : { pol: POLW });
     R.ckpts = []; R.pw = [];
     while (!s.over) {
       if (s.tick % 150 === 0) R.ckpts.push(structuredClone(s));
+      if (s.paused) humanPick(s, 0); // malformed shared run: never hang
       step(s);
       if (s.tick % 10 === 0) R.pw.push([s.t, L.model.predict(features(s))]);
     }
     R.tEnd = s.t; R.events = s.events; R.won = s.won;
-    R.hashOk = stateHash(s) === f.r.hash;
+    R.hashOk = f.r.hash === null ? null : stateHash(s) === f.r.hash;
+    R.endHash = stateHash(s);
     R.swings = findSwings(R.pw, s.events);
     R.s = structuredClone(R.ckpts[0]);
     R.acc = 0; R.playing = true;
@@ -1240,8 +1619,8 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
     $('#rp-title').textContent = f.title;
     $('#rp-blurb').textContent = f.blurb;
     $('#rp-seed').textContent = `seed ${f.r.seed}`;
-    $('#rp-hash').textContent = `${f.r.hash} ${R.hashOk ? '· reproduced ✓' : '· MISMATCH'}`;
-    $('#rp-hash').classList.toggle('bad', !R.hashOk);
+    $('#rp-hash').textContent = R.hashOk === null ? `${R.endHash} · re-simulated from inputs` : `${f.r.hash} ${R.hashOk ? '· reproduced ✓' : '· MISMATCH'}`;
+    $('#rp-hash').classList.toggle('bad', R.hashOk === false);
     $('#rp-outcome').textContent = R.won ? `Survived 5:00 · ${fmt(s.kills)} kills · LV ${s.lvl}` : `Died at ${mmss(s.t)} · ${fmt(s.kills)} kills · LV ${s.lvl}`;
     renderSwingList();
     syncPlayBtn();
@@ -1477,6 +1856,7 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
     }
     // lanes
     if (inView.lanes) lanes.forEach((ln) => ln.tick(dt));
+    if (inView.play) plFrame(dt);
     requestAnimationFrame(frame);
   }
   let _dom = null;
@@ -1487,7 +1867,7 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
   document.querySelectorAll('.lane canvas').forEach((c, i) => {
     const ctx = c.getContext('2d');
     const lab = c.parentElement.querySelector('.lane-lab');
-    const fresh = (seed, t0) => { const r = newRun(seed); while (r.t < t0 && !r.over) step(r); return r.over ? newRun(seed + 1) : r; };
+    const fresh = (seed, t0) => { const r = newRun(seed, DEFAULT_P, { pol: POLW }); while (r.t < t0 && !r.over) step(r); return r.over ? newRun(seed + 1, DEFAULT_P, { pol: POLW }) : r; };
     let s = fresh(900001 + i * 104729, 70 + i * 22), acc = 0;
     lanes.push({
       tick(dt) {
@@ -1502,9 +1882,9 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
     });
   });
 
-  const inView = { theatre: true, lanes: true };
+  const inView = { theatre: true, lanes: true, play: true, ap: false };
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { inView[e.target.dataset.view] = e.isIntersecting; }), { rootMargin: '100px' });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { inView[e.target.dataset.view] = e.isIntersecting; if (e.target.dataset.view === 'ap' && e.isIntersecting && L.model && !APS.running && !APS.done) apReplayTrace(); }), { rootMargin: '100px' });
     document.querySelectorAll('[data-view]').forEach((el) => io.observe(el));
   }
 
@@ -1518,7 +1898,309 @@ if (typeof module !== 'undefined') module.exports = { CFG, ENEMY, UPG, UPG_LABEL
   $('#st-total').textContent = fmt(N_RUNS);
   $('#hero-n').textContent = fmt(N_RUNS);
   $('#hero-n2').textContent = fmt(N_RUNS);
-  window.__arena = { L, R };
+  /* ================= worker pool for compact runs (autopilot search + holdout proof) ================= */
+  let POOL = null;
+  function getPool() {
+    if (POOL) return POOL;
+    let mk = null;
+    try {
+      const url = URL.createObjectURL(new Blob([$('#sim-src').textContent + '\n' + WORKER_SRC], { type: 'text/javascript' }));
+      mk = () => new Worker(url);
+      mk().terminate();
+    } catch (e) { mk = null; }
+    const q = [], wait = new Map(); let jid = 0;
+    let runJob;
+    if (mk) {
+      const idle = [];
+      for (let i = 0; i < NW; i++) {
+        const w = mk();
+        w.onmessage = (m) => { const d = m.data; if (d.jobId === undefined) return; idle.push(w); const cb = wait.get(d.jobId); wait.delete(d.jobId); cb(d.runs); pump(); };
+        idle.push(w);
+      }
+      const pump = () => { while (idle.length && q.length) idle.pop().postMessage(q.shift()); };
+      runJob = (P, seeds) => new Promise((res) => { const id = jid++; wait.set(id, res); q.push({ jobId: id, compact: true, P, seeds }); pump(); });
+    } else {
+      runJob = (P, seeds) => new Promise((res) => setTimeout(() => res(seeds.map((seed) => apCompactRun(runHeadless(seed, P, { pol: POLW })))), 0));
+    }
+    POOL = {
+      async evalBatch(Ps, seeds, onRuns) {
+        const CH = 20;
+        return Promise.all(Ps.map(async (P) => {
+          const parts = [];
+          for (let i = 0; i < seeds.length; i += CH) parts.push(runJob(P, seeds.slice(i, i + CH)).then((r) => { if (onRuns) onRuns(r.length); return r; }));
+          return (await Promise.all(parts)).flat();
+        }));
+      }
+    };
+    return POOL;
+  }
+
+  /* ================= AUTOPILOT ================= */
+  const APS = { running: false, done: false, P: null, z: null, runs: 0, verify: null, live: false, trace: [], targets: [] };
+  const KN = AP.KNOBS;
+  const KNOB_LABEL = { bolt: 'Bolt dmg', whip: 'Whip dmg', orbit: 'Orbit power', nova: 'Nova dmg', swift: 'Swift speed', vigor: 'Vigor HP', magnet: 'Magnet range', haste: 'Haste CDR', might: 'Might dmg', wall: 'Wall surge', pressure: 'Spawn ramp' };
+  const kval = (d, P) => (d.oneMinus ? 1 - P[d.show] : P[d.show]);
+  const fmtK = (d, v) => (d.show.endsWith('Pct') || d.oneMinus ? `${(v * 100).toFixed(1)}%` : d.show === 'rateSlope' ? v.toFixed(4) : v.toFixed(v < 10 ? 2 : 1));
+
+  function leagueCompact() {
+    return L.runs.map((r) => {
+      const first = {}, seen = new Set();
+      for (const [u, off] of r.picks) for (const k of off) if (!seen.has(k)) { seen.add(k); first[k] = u === k ? 1 : 0; }
+      return { won: r.won, t: r.t, first };
+    });
+  }
+
+  function apInitUI() {
+    $('#ap-knobs').innerHTML = KN.map((d) => `<div class="knob" data-k="${d.k}"><span class="kn">${KNOB_LABEL[d.k]}</span><div class="ktrack"><i style="left:50%;width:0"></i><b style="left:50%"></b></div><span class="kv">${fmtK(d, kval(d, DEFAULT_P))} <i>→</i> <span class="cur">${fmtK(d, kval(d, DEFAULT_P))}</span></span></div>`).join('');
+    $('#ap-bars').innerHTML = UPG.map((k) => `<div class="bar2" data-u="${k}"><span>${UPG_LABEL[k]}</span><div class="btrack"><i class="band"></i><i class="zero"></i><i class="ghost"></i><i class="cur"></i></div><b>—</b></div>`).join('');
+  }
+
+  const SPAN = 0.30; // ±30 pp on the bar
+  function apMarkTargets(tg) {
+    APS.targets = tg || [];
+    UPG.forEach((k) => document.querySelector(`.bar2[data-u="${k}"]`).classList.toggle('tgt', APS.targets.includes(k)));
+    KN.forEach((d) => document.querySelector(`.knob[data-k="${d.k}"]`).classList.toggle('fixed', !!d.u && !APS.targets.includes(d.u)));
+  }
+  const xPct = (d) => 50 + Math.max(-1, Math.min(1, d / SPAN)) * 50;
+  function apRender(z, m, base) {
+    const P = apParams(DEFAULT_P, z);
+    KN.forEach((d, i) => {
+      const row = document.querySelector(`.knob[data-k="${d.k}"]`);
+      const x = 50 + Math.max(-1, Math.min(1, z[i] / AP.ZMAX)) * 50;
+      row.querySelector('i').style.cssText = `left:${Math.min(50, x)}%;width:${Math.abs(x - 50)}%`;
+      row.querySelector('b').style.left = `${x}%`;
+      row.querySelector('.cur').textContent = fmtK(d, kval(d, P));
+    });
+    UPG.forEach((k) => {
+      const row = document.querySelector(`.bar2[data-u="${k}"]`);
+      const d = m.delta[k], b0 = base ? base.delta[k] : d;
+      const g = row.querySelector('.ghost'), c = row.querySelector('.cur');
+      g.style.cssText = `left:${Math.min(50, xPct(b0))}%;width:${Math.abs(xPct(b0) - 50)}%`;
+      c.style.cssText = `left:${Math.min(50, xPct(d))}%;width:${Math.max(0.6, Math.abs(xPct(d) - 50))}%`;
+      c.classList.toggle('ok', Math.abs(d) <= AP.BAND);
+      row.querySelector('b').textContent = `${d >= 0 ? '+' : ''}${(d * 100).toFixed(1)}`;
+    });
+    $('#ap-wall').innerHTML = `${(m.wall * 100).toFixed(0)}%${base ? ` <small>was ${(base.wall * 100).toFixed(0)}%</small>` : ''}`;
+    $('#ap-wr').innerHTML = `${(m.wr * 100).toFixed(1)}%${base ? ` <small>was ${(base.wr * 100).toFixed(1)}%</small>` : ''}`;
+  }
+
+  function apChart(trace, upto) {
+    const c = $('#ap-chart'), ctx = c.getContext('2d');
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const G = trace.length - 1 || 1, all = trace.flatMap((e) => e.cands.map((x) => x.obj));
+    const hi = Math.log10(Math.max(...all, 1e-4)), lo = Math.log10(Math.max(1e-4, Math.min(...all)));
+    const X = (g) => 28 + (g / G) * (w - 44), Y = (o) => 10 + (1 - (Math.log10(Math.max(1e-4, o)) - lo) / Math.max(1e-6, hi - lo)) * (h - 26);
+    ctx.strokeStyle = 'rgba(236,232,221,.08)'; ctx.lineWidth = 1;
+    for (let g = 0; g <= G; g++) { ctx.beginPath(); ctx.moveTo(X(g), 6); ctx.lineTo(X(g), h - 14); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(236,232,221,.45)'; ctx.font = '9px "Martian Mono", monospace';
+    for (let g = 0; g <= G; g++) ctx.fillText(g === 0 ? 'orig' : `g${g}`, X(g) - 8, h - 3);
+    for (let i = 0; i <= Math.min(upto, G); i++) for (const cd of trace[i].cands) { ctx.fillStyle = 'rgba(236,232,221,.35)'; ctx.fillRect(X(i) - 2 + (Math.abs(cd.z[0] * 97) % 1) * 6 - 3, Y(cd.obj) - 2, 4, 4); }
+    ctx.strokeStyle = '#FF4F00'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let i = 0; i <= Math.min(upto, G); i++) { const y = Y(trace[i].best.obj); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); }
+    ctx.stroke();
+    for (let i = 0; i <= Math.min(upto, G); i++) { ctx.fillStyle = '#FF4F00'; ctx.beginPath(); ctx.arc(X(i), Y(trace[i].best.obj), 3.5, 0, 7); ctx.fill(); }
+  }
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function apReplayTrace() {
+    if (APS.running || !AP_TRACE) return;
+    APS.running = true; APS.live = false;
+    const T = AP_TRACE.trace, base = T[0].best.m;
+    apMarkTargets(AP_TRACE.targets || T[0].targets);
+    $('#ap-status').textContent = 'Replaying the search trace';
+    $('#ap-note').textContent = `Search trace computed on our ${AP_TRACE.threads}-thread box: ${fmt(AP_TRACE.runs)} games in ${fmt(AP_TRACE.seconds)} s on ${fmt(AP_TRACE.trainSeeds)} fixed seeds. The final patch is re-verified live on your CPU below.`;
+    for (let g = 0; g < T.length; g++) {
+      apRender(T[g].best.z, T[g].best.m, g ? base : null);
+      apChart(T, g);
+      const runsSoFar = AP_TRACE.trainSeeds * (1 + g * AP_TRACE.lambda);
+      $('#ap-runs').textContent = fmt(runsSoFar);
+      $('#ap-obj').textContent = `${T[g].best.obj.toFixed(4)}${g ? ` · ${(((T[0].best.obj - T[g].best.obj) / T[0].best.obj) * 100).toFixed(0)}% lower` : ''}`;
+      $('#ap-ticker').textContent = g ? `gen ${g}/${T.length - 1} · ${T[g].cands.length} candidate patches` : 'original build';
+      await sleep(g ? 950 : 700);
+    }
+    APS.P = AP_TRACE.P; APS.z = AP_TRACE.z;
+    await apVerify(base);
+    APS.running = false;
+  }
+
+  async function apLive() {
+    if (APS.running) return;
+    APS.running = true; APS.live = true;
+    $('#ap-status').textContent = 'Live search running in your tab';
+    const TRAIN = Array.from({ length: 300 }, (_, i) => 61000003 + i * 7907);
+    const gens = 6, lambda = 3; let done = 0; const total = TRAIN.length * (1 + gens * lambda); const t0 = performance.now();
+    $('#ap-note').textContent = `Live: ${fmt(total)} games on ${NW} workers. Same optimiser code as the recorded trace, smaller budget.`;
+    const pool = getPool(), trace = [];
+    const res = await apOptimize({
+      P0: DEFAULT_P, UPG, wallT: CFG.WALL_T, seeds: TRAIN, gens, lambda, rngSeed: 11,
+      evalBatch: (Ps, seeds) => pool.evalBatch(Ps, seeds, (n) => { done += n; $('#ap-runs').textContent = fmt(done); $('#ap-ticker').textContent = `${fmt(done)}/${fmt(total)} games · ${((performance.now() - t0) / 1000).toFixed(0)} s`; }),
+      onGen: (e) => { if (e.gen === 0) apMarkTargets(e.targets); trace.push(e); apRender(e.best.z, e.best.m, e.gen ? trace[0].best.m : null); apChart(trace, e.gen); $('#ap-obj').textContent = e.best.obj.toFixed(4); }
+    });
+    APS.P = res.best.P; APS.z = res.best.z;
+    await apVerify(trace[0].best.m);
+    APS.running = false;
+  }
+
+  async function apVerify() {
+    $('#ap-proof').hidden = false;
+    $('#ap-proof-chip').textContent = 'Verifying';
+    $('#ap-status').textContent = 'Verifying the patch on fresh seeds';
+    const HOLD = Array.from({ length: (navigator.hardwareConcurrency || 4) >= 8 ? 2000 : 1000 }, (_, i) => 52000009 + i * 7919);
+    $('#ap-hold-n').textContent = fmt(HOLD.length);
+    let n = 0;
+    const [runs] = await getPool().evalBatch([APS.P], HOLD, (k) => { n += k; $('#ap-ticker').textContent = `holdout ${fmt(n)}/${fmt(HOLD.length)}`; });
+    const orig = apMetrics(leagueCompact(), UPG, CFG.WALL_T), pat = apMetrics(runs, UPG, CFG.WALL_T);
+    APS.verify = { runs, orig, pat };
+    apRender(APS.z, pat, orig);
+    const rows = UPG.map((k) => {
+      const c = pat.counts[k], o = orig.counts[k];
+      const [d, lo, hi] = diffCI(c.tw, c.tn, c.pw, c.pn), [d0] = diffCI(o.tw, o.tn, o.pw, o.pn);
+      return { k, d, lo, hi, d0 };
+    }).sort((a, b) => (APS.targets.includes(b.k) - APS.targets.includes(a.k)) || Math.abs(b.d0) - Math.abs(a.d0));
+    const inBand = rows.filter((r) => Math.abs(r.d) <= AP.BAND).length;
+    const improved = (r) => Math.abs(r.d) <= AP.BAND || Math.abs(r.d) <= 0.8 * Math.abs(r.d0);
+    const tFixed = rows.filter((r) => APS.targets.includes(r.k) && improved(r)).length;
+    const side = rows.filter((r) => !APS.targets.includes(r.k) && Math.abs(r.d) > AP.BAND && Math.abs(r.d) - Math.abs(r.d0) > 0.05);
+    $('#ap-table').innerHTML = rows.map((r) => {
+      const ok = r.lo <= 0 && r.hi >= 0, fair = Math.abs(r.d) <= AP.BAND;
+      const span = 60, cl = (v) => Math.max(0, Math.min(100, v)), x0 = 50 + r.lo * 100 * (50 / span), x1 = 50 + r.hi * 100 * (50 / span), xm = 50 + r.d * 100 * (50 / span);
+      return `<tr><th>${APS.targets.includes(r.k) ? '<span style="color:var(--orange)">● </span>' : ''}${UPG_LABEL[r.k]}</th><td class="num ${Math.abs(r.d0) > AP.BAND ? 'neg' : ''}">${r.d0 >= 0 ? '+' : ''}${(r.d0 * 100).toFixed(1)}</td><td class="num ${fair ? 'pos' : 'neg'}">${r.d >= 0 ? '+' : ''}${(r.d * 100).toFixed(1)}</td>
+        <td class="ci"><div class="ci-track"><i class="zero"></i><i class="bar" style="left:${cl(x0)}%;width:${cl(x1) - cl(x0)}%"></i><i class="dot" style="left:${cl(xm)}%"></i></div></td>
+        <td><span class="v ${fair || ok ? '' : 'hot'}">${fair ? 'In band' : ok ? 'Within noise' : APS.targets.includes(r.k) && improved(r) ? `Improved ${Math.round((1 - Math.abs(r.d) / Math.abs(r.d0)) * 100)}%` : !APS.targets.includes(r.k) && side.includes(r) ? 'Side effect' : 'Still off'}</span></td></tr>`;
+    }).join('') + `<tr><th>Wall deaths</th><td class="num neg">${(orig.wall * 100).toFixed(0)}%</td><td class="num ${pat.wall <= AP.WALL_CAP ? 'pos' : 'neg'}">${(pat.wall * 100).toFixed(0)}%</td><td></td><td><span class="v">${pat.wall <= AP.WALL_CAP ? 'Softened' : 'Still steep'}</span></td></tr>`
+      + `<tr><th>Survival</th><td class="num">${(orig.wr * 100).toFixed(1)}%</td><td class="num">${(pat.wr * 100).toFixed(1)}%</td><td></td><td><span class="v">target ${(AP.TARGET_WR * 100).toFixed(0)}%</span></td></tr>`;
+    const notes = KN.map((d) => {
+      const a = kval(d, DEFAULT_P), b = kval(d, APS.P), rel = (b - a) / a;
+      if (Math.abs(rel) < 0.03) return null;
+      const verb = d.u ? (rel > 0 ? 'BUFF' : 'NERF') : (rel > 0 ? 'UP  ' : 'DOWN');
+      return `${verb}  ${KNOB_LABEL[d.k].toUpperCase().padEnd(13)} ${fmtK(d, a).padStart(7)} → ${fmtK(d, b).padEnd(7)} (${rel >= 0 ? '+' : ''}${(rel * 100).toFixed(0)}%)`;
+    }).filter(Boolean);
+    $('#ap-notes').textContent = `ARENA PATCH ${APS.live ? '(live search)' : '1.1'}\n${notes.join('\n')}\n\nTargets: ${APS.targets.map((k) => UPG_LABEL[k]).join(', ')} + the wall\n${inBand}/9 upgrades inside ±${Math.round(AP.BAND * 100)} pp · wall ${(orig.wall * 100).toFixed(0)}% → ${(pat.wall * 100).toFixed(0)}% of deaths · survival ${(orig.wr * 100).toFixed(0)}% → ${(pat.wr * 100).toFixed(0)}%`;
+    $('#ap-proof-chip').textContent = `${tFixed}/3 targets improved`;
+    const tr = $('#ap-trade');
+    const parts = [];
+    if (pat.wr < orig.wr - 0.05) parts.push(`survival falls from ${(orig.wr * 100).toFixed(0)}% to ${(pat.wr * 100).toFixed(0)}%, because nerfing the carry upgrades makes Arena harder overall`);
+    if (side.length) parts.push(`${side.map((r) => `${UPG_LABEL[r.k]} moved from ${r.d0 >= 0 ? '+' : ''}${(r.d0 * 100).toFixed(0)} to ${r.d >= 0 ? '+' : ''}${(r.d * 100).toFixed(0)} pp`).join(', ')}, a new imbalance the next round would have to chase`);
+    if (parts.length) { tr.hidden = false; tr.innerHTML = `<b>Tradeoffs the autopilot surfaced:</b> ${parts.join('; ')}. Whether that's the game you want is a designer's call. The autopilot's job is to make every tradeoff measurable.`; }
+    else tr.hidden = true;
+    $('#ap-status').textContent = `Patch verified on ${fmt(HOLD.length)} unseen seeds`;
+    $('#ap-ticker').textContent = `${tFixed}/3 targets improved · ${inBand}/9 upgrades within ±${Math.round(AP.BAND * 100)} pp`;
+    APS.done = true;
+  }
+  $('#ap-copy').addEventListener('click', async (ev) => {
+    if (!APS.P) return;
+    const diff = Object.fromEntries(KN.flatMap((d) => d.keys).map((k) => [k, { from: DEFAULT_P[k], to: +APS.P[k].toFixed(4) }]).filter(([, v]) => Math.abs(v.to - v.from) > 1e-9));
+    const txt = JSON.stringify({ game: 'metabreak-arena', patch: diff, verified: APS.verify ? { holdoutSeeds: APS.verify.runs.length, survival: +APS.verify.pat.wr.toFixed(4), wallShare: +APS.verify.pat.wall.toFixed(4) } : null }, null, 2);
+    try { await navigator.clipboard.writeText(txt); } catch { /* ignore */ }
+    const l = ev.currentTarget.querySelector('.lbl'); l.textContent = 'Copied ✓'; setTimeout(() => (l.textContent = 'Copy patch.json'), 1600);
+  });
+  $('#ap-run').addEventListener('click', () => apReplayTrace());
+  $('#ap-live').addEventListener('click', () => apLive());
+
+  /* ================= PLAY ================= */
+  const PL = { s: null, build: 'p', active: false, acc: 0, code: 16, keys: new Set(), drag: null, paused: false, done: false };
+  const pc = $('#pl-canvas'), pctx = pc.getContext('2d');
+  const codeFromVec = (vx, vy) => { if (Math.hypot(vx, vy) < 0.2) return 16; let a = Math.atan2(vy, vx); if (a < 0) a += Math.PI * 2; return Math.round(a / ((Math.PI * 2) / 16)) % 16; };
+  function keyVec() {
+    const k = PL.keys; let x = 0, y = 0;
+    if (k.has('ArrowLeft') || k.has('a') || k.has('A')) x -= 1; if (k.has('ArrowRight') || k.has('d') || k.has('D')) x += 1;
+    if (k.has('ArrowUp') || k.has('w') || k.has('W')) y -= 1; if (k.has('ArrowDown') || k.has('s') || k.has('S')) y += 1;
+    return [x, y];
+  }
+  function buildP(b) { return b === 'p' ? (AP_TRACE ? AP_TRACE.P : DEFAULT_P) : DEFAULT_P; }
+  function plStart(b) {
+    PL.build = b; PL.done = false; PL.paused = false;
+    const seed = 424242 + Math.floor(Math.random() * 900000); // the only Math.random: choosing which seed you get
+    PL.s = newRun(seed, buildP(b), { human: true });
+    PL.active = true; PL.acc = 0;
+    $('#pl-start').hidden = true; $('#pl-end').hidden = true; $('#pl-cards').hidden = true;
+    $('#pl-build').textContent = b === 'p' ? 'PATCHED' : 'ORIGINAL';
+    pc.focus();
+  }
+  document.querySelectorAll('[data-play]').forEach((btn) => btn.addEventListener('click', () => plStart(btn.dataset.play)));
+  $('#pl-again').addEventListener('click', () => { $('#pl-end').hidden = true; $('#pl-start').hidden = false; });
+  window.addEventListener('keydown', (e) => {
+    if (!PL.active) return;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+    if (PL.s && PL.s.paused && ['1', '2', '3'].includes(e.key)) { plChoose(+e.key - 1); return; }
+    if (e.key === 'p' || e.key === 'P') { PL.paused = !PL.paused; return; }
+    PL.keys.add(e.key);
+  });
+  window.addEventListener('keyup', (e) => PL.keys.delete(e.key));
+  pc.addEventListener('pointerdown', (e) => { PL.drag = { x: e.clientX, y: e.clientY, vx: 0, vy: 0 }; pc.setPointerCapture(e.pointerId); });
+  pc.addEventListener('pointermove', (e) => { if (!PL.drag) return; PL.drag.vx = (e.clientX - PL.drag.x) / 40; PL.drag.vy = (e.clientY - PL.drag.y) / 40; });
+  const endDrag = () => { PL.drag = null; };
+  pc.addEventListener('pointerup', endDrag); pc.addEventListener('pointercancel', endDrag);
+
+  function plShowCards() {
+    const off = PL.s.pending;
+    $('#pl-choices').innerHTML = off.map((k, i) => `<button type="button" class="pl-choice" data-i="${i}"><span class="k">[${i + 1}]</span><b>${UPG_LABEL[k]}</b><span>LV ${PL.s.up[k]} → ${PL.s.up[k] + 1}</span>${PL.build === 'o' && L.finished && k === domKey() ? '<span class="flag">League says: overtuned</span>' : ''}</button>`).join('');
+    $('#pl-choices').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => plChoose(+b.dataset.i)));
+    $('#pl-cards').hidden = false;
+  }
+  function plChoose(i) { if (!PL.s || !PL.s.paused) return; humanPick(PL.s, i); $('#pl-cards').hidden = true; pc.focus(); }
+
+  const rle = (a) => { let o = '', i = 0; while (i < a.length) { let j = i; while (j < a.length && a[j] === a[i] && j - i < 999) j++; o += String.fromCharCode(97 + a[i]) + (j - i > 1 ? (j - i) : ''); i = j; } return o; };
+  const unrle = (s) => { const o = []; const re = /([a-q])(\d*)/g; let m; while ((m = re.exec(s))) { const c = m[1].charCodeAt(0) - 97, n = m[2] ? +m[2] : 1; for (let k = 0; k < n; k++) o.push(c); } return o; };
+
+  function plEnd() {
+    PL.active = false; PL.done = true;
+    const s = PL.s, ref = PL.build === 'p' ? (APS.verify ? APS.verify.runs : null) : L.runs;
+    let pct = null;
+    if (ref && ref.length) pct = (s.won ? ref.filter((r) => !r.won).length : ref.filter((r) => !r.won && r.t < s.t).length) / ref.length;
+    $('#pl-end-k').textContent = s.won ? 'Survived' : `Overrun at ${mmss(s.t)}`;
+    $('#pl-end-h').textContent = pct === null ? `${mmss(s.t)} · ${fmt(s.kills)} kills` : s.won ? `You beat the game. ${(pct * 100).toFixed(0)}% of bots didn't.` : pct < 0.005 ? `All ${fmt(ref.length)} bots outlasted you. Go again.` : `You outlived ${(pct * 100).toFixed(0)}% of ${fmt(ref.length)} bots`;
+    $('#pl-end-p').innerHTML = `Build: <b>${PL.build === 'p' ? 'patched' : 'original'}</b> · LV ${s.lvl} · ${s.picks.map((k) => UPG_LABEL[k]).join(' → ') || 'no picks'}`;
+    PL.shareHash = `#run=${PL.build}.${s.seed}.${rle(s.inputs)}.${s.pickInputs.join('')}`;
+    $('#pl-end-hash').textContent = `seed ${s.seed} · end-state hash ${stateHash(s)}`;
+    $('#pl-end').hidden = false;
+  }
+  $('#pl-share').addEventListener('click', async (ev) => {
+    const url = location.href.split('#')[0] + PL.shareHash;
+    try { await navigator.clipboard.writeText(url); } catch { /* ignore */ }
+    const l = ev.currentTarget.querySelector('.lbl'); l.textContent = 'Copied ✓'; setTimeout(() => (l.textContent = 'Copy replay link'), 1600);
+  });
+
+  function plFrame(dt) {
+    const s = PL.s;
+    if (PL.active && !PL.paused && s && !s.over) {
+      if (s.paused) { if ($('#pl-cards').hidden) plShowCards(); }
+      else {
+        PL.acc += dt;
+        let n = 0;
+        while (PL.acc >= CFG.DT && n < 6 && !s.over && !s.paused) {
+          if ((s.tick + 1) % 3 === 1) { const [kx, ky] = keyVec(); const v = PL.drag ? [PL.drag.vx, PL.drag.vy] : [kx, ky]; s.inputs.push(codeFromVec(v[0], v[1])); }
+          step(s); PL.acc -= CFG.DT; n++;
+        }
+        if (s.over) plEnd();
+      }
+    }
+    if (!s) { const [w, h] = fit(pc, pctx); pctx.fillStyle = '#0B0B0A'; pctx.fillRect(0, 0, w, h); return; }
+    const [w, h] = fit(pc, pctx);
+    drawArena(pctx, s, w, h, Math.max(0.6, Math.min(1.35, w / 760)), null);
+    const p = s.over ? (s.won ? 1 : 0) : L.model ? L.model.predict(features(s)) : 0.5;
+    $('#pl-fill').style.height = `${p * 100}%`; $('#pl-num').textContent = `${(p * 100).toFixed(0)}%`;
+    $('#pl-t').textContent = mmss(s.t); $('#pl-hp').style.width = `${(s.hp / s.maxhp) * 100}%`;
+    $('#pl-lv').textContent = s.lvl; $('#pl-k').textContent = fmt(s.kills);
+  }
+
+  /* ---------- shared runs: #run=<build>.<seed>.<inputs>.<picks> ---------- */
+  function sharedRun() {
+    const m = /^#run=([op])\.(\d+)\.([a-q0-9]*)\.([0-2]*)$/.exec(location.hash);
+    if (!m) return null;
+    return { title: 'Shared human run', start: 0, P: buildP(m[1]), opts: { human: true, inputs: unrle(m[3]), pickInputs: m[4].split('').map(Number) }, r: { seed: +m[2], hash: null, won: false, t: 0 }, blurb: `A human run on the ${m[1] === 'p' ? 'patched' : 'original'} build, re-simulated bit-exactly from its inputs.` };
+  }
+
+  /* ---------- bot brain card ---------- */
+  if (POLICY_JSON) {
+    $('#b-arch').textContent = `${POLICY_JSON.params}-param INT8 MLP`;
+    $('#b-train').textContent = `ES · ${POLICY_JSON.gens} generations`;
+    if (POLICY_JSON.valBest && POLICY_JSON.valBest.win !== null) $('#b-train-p').textContent = `Trained offline on the same sim.js you're running. On ${POLICY_JSON.valSeeds} validation seeds the INT8 policy survives ${(POLICY_JSON.valBest.win * 100).toFixed(1)}% of runs vs ${(POLICY_JSON.scripted.win * 100).toFixed(1)}% for the hand-written bot.`;
+  }
+  apInitUI();
+
+  window.__arena = { L, R, APS, PL };
   requestAnimationFrame(frame);
   startLeague();
 })();
