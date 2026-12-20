@@ -2196,7 +2196,7 @@ const AP_TRACE = {"trainSeeds":1200,"gens":10,"lambda":4,"runs":49200,"seconds":
   if (POLICY_JSON) {
     $('#b-arch').textContent = `${POLICY_JSON.params}-param INT8 MLP`;
     $('#b-train').textContent = `ES · ${POLICY_JSON.gens} generations`;
-    if (POLICY_JSON.valBest && POLICY_JSON.valBest.win !== null) $('#b-train-p').textContent = `Trained offline on the same sim.js you're running. On ${POLICY_JSON.valSeeds} validation seeds the INT8 policy survives ${(POLICY_JSON.valBest.win * 100).toFixed(1)}% of runs vs ${(POLICY_JSON.scripted.win * 100).toFixed(1)}% for the hand-written bot.`;
+    if (POLICY_JSON.test) $('#b-train-p').textContent = `Trained offline on the same sim.js you're running. On ${POLICY_JSON.test.seeds} held-out test seeds the INT8 policy survives ${(POLICY_JSON.test.neural.win * 100).toFixed(1)}% of runs vs ${(POLICY_JSON.test.scripted.win * 100).toFixed(1)}% for the hand-written bot.`;
   }
   apInitUI();
 
